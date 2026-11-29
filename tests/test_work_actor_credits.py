@@ -24,7 +24,7 @@ def setup_credits(monkeypatch):
         resources,
         "actor_mapping_data",
         etree.fromstring("""
-        <html><a jp="星野甲" zh_cn="星野简甲" zh_tw="星野繁甲" keyword=",星野甲,月野乙,"/>
+        <html><a jp="星野甲" zh_cn="星野简甲" zh_tw="星野繁甲" keyword=",星野甲,月野乙,moonname,"/>
         <a jp="空野丙" zh_cn="空野简丙" zh_tw="空野繁丙" keyword=",空野丙,"/></html>
     """),
     )
@@ -118,22 +118,58 @@ def test_excluded_types_unchanged(setup_credits, kind, del_char):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("credit, expected", [("星野甲", "星野简甲"), ("月野乙", "月野乙")])
+@pytest.mark.parametrize("credit", ["星野甲", "月野乙", "ＭＯＯＮｎａｍｅ"])
 @pytest.mark.parametrize("lang", [Language.ZH_CN, Language.ZH_TW, Language.JP])
-async def test_confirmed_credit_mapping_pipeline(setup_credits, credit, expected, lang):
+async def test_confirmed_credit_mapping_pipeline(setup_credits, credit, lang):
     config, _ = setup_credits
     for field in (CrawlerResultFields.ACTORS, CrawlerResultFields.ALL_ACTORS):
         config.get_field_config(field).language = lang
         config.get_field_config(field).translate = True
     res = result()
+    alias = credit if credit != "星野甲" else "月野乙"
+    res.actors = [f"星野甲（{alias}）"]
+    res.all_actors = ["空野丙", *res.actors]
     res.title = "虚构作品 " + credit
     deal_some_field(res)
     deal_some_field(res)
+    assert res._work_actor_credits == ({credit}, set())
     await translate_actor(res)
-    expected = {"zh_cn": expected, "zh_tw": expected.replace("简", "繁"), "jp": credit}[lang]
+    expected = {"zh_cn": "星野简甲", "zh_tw": "星野繁甲", "jp": "星野甲"}[lang]
     other = {"zh_cn": "空野简丙", "zh_tw": "空野繁丙", "jp": "空野丙"}[lang]
     assert res.actors == [expected]
     assert res.all_actors == [other, expected]
+
+
+def test_unmapped_confirmed_credit_keeps_original_in_both_fields(setup_credits):
+    config, _ = setup_credits
+    for field in (CrawlerResultFields.ACTORS, CrawlerResultFields.ALL_ACTORS):
+        config.get_field_config(field).language = Language.ZH_CN
+    res = result()
+    res.actors = ["星野甲（雪野戊）"]
+    res.all_actors = ["空野丙", *res.actors]
+    res.title = "虚构作品 雪野戊"
+    deal_some_field(res)
+    assert res._work_actor_credits == ({"雪野戊"}, set())
+    map_actor_names(res)
+    map_actor_names(res, True)
+    assert res.actors == ["雪野戊"]
+    assert res.all_actors == ["空野简丙", "雪野戊"]
+
+
+def test_confirmed_credit_and_separate_alias_are_deduplicated_in_both_fields(setup_credits):
+    config, _ = setup_credits
+    for field in (CrawlerResultFields.ACTORS, CrawlerResultFields.ALL_ACTORS):
+        config.get_field_config(field).language = Language.ZH_CN
+    res = result()
+    res.actors = ["星野甲（月野乙）", "moonname"]
+    res.all_actors = ["空野丙", *res.actors]
+    res.title = "虚构作品 月野乙"
+    deal_some_field(res)
+    assert res.actors == ["月野乙", "moonname"]
+    map_actor_names(res)
+    map_actor_names(res, True)
+    assert res.actors == ["星野简甲"]
+    assert res.all_actors == ["空野简丙", "星野简甲"]
 
 
 def test_jp_main_takes_priority_over_keyword_match(setup_credits):

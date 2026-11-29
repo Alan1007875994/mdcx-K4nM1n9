@@ -334,10 +334,12 @@ def map_actor_names(res: CrawlersResult, all_actors=False):
         actor_data = resources.get_actor_data(name)
         mapped_name = actor_data.get(lang)
         if name in confirmed:
-            # Confirmed credits may use language variants only from their own jp main entry.
+            # An exact jp main name still takes precedence over another entry's alias.
             xml_actor = resources.actor_mapping_data
             main_entries = xml_actor.xpath("//a[@jp=$name]", name=name) if xml_actor is not None else []
-            mapped_name = (main_entries[0].get(lang) or name) if main_entries else name
+            if main_entries:
+                mapped_name = main_entries[0].get(lang)
+            mapped_name = mapped_name or name
         if is_suren and not is_pure_suren_actor(mapped_name):
             if is_pure_suren_actor(name):
                 LogBuffer.log().write(
