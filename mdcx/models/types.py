@@ -385,6 +385,9 @@ class CrawlersResult(BaseCrawlerResult):
     # 除 letters 不确定外, 其它字段是只读的, 所以后续流程可以直接从 FileInfo 获取
     letters: str  # 番号字母部分, 理论上 get_file_info 函数会返回这个字段
 
+    # 本次已抓到的各站 actors/all_actors 原值，仅供中间括号署名认定使用，不参与输出
+    work_actor_source_names: list[str] = field(default_factory=list)
+
     @classmethod
     def empty(cls) -> "CrawlersResult":
         """

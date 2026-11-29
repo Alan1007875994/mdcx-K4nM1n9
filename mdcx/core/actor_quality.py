@@ -389,6 +389,60 @@ def _normalize_mapping_lookup(value: str) -> str:
     return normalized
 
 
+_MIDDLE_PAREN_RE = re.compile(r"^([^()（）]*)(?:\(([^()（）]+)\)|（([^()（）]+)）)([^()（）]*)$")
+_PAREN_CHARS = frozenset("()（）[]［］【】「」")
+
+
+def _normalize_credit_evidence(value: str) -> str:
+    """Use existing mapping normalization, then ignore every space for the middle-bracket rule."""
+    return re.sub(r"\s+", "", _normalize_mapping_lookup(value))
+
+
+def _split_middle_credit(name: str) -> tuple[str, str] | None:
+    """Return (before, after) only when one bracket pair still has name text after it."""
+    if not isinstance(name, str):
+        return None
+    match = _MIDDLE_PAREN_RE.fullmatch(name.strip())
+    if not match:
+        return None
+    before = match.group(1).strip()
+    inner = (match.group(2) or match.group(3)).strip()
+    after = match.group(4).strip()
+    if not inner or not after:
+        return None
+    return before, after
+
+
+def _resolve_middle_credit(
+    before: str,
+    after: str,
+    source_names: list[str],
+    evidence_texts: list[str],
+    occupied: set[str],
+) -> str | None:
+    """Pick the only already-fetched plain name that shares an outer part and appears in the work text."""
+    markers = [marker for marker in (_normalize_credit_evidence(before), _normalize_credit_evidence(after)) if marker]
+    if not markers:
+        return None
+    candidates: dict[str, str] = {}
+    for source_name in source_names:
+        candidate = source_name.strip()
+        if not candidate or any(char in _PAREN_CHARS for char in candidate):
+            continue
+        normalized = _normalize_credit_evidence(candidate)
+        if not normalized or normalized in occupied:
+            continue
+        if not any(marker in normalized for marker in markers):
+            continue
+        candidates.setdefault(normalized, candidate)
+    hits = [
+        candidate
+        for normalized, candidate in candidates.items()
+        if any(normalized in evidence for evidence in evidence_texts)
+    ]
+    return hits[0] if len(hits) == 1 else None
+
+
 def confirm_work_actor_credits(res: CrawlersResult) -> tuple[set[str], set[str]]:
     """Resolve once, before cleanup/translation; keep private state on this result only."""
     if res.scraping_type not in (FixedScrapingType.YOUMA, FixedScrapingType.WUMA):
@@ -400,9 +454,38 @@ def confirm_work_actor_credits(res: CrawlersResult) -> tuple[set[str], set[str]]
     unresolved: set[str] = set()
     replacements: dict[str, str] = {}
     evidence = _normalize_mapping_lookup(res.title + "\n" + res.outline)
+    source_names = list(getattr(res, "work_actor_source_names", None) or [])
+    if not source_names:
+        # 读取已有 NFO 等没有逐站池的路径，退回本次已在内存里的演员字段原值。
+        source_names = list(dict.fromkeys([*res.actors, *res.all_actors]))
+    evidence_texts = [
+        normalized
+        for text in (res.title, res.originaltitle, res.outline)
+        if text and (normalized := _normalize_credit_evidence(text))
+    ]
+    occupied = {
+        normalized
+        for value in res.actors or []
+        if value
+        and not any(char in _PAREN_CHARS for char in value)
+        and (normalized := _normalize_credit_evidence(value))
+    }
     for name in dict.fromkeys(res.actors + res.all_actors):
         match = re.fullmatch(r"([^()（）]+)(?:\(([^()（）]+)\)|（([^()（）]+)）)", name)
         if not match:
+            parts = _split_middle_credit(name)
+            if parts is None:
+                continue
+            before, after = parts
+            credit = _resolve_middle_credit(before, after, source_names, evidence_texts, occupied)
+            if credit is None:
+                unresolved.add(name)
+                LogBuffer.log().write("\n ⚪ 演员署名未确认")
+                continue
+            confirmed.add(credit)
+            for candidate in (name, before, after):
+                if candidate:
+                    replacements[candidate] = credit
             continue
         outer, inner = match[1].strip(), (match[2] or match[3]).strip()
         if not outer or not inner or any(char.isdigit() for char in inner):

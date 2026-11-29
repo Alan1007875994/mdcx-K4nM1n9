@@ -159,6 +159,18 @@ def classify_existing_scrape_result(
     return classification
 
 
+def _collect_work_actor_source_names(site_results) -> list[str]:
+    """Read already-fetched per-site actor values; this never issues a request."""
+    return list(
+        dict.fromkeys(
+            name
+            for data in site_results
+            for name in [*(data.actors or []), *(data.all_actors or [])]
+            if isinstance(name, str) and name.strip()
+        )
+    )
+
+
 def _deal_res(res: CrawlersResult) -> CrawlersResult:
     res.mosaic = normalize_mosaic(res.mosaic)
 
@@ -694,6 +706,7 @@ class FileScraper:
         # 使用 actors 字段补全 all_actors, 理想情况下前者应该是后者的子集
         # 对 actors 的所有后处理都需要同样地应用到 all_actors
         reduced.all_actors = list(dict.fromkeys(chain(reduced.all_actors, reduced.actors)))
+        reduced.work_actor_source_names = _collect_work_actor_source_names(all_res.values())
 
         reduced.site_log = f"\n 🌐 [website] {'-> '.join(req_info)}"
 
@@ -758,6 +771,7 @@ class FileScraper:
 
         res.actor_amazon = web_data_json.actors
         res.all_actors = list(dict.fromkeys(chain(res.all_actors, web_data_json.actors)))
+        res.work_actor_source_names = _collect_work_actor_source_names([web_data_json])
         return res
 
     async def _call_specific_crawler(
