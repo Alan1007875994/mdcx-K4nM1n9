@@ -18,6 +18,7 @@ SOURCE_OUTLINE = "これは日本語の物語です。"
 
 @pytest.fixture
 def llm(monkeypatch):
+    monkeypatch.setattr(translation.TranslationBatchTracker, "_failures", [])
     cfg = Config(translate_config=TranslateConfig(translate_by=[Translator.LLM], llm_refusal_retries=1))
     for field in (CrawlerResultFields.TITLE, CrawlerResultFields.OUTLINE):
         cfg.get_field_config(field).language = Language.ZH_CN
@@ -222,3 +223,68 @@ async def test_translation_summary_and_outline_provenance_match_actual_fields(ll
         assert "标题" not in summary and "保留原文" not in summary
         assert data.title == SOURCE_TITLE
     assert data.outline_from == ("原站点" if outcome in {"both_preserved", "title_only"} else Translator.LLM)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "outcome", ["unchanged", "both_unchanged", "blank", "failure", "skipped", "error", "success", "disabled"]
+)
+async def test_batch_summary_tracks_final_preserved_fields(llm, monkeypatch, outcome):
+    cfg, answers, _, _, logs, _ = llm
+    tracker = translation.TranslationBatchTracker
+    answers[SOURCE_TITLE] = ["译后的标题"]
+    answers[SOURCE_OUTLINE] = ["译后的简介"]
+    if outcome == "unchanged":
+        answers[SOURCE_TITLE] = ["  " + SOURCE_TITLE + "  "]
+    elif outcome == "both_unchanged":
+        answers[SOURCE_TITLE] = [SOURCE_TITLE]
+        answers[SOURCE_OUTLINE] = [SOURCE_OUTLINE]
+    elif outcome == "blank":
+        answers[SOURCE_OUTLINE] = [" ", None]
+    elif outcome == "failure":
+        answers[SOURCE_OUTLINE] = [REFUSAL, REFUSAL]
+    elif outcome == "skipped":
+        monkeypatch.setattr(core_translation, "get_translator_skip_reason", lambda engine: "未配置")
+    elif outcome == "error":
+
+        async def fail(*args, **kwargs):
+            return translation.TranslateResult("", "", "请求失败", Translator.LLM)
+
+        monkeypatch.setattr(core_translation, "translate_with_engine", fail)
+    elif outcome == "disabled":
+        cfg.get_field_config(CrawlerResultFields.TITLE).translate = False
+
+    data = CrawlersResult.empty()
+    data.title, data.outline = SOURCE_TITLE, SOURCE_OUTLINE
+    # 重复处理同片同字段，清单仍只能出现一次。
+    for _ in range(2 if outcome in {"skipped", "error"} else 1):
+        await core_translation.translate_title_outline(data, "", "TEST-001")
+    expected = {
+        "unchanged": ["标题"],
+        "both_unchanged": ["标题", "简介"],
+        "blank": ["简介"],
+        "failure": ["简介"],
+        "skipped": ["标题", "简介"],
+        "error": ["标题", "简介"],
+        "success": [],
+        "disabled": [],
+    }[outcome]
+    failures = tracker.get_failures()
+    assert [item["field"] for item in failures] == expected
+    assert all(item["number"] == "TEST-001" for item in failures)
+    for field in expected:
+        assert getattr(data, "title" if field == "标题" else "outline") == (
+            SOURCE_TITLE if field == "标题" else SOURCE_OUTLINE
+        )
+    if outcome == "failure":
+        assert failures[0]["type"] == "被拒"
+    if outcome == "unchanged":
+        assert "部分翻译完成" in logs[-1] and "保留原文：标题" in logs[-1]
+    summary = "翻译失败、保留原文清单：" + (
+        "、".join(f"TEST-001（{field}）" for field in expected) if expected else "无"
+    )
+    assert tracker.format_summary() == summary
+    monkeypatch.setattr(translation.signal, "show_log_text", lambda text: None)
+    translation._on_batch_reset()
+    assert logs[-1] == "📝 " + summary
+    assert tracker.get_failures() == []

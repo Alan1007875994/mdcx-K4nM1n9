@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import zhconv
 
 from ..base.translate import (
+    TranslationBatchTracker,
     format_translator_label,
     get_translator_skip_reason,
     translate_with_engine,
@@ -531,6 +532,14 @@ async def translate_title_outline(json_data: CrawlersResult, cd_part: str, movie
             LogBuffer.log().write(
                 f"\n 🔴 Translation failed! {translate_by} 均失败或不可用！({get_used_time(start_time)}s)"
             )
+
+        # 按最终应用结果补记兜底；底层已记录的失败由 tracker 去重并保留原因。
+        for field_name, source, applied in (
+            ("标题", trans_title, title_translation_applied),
+            ("简介", trans_outline, outline_translation_applied),
+        ):
+            if source and not applied:
+                TranslationBatchTracker.record_failure(movie_number, field_name, "未获得译文或接口不可用")
 
     # 简繁转换
     if title_language == "zh_cn" and (not trans_title or title_translation_applied or not (title_is_jp or title_is_en)):

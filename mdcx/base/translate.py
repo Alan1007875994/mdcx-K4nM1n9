@@ -164,6 +164,11 @@ class TranslationBatchTracker:
         if not movie_number and not field_name:
             return
         with cls._lock:
+            if any(
+                item["number"] == (movie_number or "未知番号") and item["field"] == (field_name or "未知字段")
+                for item in cls._failures
+            ):
+                return
             cls._failures.append(
                 {
                     "number": movie_number or "未知番号",
