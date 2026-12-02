@@ -955,7 +955,13 @@ class Scraper:
                             and "actors" in missing_required(scraper.raw_result, file_classification.scraping_type)
                         )
                         retry_sites = await retryable_sites(
-                            scraper, include_suren_missing_actors=suren_was_missing_actors
+                            scraper,
+                            include_suren_missing_actors=suren_was_missing_actors,
+                            include_missing_actors=(
+                                file_classification.scraping_type in {FixedScrapingType.YOUMA, FixedScrapingType.WUMA}
+                                and scraper.raw_result is not None
+                                and "actors" in missing_required(scraper.raw_result, file_classification.scraping_type)
+                            ),
                         )
                         retried = bool(retry_sites)
                         if retried:
@@ -971,7 +977,13 @@ class Scraper:
             else:
                 res = await scraper.run(crawl_task, file_mode)
             self._check_stop(file_info.file_show_name)
-            has_error = any(report.has_error for report in getattr(scraper, "reports", []))
+            has_error = any(report.has_quality_error for report in getattr(scraper, "reports", []))
+            missing_actors = (
+                file_classification.scraping_type in {FixedScrapingType.YOUMA, FixedScrapingType.WUMA}
+                and res is not None
+                and scraper.raw_result is not None
+                and "actors" in missing_required(scraper.raw_result, file_classification.scraping_type)
+            )
             suren_missing_actors = (
                 file_classification.scraping_type == FixedScrapingType.SUREN
                 and res is not None
@@ -1011,13 +1023,15 @@ class Scraper:
                     scraper.reports,
                 )
             if (
-                (has_error or suren_missing_actors) and bool(movie_number or file_info.appoint_url)
+                (has_error or missing_actors or suren_missing_actors) and bool(movie_number or file_info.appoint_url)
             ) or file_path in self._quality_pending:
                 before, original_reports = self._quality_first.setdefault(
                     file_path, (copy_module.deepcopy(scraper.raw_result), list(scraper.reports))
                 )
                 if not self._quality_retrying and await retryable_sites(
-                    scraper, include_suren_missing_actors=suren_missing_actors
+                    scraper,
+                    include_suren_missing_actors=suren_missing_actors,
+                    include_missing_actors=missing_actors,
                 ):
                     self._quality_pending[file_path] = scraper
                     self._quality_by_number[movie_number] = scraper

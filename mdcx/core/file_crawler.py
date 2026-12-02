@@ -311,7 +311,7 @@ class FileScraper:
     ) -> None:
         if report is None or report.missing.get("actors") in {CrawlStatus.NOT_FOUND, CrawlStatus.PARSE_ERROR}:
             return
-        issue = CrawlIssue(CrawlStatus.PARSE_ERROR, reason)
+        issue = CrawlIssue(CrawlStatus.PARSE_ERROR, reason, field="actors")
         report.issues.append(issue)
         report.missing["actors"] = CrawlStatus.PARSE_ERROR
         # BaseCrawler already observed the original report. Add only this new issue.

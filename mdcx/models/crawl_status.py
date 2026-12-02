@@ -27,6 +27,7 @@ QUALITY_FIELDS = ("score", "outline", "actors", "thumb")
 class CrawlIssue:
     status: CrawlStatus
     reason: str
+    field: str = ""
 
 
 @dataclass
@@ -38,6 +39,11 @@ class SiteReport:
     @property
     def has_error(self) -> bool:
         return any(issue.status in ERROR_STATUSES for issue in self.issues)
+
+    @property
+    def has_quality_error(self) -> bool:
+        """Actor field errors stay diagnostic; movie quality uses the merged actors."""
+        return any(issue.status in ERROR_STATUSES and issue.field != "actors" for issue in self.issues)
 
 
 observations: ContextVar[list[CrawlIssue] | None] = ContextVar("crawl_observations", default=None)

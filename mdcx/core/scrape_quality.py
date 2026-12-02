@@ -41,7 +41,7 @@ def missing_required(result, scraping_type):
     return missing
 
 
-async def retryable_sites(scraper, *, include_suren_missing_actors: bool = False):
+async def retryable_sites(scraper, *, include_suren_missing_actors: bool = False, include_missing_actors: bool = False):
     sites = []
     for report in scraper.reports:
         suren_actor_missing = (
@@ -49,7 +49,9 @@ async def retryable_sites(scraper, *, include_suren_missing_actors: bool = False
             and report.missing.get("actors") == CrawlStatus.MISSING
             and not (report.issues and all(i.status == CrawlStatus.SKIPPED for i in report.issues))
         )
-        if not report.has_error and not suren_actor_missing:
+        # Final actor absence is a movie-level failure, even if no single site
+        # reported an actor parsing error (for example an empty source chain).
+        if not report.has_quality_error and not suren_actor_missing and not include_missing_actors:
             continue
         if report.has_error and all(i.status == CrawlStatus.SKIPPED for i in report.issues):
             continue

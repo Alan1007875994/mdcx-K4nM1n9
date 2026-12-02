@@ -755,6 +755,126 @@ async def test_actor_error_allows_recovery_or_valid_secondary(monkeypatch, recov
     assert scraper.raw_result.field_sources[CrawlerResultFields.ACTORS] == ("dmm" if recovery == "full" else "javdb")
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", [FixedScrapingType.YOUMA, FixedScrapingType.WUMA, FixedScrapingType.FC2])
+@pytest.mark.parametrize("action", ["actor_empty", "actor_placeholder"])
+async def test_single_site_actor_absence_accepts_merged_result(gate_env, monkeypatch, kind, action):
+    from mdcx.models.crawl_status import BatchDiagnostics, batch_diagnostics
+    from mdcx.models.log_buffer import LogBuffer
+
+    module, info = gate_env
+    monkeypatch.setattr(module.manager.config, "fixed_scraping_type", kind)
+    for setting in ["website_wuma", "website_fc2"]:
+        monkeypatch.setattr(module.manager.config, setting, [Website.DMM, Website.JAVDB])
+    source, records = provider([action], ["actor_empty" if kind == FixedScrapingType.FC2 else "full"])
+    scraper = module.Scraper(source)
+    batch = BatchDiagnostics()
+    logs = []
+    monkeypatch.setattr(LogBuffer.log(), "write", logs.append)
+    accepted = []
+
+    class Accepted(Exception):
+        pass
+
+    def accept(result, *args):
+        accepted.append(result)
+        raise Accepted
+
+    monkeypatch.setattr(module, "show_result", accept)
+    token = batch_diagnostics.set(batch)
+    try:
+        with pytest.raises(Accepted):
+            await scraper._process_one_file(info, FileMode.Default)
+        assert not scraper._quality_pending
+        assert len(records) == 2
+        if kind == FixedScrapingType.FC2:
+            assert accepted[0].actors == []
+            assert not batch.parse_errors["dmm"]
+            assert not any("🔴 dmm: 演员" in line for line in logs)
+        else:
+            assert accepted[0].actors == ["sample actor"]
+            assert batch.parse_errors["dmm"] == 1
+            assert any("🔴 dmm: 演员" in line for line in logs)
+    finally:
+        batch_diagnostics.reset(token)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", ["error", "parse"])
+async def test_actor_absence_does_not_hide_other_site_errors(gate_env, failure):
+    module, info = gate_env
+    source, _ = provider(["actor_empty"], [failure])
+    scraper = module.Scraper(source)
+    with pytest.raises(QualityDeferred):
+        await scraper._process_one_file(info, FileMode.Default)
+    assert info.file_path in scraper._quality_pending
+
+
+@pytest.mark.asyncio
+async def test_final_actor_absence_accepts_batch_recovery(gate_env, monkeypatch):
+    module, info = gate_env
+    source, records = provider(["actor_empty", "full"], ["actor_empty", "actor_empty"])
+    scraper = module.Scraper(source)
+
+    class Accepted(Exception):
+        pass
+
+    def accept(result, *args):
+        assert result.actors == ["sample actor"]
+        raise Accepted
+
+    monkeypatch.setattr(module, "show_result", accept)
+    with pytest.raises(QualityDeferred):
+        await scraper._process_one_file(info, FileMode.Default)
+    scraper._quality_retrying = True
+    with pytest.raises(Accepted):
+        await scraper._process_one_file(info, FileMode.Default)
+    assert len(records) == 4
+    assert len(scraper._quality_summaries) == 1
+
+
+@pytest.mark.asyncio
+async def test_actor_absence_does_not_hide_same_site_request_error(gate_env, monkeypatch):
+    module, info = gate_env
+    source, _ = provider(["actor_empty"], ["full"])
+    crawler = source.crawlers[Website.DMM]
+    original_run = crawler._run
+
+    async def run(ctx):
+        record_request_error("HTTP 503")
+        return await original_run(ctx)
+
+    monkeypatch.setattr(crawler, "_run", run)
+    scraper = module.Scraper(source)
+    with pytest.raises(QualityDeferred):
+        await scraper._process_one_file(info, FileMode.Default)
+    pending = scraper._quality_pending[info.file_path]
+    assert pending.raw_result.actors == ["sample actor"]
+    assert pending.reports[0].has_quality_error
+
+
+@pytest.mark.asyncio
+async def test_final_actor_absence_retries_even_without_site_actor_parse_error(gate_env, monkeypatch):
+    module, info = gate_env
+    # An empty configured actor source chain leaves the merged field empty even
+    # when all downloaded pages have actors. Existing source priorities still apply.
+    monkeypatch.setattr(
+        Config,
+        "get_type_field_config",
+        lambda self, kind, field: FieldPriorityConfig(
+            site_prority=[] if field == CrawlerResultFields.ACTORS else [Website.DMM, Website.JAVDB]
+        ),
+    )
+    source, _ = provider(["full"], ["full"])
+    scraper = module.Scraper(source)
+    with pytest.raises(QualityDeferred):
+        await scraper._process_one_file(info, FileMode.Default)
+    assert not any(report.has_error for report in scraper._quality_pending[info.file_path].reports)
+    scraper._quality_retrying = True
+    with pytest.raises(QualityHeld, match="actors"):
+        await scraper._process_one_file(info, FileMode.Default)
+
+
 def test_actor_filter_preserves_real_names_including_mapping_entries(monkeypatch):
     from lxml import etree
 
