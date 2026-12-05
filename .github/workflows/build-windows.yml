@@ -11,7 +11,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write   # 建 Release 需要写权限；原 release.yml 在 publish job 里单独提权，本 workflow 只一个 job 故在此声明
 
 concurrency:
   group: build-windows-${{ github.event.inputs.tag }}
