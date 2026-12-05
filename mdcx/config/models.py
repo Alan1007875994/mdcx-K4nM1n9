@@ -108,6 +108,13 @@ class TranslateConfig(BaseModel):
     local_model_search_root: str = Field(default="", title="本机模型查找盘符或目录")
     local_model_server_path: str = Field(default="", title="本机 llama-server 程序路径")
     local_model_path: str = Field(default="", title="本机 Hy-MT2 模型路径")
+    local_model_port: int = Field(
+        default=8080,
+        ge=1,
+        le=65535,
+        title="本机模型服务端口",
+        description="本机 llama-server 监听的端口，默认 8080；本机模型和备用接口地址都使用它。",
+    )
 
     @field_validator("translate_by", mode="before")
     @classmethod
