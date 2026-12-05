@@ -83,6 +83,8 @@ def load_llm_settings(window):
     ui.comboBox_hymt2_server.addItem(display_path(tc.local_model_server_path))
     ui.comboBox_hymt2_model.clear()
     ui.comboBox_hymt2_model.addItem(display_path(tc.local_model_path))
+    ui.spinBox_hymt2_port.setValue(tc.local_model_port)
+    window.local_model_controller.sync_port()
 
 
 def save_llm_settings(window):
@@ -99,3 +101,5 @@ def save_llm_settings(window):
     tc.local_model_search_root = ui.lineEdit_hymt2_root.text().strip()
     tc.local_model_server_path = ui.comboBox_hymt2_server.currentText().strip()
     tc.local_model_path = ui.comboBox_hymt2_model.currentText().strip()
+    tc.local_model_port = ui.spinBox_hymt2_port.value()
+    window.local_model_controller.sync_port()

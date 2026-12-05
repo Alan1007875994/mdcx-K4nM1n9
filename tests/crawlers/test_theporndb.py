@@ -23,7 +23,7 @@ class FakeTheporndbSearchClient:
     async def get_json(self, url, **kwargs):
         if url == "https://api.theporndb.net/scenes/hash/fakehash":
             return None, "HTTP 404"
-        if url == "https://api.theporndb.net/scenes?parse=nurumassage 2026-02-23&per_page=100":
+        if url == "https://api.theporndb.net/scenes?parse=nurumassage%202026-02-23&per_page=25":
             return {"data": [_api_data("nurumassage-ellie-nova", "scenes", title="Ellie Nova", date="2026-02-23")]}, ""
         if url == "https://api.theporndb.net/scenes/nurumassage-ellie-nova":
             return {"data": _api_data("nurumassage-ellie-nova", "scenes", title="Ellie Nova", date="2026-02-23")}, ""
@@ -131,7 +131,7 @@ async def test_theporndb_crawler_continues_search_when_hash_misses(monkeypatch: 
     assert res.data.title == "Ellie Nova"
     assert res.debug_info.search_urls == [
         "https://api.theporndb.net/scenes/hash/fakehash",
-        "https://api.theporndb.net/scenes?parse=nurumassage 2026-02-23&per_page=100",
+        "https://api.theporndb.net/scenes?parse=nurumassage%202026-02-23&per_page=25",
     ]
 
 

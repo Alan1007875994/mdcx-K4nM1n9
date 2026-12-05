@@ -13,11 +13,12 @@ from PyQt6.QtWidgets import (
     QLineEdit,
     QProgressBar,
     QPushButton,
+    QSpinBox,
     QWidget,
 )
 
 from mdcx.config.manager import manager
-from mdcx.local_model import LOCAL_URL, LocalModelService, discover, model_alias
+from mdcx.local_model import DEFAULT_PORT, LocalModelService, discover, local_api_url, model_alias
 from mdcx.signals import signal_qt
 
 from .settings_layout import setting_row
@@ -55,6 +56,13 @@ def setup_local_model_controls(window, layout):
         row.addWidget(combo, 1)
         row.addWidget(button)
         setting_row(grid, index, title, row)
+    port = QSpinBox()
+    port.setRange(1, 65535)
+    port.setValue(DEFAULT_PORT)
+    port.setToolTip("本机 llama-server 监听的端口；本机模型与备用接口地址都使用它。改端口后需重新启动备用模型。")
+    port.setObjectName("spinBox_hymt2_port")
+    ui.spinBox_hymt2_port = port
+    setting_row(grid, 4, "服务端口：", port)
     actions = QHBoxLayout()
     for name, title in (
         ("find", "查找 / 验证路径"),
@@ -67,24 +75,24 @@ def setup_local_model_controls(window, layout):
         button.setObjectName(f"pushButton_hymt2_{name}")
         setattr(ui, f"pushButton_hymt2_{name}", button)
         actions.addWidget(button)
-    grid.addLayout(actions, 4, 0, 1, 2)
+    grid.addLayout(actions, 5, 0, 1, 2)
     ui.progressBar_hymt2 = QProgressBar()
     ui.progressBar_hymt2.setRange(0, 0)
     ui.progressBar_hymt2.setFixedHeight(6)
     ui.progressBar_hymt2.setTextVisible(False)
     ui.progressBar_hymt2.hide()
-    grid.addWidget(ui.progressBar_hymt2, 5, 0, 1, 2)
+    grid.addWidget(ui.progressBar_hymt2, 6, 0, 1, 2)
     ui.label_hymt2_status = QLabel("未启动；云端主模型仍为主接口。")
     ui.label_hymt2_status.setTextFormat(Qt.TextFormat.PlainText)
     ui.label_hymt2_status.setWordWrap(True)
-    grid.addWidget(ui.label_hymt2_status, 6, 0, 1, 2)
+    grid.addWidget(ui.label_hymt2_status, 7, 0, 1, 2)
     note = QLabel(
         "首次选择盘符后查找；多份安装可从列表选择，路径随底部“保存”记忆。\n"
         "查找列出有效 GGUF，默认优先 Hy-MT2；切换模型前请先停止正在运行的服务。\n"
         "启动成功只填写备用接口，请保存后刮削。外部服务仅复用；本软件启动的服务会在退出时停止。"
     )
     note.setWordWrap(True)
-    grid.addWidget(note, 7, 0, 1, 2)
+    grid.addWidget(note, 8, 0, 1, 2)
     layout.addWidget(panel)
 
 
@@ -110,7 +118,7 @@ class LocalModelController(QObject):
     def __init__(self, window):
         super().__init__(window)
         self.window, self.ui = window, window.Ui
-        self.service = LocalModelService()
+        self.service = LocalModelService(self._port())
         self.busy = ""
         self.checking = False
         self.operation_generation = 0
@@ -144,6 +152,14 @@ class LocalModelController(QObject):
         self.timer.timeout.connect(self.check)
         self.timer.start()
         self.refresh_buttons()
+
+    def _port(self) -> int:
+        return getattr(manager.config.translate_config, "local_model_port", DEFAULT_PORT)
+
+    def sync_port(self):
+        """配置里的端口变化后同步给服务；正在运行的服务要先停止才会换端口。"""
+        if not self.service.owned:
+            self.service.port = self._port()
 
     def _scrape_started(self):
         self.scraping = True
@@ -213,6 +229,7 @@ class LocalModelController(QObject):
     def start(self):
         if self.busy:
             return
+        self.sync_port()
         self.service.cancel.clear()
         server, model = self.paths()
         parents = [manager.path.parent / "logs" / "hymt2"]
@@ -315,7 +332,7 @@ class LocalModelController(QObject):
 
     def apply_fallback(self, model_id=None):
         # All other cloud, prompt, temperature, retry and translator settings stay untouched.
-        self.ui.lineEdit_llm_fallback_url.setText(LOCAL_URL)
+        self.ui.lineEdit_llm_fallback_url.setText(local_api_url(self._port()))
         self.ui.lineEdit_llm_fallback_model.setText(
             model_id or self.service.model_id or model_alias(self.ui.comboBox_hymt2_model.currentText().strip())
         )
