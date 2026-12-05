@@ -5,6 +5,7 @@ from pathlib import Path
 from PyQt6.QtCore import QDir, QObject, QStandardPaths, Qt, QTimer, QUrl, pyqtSignal
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFileDialog,
     QGridLayout,
@@ -34,7 +35,11 @@ def setup_local_model_controls(window, layout):
     grid.setVerticalSpacing(8)
     grid.setColumnStretch(1, 1)
     title = QLabel("本机模型管理（备用，默认 Hy-MT2）")
-    grid.addWidget(title, 0, 0, 1, 2)
+    grid.addWidget(title, 0, 0)
+    ui.checkBox_hymt2_autostart = QCheckBox("打开软件时自动启动")
+    ui.checkBox_hymt2_autostart.setObjectName("checkBox_hymt2_autostart")
+    ui.checkBox_hymt2_autostart.setToolTip("只自动拉起本机模型服务；是否用它翻译仍由备用接口配置决定。")
+    grid.addWidget(ui.checkBox_hymt2_autostart, 0, 1, Qt.AlignmentFlag.AlignRight)
     ui.lineEdit_hymt2_root = QLineEdit()
     ui.lineEdit_hymt2_root.setPlaceholderText("大概在哪个盘，例如 H；也可输入 H D 或选择目录")
     ui.pushButton_hymt2_root = QPushButton("选择位置…")
@@ -125,6 +130,7 @@ class LocalModelController(QObject):
         self.closed = False
         self.config_generation = 0
         self.scraping = False
+        self.autostarted = False
         self.discovery_cancel = threading.Event()
         self.progress.connect(self.ui.label_hymt2_status.setText)
         self.finished.connect(self._finished)
@@ -226,6 +232,19 @@ class LocalModelController(QObject):
     def paths(self):
         return self.ui.comboBox_hymt2_server.currentText().strip(), self.ui.comboBox_hymt2_model.currentText().strip()
 
+    def autostart(self):
+        """窗口建好、配置填完后触发一次；只拉起服务，不改翻译路由。"""
+        if self.closed or self.busy:
+            return
+        if not self.ui.checkBox_hymt2_autostart.isChecked():
+            self.ui.label_hymt2_status.setText("未启动；已关闭“打开软件时自动启动”。")
+            return
+        server, model = self.paths()
+        if not server or not model or not Path(server).is_file() or not Path(model).is_file():
+            return
+        self.autostarted = True
+        self.start()
+
     def start(self):
         if self.busy:
             return
@@ -272,6 +291,8 @@ class LocalModelController(QObject):
     def _finished(self, operation, value, generation=None):
         if self.closed:
             return
+        autostarted = self.autostarted
+        self.autostarted = False
         if operation == "check":
             self.checking = False
             if self.busy or generation != self.operation_generation:
@@ -320,7 +341,10 @@ class LocalModelController(QObject):
         elif operation == "start":
             self.apply_fallback(value)
             owner = "本软件管理" if self.service.owned else "复用外部服务，不在此停止"
-            self.ui.label_hymt2_status.setText(f"已就绪（{owner}）：{value}。请在页面底部保存备用设置。")
+            if autostarted:
+                self.ui.label_hymt2_status.setText(f"已自动就绪（{owner}）：{value}；是否用本机翻译由备用接口配置决定。")
+            else:
+                self.ui.label_hymt2_status.setText(f"已就绪（{owner}）：{value}。请在页面底部保存备用设置。")
         elif operation == "stop":
             self.ui.label_hymt2_status.setText("已停止并释放本软件模型；云端主模型仍为主接口。")
         elif operation == "check":

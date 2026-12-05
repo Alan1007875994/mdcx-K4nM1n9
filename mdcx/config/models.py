@@ -115,6 +115,11 @@ class TranslateConfig(BaseModel):
         title="本机模型服务端口",
         description="本机 llama-server 监听的端口，默认 8080；本机模型和备用接口地址都使用它。",
     )
+    local_model_autostart: bool = Field(
+        default=True,
+        title="打开软件时自动启动本机模型服务",
+        description="只自动拉起服务使其就绪，不改变翻译时是否使用本机模型；路径未配置完整时自动跳过。",
+    )
 
     @field_validator("translate_by", mode="before")
     @classmethod

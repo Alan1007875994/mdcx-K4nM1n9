@@ -55,6 +55,7 @@ jobs:
           tests/crawlers/test_theporndb.py
           tests/crawlers/test_theporndb_rate_limit.py
           tests/test_local_model.py
+          tests/test_local_model_autostart.py
 
       - name: Build Windows application (named mdcx-K4nM1n9)
         shell: bash

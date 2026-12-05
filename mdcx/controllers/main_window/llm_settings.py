@@ -1,4 +1,5 @@
 from pydantic import HttpUrl
+from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QDoubleSpinBox, QLabel, QLineEdit, QPushButton, QSpinBox
 
 from mdcx.config.manager import manager
@@ -47,7 +48,7 @@ def setup_llm_settings(window):
     ui.spinBox_llm_max_try.setMinimum(1)
     help_text = QLabel(
         "日常方案：云端主模型 → 同模型重试一次 → 本机备用 → 对应字段原文。\n"
-        "本机需手动启动；配置使用页面底部“保存”。备用地址留空可停用。"
+        "本机默认随软件启动（可在上方关闭）；配置使用页面底部“保存”。备用地址留空可停用。"
     )
     help_text.setWordWrap(True)
     grid.addWidget(help_text, 21, 0, 1, 2)
@@ -66,6 +67,7 @@ def setup_llm_settings(window):
     stack_settings_page(page)
     load_llm_settings(window)
     update_local_mode()
+    QTimer.singleShot(0, window.local_model_controller.autostart)
 
 
 def load_llm_settings(window):
@@ -84,6 +86,7 @@ def load_llm_settings(window):
     ui.comboBox_hymt2_model.clear()
     ui.comboBox_hymt2_model.addItem(display_path(tc.local_model_path))
     ui.spinBox_hymt2_port.setValue(tc.local_model_port)
+    ui.checkBox_hymt2_autostart.setChecked(getattr(tc, "local_model_autostart", True))
     window.local_model_controller.sync_port()
 
 
@@ -102,4 +105,5 @@ def save_llm_settings(window):
     tc.local_model_server_path = ui.comboBox_hymt2_server.currentText().strip()
     tc.local_model_path = ui.comboBox_hymt2_model.currentText().strip()
     tc.local_model_port = ui.spinBox_hymt2_port.value()
+    tc.local_model_autostart = ui.checkBox_hymt2_autostart.isChecked()
     window.local_model_controller.sync_port()
