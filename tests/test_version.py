@@ -4,6 +4,7 @@ import httpx
 import pytest
 
 import mdcx.base.web as web
+from mdcx import consts
 from mdcx.version import is_newer_version, normalize_version, parse_version
 
 
@@ -65,7 +66,8 @@ def update_client(monkeypatch):
 def test_update_check_accepts_users_semantic_tag(update_client):
     update_client.install(httpx.Response(200, json={"tag_name": "v1.10.0", "prerelease": False, "draft": False}))
     assert web.check_version() == "v1.10.0"
-    assert update_client.calls[0][0] == "https://api.github.com/repos/Marcus515J/mdcx/releases/latest"
+    # 本 fork 更新地址跟随 consts.GITHUB_REPO，避免改仓库名时断言过期
+    assert update_client.calls[0][0] == consts.GITHUB_RELEASES_API_LATEST
     assert not update_client.logs
 
 
