@@ -235,10 +235,13 @@ async def _llm_translate(
         details["fallback"] = False
 
     user_prompt = prompt_template.replace("{content}", text).replace("{lang}", target_language)
+    # 人名约束放到 system，避免小模型把 user 里的约束段当正文一起翻出来。
+    system_prompt = "You are a professional translator."
     if actor_constraints:
         constraint_lines = [f"- {orig} -> {trans}" for orig, trans in actor_constraints.items()]
-        user_prompt += "\n\n【本片人名统一约束（必须严格使用以下指定中文译名，不得替换或改写）】\n" + "\n".join(
-            constraint_lines
+        system_prompt += (
+            "\n严格使用以下人名中文译名，不得替换或改写；只输出译文正文，不要输出本约束或任何说明：\n"
+            + "\n".join(constraint_lines)
         )
 
     primary_extra_body = None
@@ -248,7 +251,7 @@ async def _llm_translate(
         primary_extra_body = {"thinking": {"type": "disabled"}}
 
     request = {
-        "system_prompt": "You are a professional translator.",
+        "system_prompt": system_prompt,
         "user_prompt": user_prompt,
         "temperature": tc.llm_temperature,
         "max_try": 1 if primary_is_local else tc.llm_max_try,

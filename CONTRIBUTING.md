@@ -9,8 +9,9 @@
 ### clone
 
 ```bash
-git clone https://github.com/Marcus515J/mdcx.git
-cd mdcx
+# 换成你自己 fork 的仓库地址
+git clone https://github.com/<你的账号>/mdcx-K4nM1n9.git
+cd mdcx-K4nM1n9
 uv sync --locked --python 3.13 --dev
 uv run pre-commit install
 uv pip install -e .

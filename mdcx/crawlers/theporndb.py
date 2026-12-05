@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 import os.path
 import re
+from datetime import datetime
 from difflib import SequenceMatcher
 from typing import Literal, override
+from urllib.parse import quote, urlencode
 
 import oshash
 
@@ -20,6 +22,30 @@ TheporndbKind = Literal["scenes", "movies"]
 
 def similarity(a, b):
     return SequenceMatcher(None, a, b).ratio()
+
+
+def is_rate_limited(error) -> bool:
+    """ThePornDB 命中 Cloudflare 限流（HTTP 429）或本机冷却时的错误判定。"""
+    text = str(error or "")
+    return "429" in text or "限流" in text
+
+
+def iter_names(items) -> list[str]:
+    """从 `[{name: ...}, ...]` 结构取非空名称，容忍 None 与脏数据。"""
+    names = []
+    for each in items or []:
+        name = each.get("name") if isinstance(each, dict) else None
+        if name:
+            names.append(str(name))
+    return names
+
+
+def day_diff(lhs: str, rhs: str) -> int | None:
+    """两个 YYYY-MM-DD 日期相差天数（绝对值），任一侧解析失败返回 None。"""
+    try:
+        return abs((datetime.strptime(lhs, "%Y-%m-%d") - datetime.strptime(rhs, "%Y-%m-%d")).days)
+    except (TypeError, ValueError):
+        return None
 
 
 def get_year(release):
@@ -69,27 +95,30 @@ def read_data(data, kind: TheporndbKind):
     except Exception:
         studio = ""
     publisher = studio
-    try:
-        director = data["director"]["name"]
-    except Exception:
-        director = ""
-    tag_list = []
-    try:
-        for each in data["tags"]:
-            tag_list.append(each["name"])
-    except Exception:
-        pass
+    # 接口返回 directors 数组，早期按单数 director 对象取值导致导演恒空。
+    directors = iter_names(data.get("directors"))
+    if not directors:
+        try:
+            directors = iter_names([data["director"]])
+        except Exception:
+            pass
+    tag_list = iter_names(data.get("tags"))
     slug = data.get("slug") or ""
     real_url = f"https://api.theporndb.net/{kind}/{slug}" if slug else ""
     all_actor_list = []
     actor_list = []
-    try:
-        for each in data.get("performers") or []:
-            all_actor_list.append(each["name"])
-            if each["parent"]["extras"]["gender"] != "Male":
-                actor_list.append(each["name"])
-    except Exception as error:
-        record_parse_error(error)
+    for each in data.get("performers") or []:
+        name = each.get("name") if isinstance(each, dict) else None
+        if not name:
+            continue
+        all_actor_list.append(name)
+        # 单条早期条目缺 parent.extras.gender 时按演员保留，不再截断后续演员
+        try:
+            gender = each["parent"]["extras"]["gender"]
+        except (KeyError, TypeError):
+            gender = ""
+        if gender != "Male":
+            actor_list.append(name)
     number = get_number(series, release, title)
     return CrawlerData(
         number=number,
@@ -105,7 +134,7 @@ def read_data(data, kind: TheporndbKind):
         runtime=runtime,
         score="",
         series=series,
-        directors=[director] if director else [],
+        directors=directors,
         studio=studio,
         publisher=publisher,
         thumb=cover,
@@ -153,19 +182,24 @@ def get_real_url(res_search, file_path, series_ex, date, kind: TheporndbKind):
                     actor_list_nospace.append(ac.replace(" ", ""))
                 res_actor_title_space = (" ".join(actor_list_space) + " " + res_title_space).replace("  ", " ")
 
+                # 发布日与站点收录日可能相差一天，放宽到 ±1 天；完全命中仍优先
+                close_date = bool(date) and (day_diff(date, res_date) or 0) <= 1
+                exact_date = bool(date) and res_date == date
                 if series_ex:
                     if series_ex == res_series or series_ex in res_url:
-                        if date and res_date == date:
+                        if exact_date:
                             res_date_list.append([res_id_url, res_actor_title_space])
-                        elif res_title_nospace in temp_file_path_nospace:
+                        elif close_date and res_title_nospace in temp_file_path_nospace:
                             res_title_list.append([res_id_url, res_actor_title_space])
-                        elif actor_list_nospace and len(actor_list_nospace) >= actor_number:
+                        elif close_date and actor_list_nospace and len(actor_list_nospace) >= actor_number:
                             for a in actor_list_nospace:
                                 if a not in temp_file_path_nospace:
                                     break
                             else:
                                 res_actor_list.append([res_id_url, res_actor_title_space])
-                    elif date and res_date == date and res_title_nospace in temp_file_path_nospace:
+                    elif exact_date and res_title_nospace in temp_file_path_nospace:
+                        res_title_list.append([res_id_url, res_actor_title_space])
+                    elif close_date and res_title_nospace in temp_file_path_nospace:
                         res_title_list.append([res_id_url, res_actor_title_space])
                 elif kind == "scenes" or res_title_nospace in temp_file_path_nospace:
                     res_title_list.append([res_id_url, res_actor_title_space])
@@ -201,7 +235,13 @@ def get_search_keyword(file_path):
         keyword_list.append(series_ex + " " + " ".join(temp_title_list[:2]))
     else:
         keyword_list.append(" ".join(file_name.split(".")[:2]).replace("-", " "))
-    return keyword_list, series_ex, date
+    # 过滤空白与重复关键词，避免无效请求消耗同一份限流配额
+    deduped = []
+    for keyword in keyword_list:
+        keyword = keyword.strip()
+        if keyword and keyword not in deduped:
+            deduped.append(keyword)
+    return deduped, series_ex, date
 
 
 class TheporndbCrawler(BaseCrawler):
@@ -240,6 +280,11 @@ class TheporndbCrawler(BaseCrawler):
                 record_status(getattr(e, "status", CrawlStatus.PARSE_ERROR), e)
                 errors.append(f"{kind}: {e}")
                 ctx.debug(f"{kind} 获取失败，尝试下一类型: {e}")
+                # scenes / movies 打的是同一主机、同一份限流配额；命中限流时换
+                # 类型只会在同一窗口里再消耗一轮请求，直接终止交给上层判定失败
+                if is_rate_limited(e):
+                    ctx.debug("命中站点限流，跳过剩余类型")
+                    break
         raise CrawlerNotFound("；".join(errors))
 
     async def _scrape_kind(self, ctx: Context, kind: TheporndbKind) -> CrawlerData:
@@ -263,6 +308,9 @@ class TheporndbCrawler(BaseCrawler):
                             raise CrawlerRequestError(
                                 f"请检查 API Token 是否正确: {manager.config.theporndb_api_token}"
                             )
+                        if is_rate_limited(error):
+                            # 限流时继续文件名搜索只会消耗同一份配额，直接交给上层判定失败
+                            raise CrawlerRequestError(f"请求错误: {error}")
                         ctx.debug(f"Hash 请求失败，继续文件名搜索: {error}")
                         hash_search = {}
                     hash_data = hash_search.get("data")
@@ -275,9 +323,14 @@ class TheporndbCrawler(BaseCrawler):
 
             search_keyword_list, series_ex, date = get_search_keyword(file_path)
             last_search_url = ""
-            for search_keyword in search_keyword_list:
+            matched_url = ""
+            for index, search_keyword in enumerate(search_keyword_list):
                 query = "parse" if kind == "scenes" else "q"
-                last_search_url = f"{self.base_url}/{kind}?{query}={search_keyword}&per_page=100"
+                # 关键词含空格（系列名 + 日期），必须编码后再拼接，
+                # 否则会被 URL 校验当作异常字符串，刷出大量无意义的清理日志；
+                # per_page 上限为 25，超过接口直接返回 422，文件名搜索整条链路失效。
+                params = urlencode({query: search_keyword, "per_page": 25}, quote_via=quote)
+                last_search_url = f"{self.base_url}/{kind}?{params}"
                 ctx.debug(f"请求地址: {last_search_url}")
                 ctx.debug_info.search_urls = [*(ctx.debug_info.search_urls or []), last_search_url]
                 res_search, error = await self.async_client.get_json(last_search_url, headers=headers)
@@ -286,11 +339,16 @@ class TheporndbCrawler(BaseCrawler):
                         raise CrawlerRequestError(f"请检查 API Token 是否正确: {manager.config.theporndb_api_token}")
                     raise CrawlerRequestError(f"请求错误: {error}")
 
-                real_url = get_real_url(res_search, file_path, series_ex, date, kind)
-                if real_url:
+                matched_url = get_real_url(res_search, file_path, series_ex, date, kind)
+                if matched_url:
                     break
-            else:
+                # 首个关键词已有结果但没匹配，说明站点确实没有对应内容；第二个
+                # 关键词更宽泛，继续搜只会多消耗一次同一主机、同一份配额的请求
+                if index == 0 and isinstance(res_search, dict) and res_search.get("data"):
+                    break
+            if not matched_url:
                 raise CrawlerNotFound(f"未找到匹配的内容: {last_search_url}")
+            real_url = matched_url
 
         ctx.debug(f"番号地址: {real_url}")
         ctx.debug_info.detail_urls = [*(ctx.debug_info.detail_urls or []), real_url]

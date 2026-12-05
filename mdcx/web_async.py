@@ -168,6 +168,16 @@ async def _html_slot():
 
 
 class AsyncWebLimiters:
+    # 默认对所有域名启用 8 req/s 的速率限制。少数站点对同一 IP 的瞬时请求密度
+    # 极为敏感，单独收紧速率，避免并发刮削时打穿限流窗口导致整批 429。
+    DEFAULT_RATE = 8.0
+    HOST_RATE_OVERRIDES: dict[str, float] = {
+        # ThePornDB 的限流由 Cloudflare 计数窗口触发（Error 1015，约 20 次/10 秒），
+        # 默认 8 req/s（480 次/分钟）在并发刮削时几秒内就能打穿，压到 1.5 req/s
+        # （90 次/分钟）留出余量，与上游修复保持一致。
+        "api.theporndb.net": 1.5,
+    }
+
     def __init__(self):
         self.limiters: dict[str, AsyncLimiter] = {
             "127.0.0.1": AsyncLimiter(300, 1),
@@ -175,8 +185,9 @@ class AsyncWebLimiters:
         }
 
     def get(self, key: str, rate: float = 8, period: float = 1) -> AsyncLimiter:
-        """默认对所有域名启用 8 req/s 的速率限制"""
-        return self.limiters.setdefault(key, AsyncLimiter(rate, period))
+        """默认对所有域名启用 8 req/s 的速率限制，敏感站点按覆盖表收紧"""
+        effective = self.HOST_RATE_OVERRIDES.get(key, rate)
+        return self.limiters.setdefault(key, AsyncLimiter(effective, period))
 
     def remove(self, key: str):
         if key in self.limiters:

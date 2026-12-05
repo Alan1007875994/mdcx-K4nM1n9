@@ -1,9 +1,8 @@
 name: Build and Release
 
 on:
-  push:
-    tags:
-      - 'v*.*.*'
+  # 本 fork 定制：去掉 push tag 自动触发，避免与本 fork 的 build-windows.yml
+  # 在同一标签上重复建 Release；原流程仍可手动 workflow_dispatch 使用。
   workflow_dispatch:
     inputs:
       tag:

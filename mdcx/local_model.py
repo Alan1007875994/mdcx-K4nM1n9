@@ -21,8 +21,16 @@ from pathlib import Path
 import httpx
 
 MODEL_ALIAS = "HY-MT2-7B-Q8_0"
-LOCAL_URL = "http://127.0.0.1:8080/v1"
+DEFAULT_PORT = 8080
 SKIP_DIRECTORIES = {"$recycle.bin", "system volume information", "windows", "_待删"}
+
+
+def local_base_url(port: int = DEFAULT_PORT) -> str:
+    return f"http://127.0.0.1:{port}"
+
+
+def local_api_url(port: int = DEFAULT_PORT) -> str:
+    return f"{local_base_url(port)}/v1"
 
 
 def model_alias(path: str) -> str:
@@ -158,7 +166,8 @@ def discover(
 
 
 class LocalModelService:
-    def __init__(self):
+    def __init__(self, port: int = DEFAULT_PORT):
+        self.port = port
         self.process: subprocess.Popen | None = None
         self.reused = False
         self.model_id = ""
@@ -176,10 +185,10 @@ class LocalModelService:
     def ready_model(self) -> str:
         try:
             with httpx.Client(trust_env=False, follow_redirects=False, timeout=1.5) as client:
-                health = client.get("http://127.0.0.1:8080/health")
+                health = client.get(f"{local_base_url(self.port)}/health")
                 if health.status_code != 200 or health.json().get("status") != "ok":
                     return ""
-                models = client.get(f"{LOCAL_URL}/models")
+                models = client.get(f"{local_api_url(self.port)}/models")
                 if models.status_code != 200:
                     return ""
                 for model in models.json().get("data", []):
@@ -227,15 +236,15 @@ class LocalModelService:
         if ready:
             if self.expected_model and model_family(ready) != model_family(self.expected_model):
                 raise RuntimeError(
-                    f"端口 8080 已运行 {ready}；请先停止已有服务，再启动所选模型 {self.expected_model}。"
+                    f"端口 {self.port} 已运行 {ready}；请先停止已有服务，再启动所选模型 {self.expected_model}。"
                 )
             self.reused, self.model_id = True, ready
             progress(f"复用已就绪的本机服务 {ready}；由其他程序管理。")
             return ready
         try:
-            with socket.create_connection(("127.0.0.1", 8080), timeout=1):
+            with socket.create_connection(("127.0.0.1", self.port), timeout=1):
                 raise RuntimeError(
-                    "端口 8080 已占用，但所选本机模型尚未就绪；请等待已有服务加载，或关闭占用程序后重试。"
+                    f"端口 {self.port} 已占用，但所选本机模型尚未就绪；请等待已有服务加载，或关闭占用程序后重试。"
                 )
         except OSError:
             pass
@@ -258,7 +267,7 @@ class LocalModelService:
                 "--host",
                 "127.0.0.1",
                 "--port",
-                "8080",
+                str(self.port),
                 "--alias",
                 self.expected_model,
             ]
