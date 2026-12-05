@@ -35,11 +35,7 @@ def setup_local_model_controls(window, layout):
     grid.setVerticalSpacing(8)
     grid.setColumnStretch(1, 1)
     title = QLabel("本机模型管理（备用，默认 Hy-MT2）")
-    grid.addWidget(title, 0, 0)
-    ui.checkBox_hymt2_autostart = QCheckBox("打开软件时自动启动")
-    ui.checkBox_hymt2_autostart.setObjectName("checkBox_hymt2_autostart")
-    ui.checkBox_hymt2_autostart.setToolTip("只自动拉起本机模型服务；是否用它翻译仍由备用接口配置决定。")
-    grid.addWidget(ui.checkBox_hymt2_autostart, 0, 1, Qt.AlignmentFlag.AlignRight)
+    grid.addWidget(title, 0, 0, 1, 2)
     ui.lineEdit_hymt2_root = QLineEdit()
     ui.lineEdit_hymt2_root.setPlaceholderText("大概在哪个盘，例如 H；也可输入 H D 或选择目录")
     ui.pushButton_hymt2_root = QPushButton("选择位置…")
@@ -97,7 +93,13 @@ def setup_local_model_controls(window, layout):
         "启动成功只填写备用接口，请保存后刮削。外部服务仅复用；本软件启动的服务会在退出时停止。"
     )
     note.setWordWrap(True)
-    grid.addWidget(note, 8, 0, 1, 2)
+    ui.checkBox_hymt2_autostart = QCheckBox("打开软件时自动启动")
+    ui.checkBox_hymt2_autostart.setObjectName("checkBox_hymt2_autostart")
+    ui.checkBox_hymt2_autostart.setToolTip("只自动拉起本机模型服务；是否用它翻译仍由备用接口配置决定。")
+    note_row = QHBoxLayout()
+    note_row.addWidget(note, 1)
+    note_row.addWidget(ui.checkBox_hymt2_autostart)
+    grid.addLayout(note_row, 8, 0, 1, 2)
     layout.addWidget(panel)
 
 
@@ -342,7 +344,9 @@ class LocalModelController(QObject):
             self.apply_fallback(value)
             owner = "本软件管理" if self.service.owned else "复用外部服务，不在此停止"
             if autostarted:
-                self.ui.label_hymt2_status.setText(f"已自动就绪（{owner}）：{value}；是否用本机翻译由备用接口配置决定。")
+                self.ui.label_hymt2_status.setText(
+                    f"已自动就绪（{owner}）：{value}；是否用本机翻译由备用接口配置决定。"
+                )
             else:
                 self.ui.label_hymt2_status.setText(f"已就绪（{owner}）：{value}。请在页面底部保存备用设置。")
         elif operation == "stop":

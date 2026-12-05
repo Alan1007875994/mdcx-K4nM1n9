@@ -1,7 +1,5 @@
 """ThePornDB 限流与字段容错回归测试（对应上游 ef2c27e5 / da3573ec / 2676dd39）。"""
 
-import pytest
-
 from mdcx.crawlers.theporndb import day_diff, is_rate_limited, iter_names, read_data
 from mdcx.web_async import AsyncWebLimiters
 

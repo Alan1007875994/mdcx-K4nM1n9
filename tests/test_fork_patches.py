@@ -31,13 +31,18 @@ async def test_actor_constraints_go_to_system_not_user(monkeypatch):
         llm_client = FakeClient()
 
     class Ctx:
-        async def __aenter__(self): return Computed()
-        async def __aexit__(self, *args): return False
+        async def __aenter__(self):
+            return Computed()
+
+        async def __aexit__(self, *args):
+            return False
 
     monkeypatch.setattr("mdcx.base.translate.manager.acquire_computed", lambda: Ctx())
     out = await _llm_translate(
-        "原文", "请把{content}翻成{lang}",
-        details=None, actor_constraints={"葵つかさ": "葵司"},
+        "原文",
+        "请把{content}翻成{lang}",
+        details=None,
+        actor_constraints={"葵つかさ": "葵司"},
     )
     assert out == "译文"
     assert "葵つかさ -> 葵司" in captured["system"]
