@@ -478,40 +478,6 @@ class Scraper:
         self._check_stop("开始处理")
         # Explicit/resumed tasks also bypass site search for quarantined or matched files.
         file_path, count, count_all = task
-        _, _, unknown_words = parse_evaluation_suffix(file_path.stem)
-        if unknown_words:
-            self._evaluation_held[file_path] = unknown_words
-            signal.show_log_text(
-                f'<font color="red"> 🔴 评价后缀含词表外的词：{escape(" ".join(unknown_words))} — {escape(str(file_path))}</font>'
-            )
-            Flags.counting_order += 1
-            Flags.scrape_starting += 1
-            Flags.scrape_started += 1
-            Flags.scrape_done += 1
-            Flags.scrape_processed += 1
-            self._show_progress(count_all)
-            return
-        if _is_garbage_directory(file_path.parent) or (
-            manager.config.garbage_enabled
-            and await asyncio.to_thread(
-                _process_garbage_file,
-                file_path,
-                defer_folder=file_path.parent not in get_movie_path_setting().movie_paths,
-            )
-        ):
-            if file_path in Flags.remain_list:
-                Flags.remain_list.remove(file_path)
-                Flags.can_save_remain = True
-            Flags.counting_order += 1
-            Flags.scrape_starting += 1
-            Flags.scrape_started += 1
-            Flags.scrape_done += 1
-            if self._quality_retrying:
-                self._retry_display_done += 1
-            else:
-                Flags.scrape_processed += 1
-            self._show_progress(count_all)
-            return
         Flags.counting_order += 1
         count = Flags.counting_order
 
@@ -529,6 +495,40 @@ class Scraper:
             self._check_stop(show_name)
             await asyncio.sleep(1)
 
+        _, _, unknown_words = parse_evaluation_suffix(file_path.stem)
+        if unknown_words:
+            self._evaluation_held[file_path] = unknown_words
+            signal.show_log_text(
+                f'<font color="red"> 🔴 评价后缀含词表外的词：{escape(" ".join(unknown_words))} — {escape(str(file_path))}</font>'
+            )
+            Flags.scrape_starting += 1
+            Flags.scrape_started += 1
+            Flags.scrape_done += 1
+            Flags.scrape_processed += 1
+            self._show_progress(count_all)
+            await self._complete_attempt(show_name)
+            return
+        if _is_garbage_directory(file_path.parent) or (
+            manager.config.garbage_enabled
+            and await asyncio.to_thread(
+                _process_garbage_file,
+                file_path,
+                defer_folder=file_path.parent not in get_movie_path_setting().movie_paths,
+            )
+        ):
+            if file_path in Flags.remain_list:
+                Flags.remain_list.remove(file_path)
+                Flags.can_save_remain = True
+            Flags.scrape_starting += 1
+            Flags.scrape_started += 1
+            Flags.scrape_done += 1
+            if self._quality_retrying:
+                self._retry_display_done += 1
+            else:
+                Flags.scrape_processed += 1
+            self._show_progress(count_all)
+            await self._complete_attempt(show_name)
+            return
         # 非第一个加延时
         Flags.scrape_starting += 1
         count = Flags.scrape_starting
@@ -722,7 +722,10 @@ class Scraper:
             signal.show_log_text(traceback.format_exc())
             signal.show_log_text(str(e))
 
-        # Deferred attempts also consume the existing batch-rest allowance.
+        await self._complete_attempt(show_name)
+
+    async def _complete_attempt(self, show_name: str) -> None:
+        # Every admitted attempt, including early returns, consumes one rest slot.
         self._quality_completed_attempts += 1
         count = self._quality_completed_attempts
         count_all = Flags.total_count + len(self._quality_pending)
