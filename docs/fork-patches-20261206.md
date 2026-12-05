@@ -83,6 +83,13 @@ warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by com
 - 构建走本 fork 新增的 `.github/workflows/build-windows.yml`（workflow_dispatch，仅 Windows）。
   原 `release.yml` 仅去掉了 push tag 自动触发（避免同标签重复建 Release），其余不动。
 - 产物 SHA256 随 Release 发布；下载地址见对应 Release 页。
+- **测试范围的取舍**：出包 workflow 的针对性测试沿用上游 `release.yml` 原有的 3 个文件
+  （`test_version` / `test_release_version` / `test_config_conversion`），加上本补丁相关的
+  `test_theporndb` / `test_theporndb_rate_limit` / `test_local_model`。
+  未纳入 `test_llm_settings_ui.py`：该文件在 offscreen 环境下有既有的
+  `RuntimeError: wrapped C/C++ object of type Signals has been deleted`（PyQt 全局信号对象在测试间被销毁），
+  与本次补丁无关；上游原版出包流程本来也不跑它。首次构建曾把它纳入，结果 96 passed / 18 error，
+  剔除后重新构建。证据见 Actions run 47552533976 日志。
 - 回滚：本 fork 的 `master` 分支保持 Marcus v1.3.13 原样；定制内容全部在补丁分支与 `v1.0.0` 标签，
   删除标签即可回到干净 fork 状态。
 - 旧版 `v1.3.14`（曾短暂发布，版号与 Marcus 规则撞车）已删除 Release 与 tag，作废。
