@@ -7,15 +7,25 @@
 > 本分支在原开源项目基础上做本地化修补，单独发行、单独编号（v1.x），与上游的版本线相互独立。
 > 普通使用者无需自行构建，请到本仓库的 Releases 页面下载对应平台的安装包。
 
-## 来源与致谢
+## 上游项目与致谢
 
-本项目沿袭了一条开源繁衍链：早期 CLI 工具 → 带图形界面的分支 → 后续重构版本。
-向所有上游开发者致意；本分支保留原 LICENSE 与署名，并在代码与文档中标注来源。
+本项目是上游开源工作的**火种延续**，不是另起炉灶。沿袭链如下，向每一位上游开发者致意：
+
+* [yoshiko2/Movie_Data_Capture](https://github.com/yoshiko2/Movie_Data_Capture)：CLI 工具，开源版本现已不活跃，新版本已闭源商业化。
+* [moyy996/AVDC](https://github.com/moyy996/AVDC)：上述项目早期 Fork，以 PyQt 实现图形界面，已停止维护。
+* @Hermit/MDCx：AVDC 的 Fork，一度由 [anyabc/something](https://github.com/anyabc/something/releases) 分发源码与可执行文件。
+* 2023-11-3 @anyabc 销号删库，其最后分发版本为 20231014。
+* [@sqzw-x/mdcx](https://github.com/sqzw-x/mdcx)：在其基础上大幅重构拆分，现已停止维护并归档。
+* [@Hazard804/mdcx](https://github.com/Hazard804/mdcx)：Fork 自 sqzw-x/mdcx，继续维护并按日期编号发行。
+* 上述维护者的 fork：继续在 Hazard804 基础上优化，改用 `v主版本.次版本.修订号` 编号。
+
+本分支继续在这条链上做本地化修补，**保留上游 LICENSE、署名与版本历史**；本分支自己的版本从 v1.0.0 起算，两者并行不混淆。
 
 ## 本分支的版本线
 
 - 版本从 **v1.0.0** 起算，应用名与安装包名均为 `mdcx-K4nM1n9`，与上游 `v1.3.x` 区分。
 - 软件显示、更新比较、发布标签、成品文件名与系统文件属性统一使用同一编号。
+- 上游各阶段的版本历史保留在 [发布说明](changelog.md) 中，本分支的发行版本与其并列记录，不抹去来路。
 - 当前版本与完整变更见 [发布说明](changelog.md)；修补依据见 [补丁留痕](docs/fork-patches-20261206.md)。
 
 ## 功能说明
