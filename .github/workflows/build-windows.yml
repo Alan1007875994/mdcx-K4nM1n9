@@ -79,6 +79,17 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Prepare release notes
+        shell: bash
+        run: |
+          awk -v tag="# MDCx ${RELEASE_TAG}" '
+            { sub(/\r$/, "") }
+            $0 == tag { found = 1; print; next }
+            found && /^# MDCx v/ { exit }
+            found { print }
+          ' changelog.md > release-notes.md
+          test -s release-notes.md
+
       - name: Create release
         shell: bash
         env:
@@ -87,4 +98,4 @@ jobs:
           gh release create "$RELEASE_TAG" release-assets/* \
             --verify-tag \
             --title "$APP_NAME $RELEASE_TAG" \
-            --notes-file changelog.md
+            --notes-file release-notes.md
