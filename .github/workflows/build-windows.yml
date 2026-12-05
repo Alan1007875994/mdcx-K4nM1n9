@@ -1,0 +1,90 @@
+name: Build Windows (mdcx-K4nM1n9 fork)
+
+# Camden 的 fork 专用出包 workflow：仅 Windows，应用名 mdcx-K4nM1n9，版本独立从 v1.0.0 起。
+# 原 release.yml 保持不动，但它的 tag 触发器（v*.*.*）也会在推 tag 时触发；两条流程互不冲突，
+# 本 workflow 产物名带 mdcx-K4nM1n9 前缀，与原流程的 MDCx- 前缀区分。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '正式版本标签，如 v1.0.0'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.event.inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.event.inputs.tag }}
+  APP_NAME: mdcx-K4nM1n9
+  QT_QPA_PLATFORM: offscreen
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.13'
+          activate-environment: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Validate release versions
+        shell: bash
+        run: uv run --locked python scripts/check_release_version.py "$RELEASE_TAG"
+
+      - name: Targeted tests (patched areas)
+        shell: bash
+        run: >-
+          uv run --locked pytest -q
+          tests/test_version.py
+          tests/test_release_version.py
+          tests/test_config_conversion.py
+          tests/crawlers/test_theporndb.py
+          tests/crawlers/test_theporndb_rate_limit.py
+          tests/test_local_model.py
+          tests/test_llm_settings_ui.py
+
+      - name: Build Windows application (named mdcx-K4nM1n9)
+        shell: bash
+        run: |
+          uv run --locked python scripts/build.py --version "$RELEASE_TAG" --app-name "$APP_NAME" --debug
+          uv run --locked python scripts/check_release_version.py "$RELEASE_TAG" --bundle "dist/$APP_NAME.exe"
+
+      - name: Prepare asset and checksum
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          cp "dist/$APP_NAME.exe" "release-assets/$APP_NAME-$RELEASE_TAG-windows-x86_64.exe"
+          cd release-assets
+          sha256sum "$APP_NAME-$RELEASE_TAG-windows-x86_64.exe" > "$APP_NAME-$RELEASE_TAG-SHA256SUMS.txt"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: windows-exe
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Create release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$RELEASE_TAG" release-assets/* \
+            --verify-tag \
+            --title "$APP_NAME $RELEASE_TAG (Camden fork)" \
+            --notes-file changelog.md
