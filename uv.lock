@@ -764,7 +764,7 @@ wheels = [
 
 [[package]]
 name = "mdcx"
-version = "1.3.12"
+version = "1.3.13"
 source = { editable = "." }
 dependencies = [
     { name = "aiofiles" },
