@@ -825,7 +825,9 @@ class Ui_MDCx(object):
         self.tab2.setSizePolicy(sizePolicy)
         self.tab2.setObjectName("tab2")
         self.scrollArea_2 = QtWidgets.QScrollArea(parent=self.tab2)
-        self.scrollArea_2.setGeometry(QtCore.QRect(0, 0, 796, 658))
+        # Camden fork：原高 658 会让底部保存栏压住滚动区最后 28px，拉到底时
+        # 「文件格式设置」卡片最下面一行被盖住；收窄到 630 避让保存栏。
+        self.scrollArea_2.setGeometry(QtCore.QRect(0, 0, 796, 630))
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Expanding)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)

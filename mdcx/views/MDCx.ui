@@ -2368,7 +2368,8 @@
                     <x>0</x>
                     <y>0</y>
                     <width>796</width>
-                    <height>658</height>
+                    <!-- Camden fork：658→630，避让底部保存栏（原设置导致文件格式卡片底部被盖住） -->
+                    <height>630</height>
                   </rect>
                 </property>
                 <property name="sizePolicy">

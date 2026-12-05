@@ -4,7 +4,8 @@ from pathlib import Path
 
 LOCAL_VERSION = "v1.0.0"
 
-GITHUB_REPO = "Marcus515J/mdcx"
+# Camden fork：更新检查与发行页指向本 fork，而不是上游 Marcus515J/mdcx。
+GITHUB_REPO = "Alan1007875994/mdcx-K4nM1n9"
 GITHUB_RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 GITHUB_RELEASES_API_LATEST = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 
