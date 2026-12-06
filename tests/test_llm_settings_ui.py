@@ -6,7 +6,7 @@ import pytest
 from pydantic import HttpUrl
 from PyQt6.QtCore import QPoint
 from PyQt6.QtGui import QPalette
-from PyQt6.QtWidgets import QApplication, QLineEdit, QMainWindow
+from PyQt6.QtWidgets import QApplication, QGroupBox, QLineEdit, QMainWindow
 
 from mdcx.config.models import Config, TranslateConfig
 from mdcx.controllers.main_window import llm_settings as settings
@@ -188,6 +188,36 @@ def test_controls_fit_translation_group_and_following_groups(window, width, heig
     assert viewport.rect().contains(
         ui.pushButton_hymt2_start.mapTo(viewport, ui.pushButton_hymt2_start.rect().center())
     )
+
+
+def test_settings_pages_scroll_to_bottom_not_covered_by_save_bar(window):
+    """两个滚动区滚到底时，最后的卡片不被固定保存栏遮挡。"""
+    window, app = window
+    ui = window.Ui
+    save = ui.pushButton_save_config
+    for scroll_name, page_name in (
+        ("scrollArea_11", "scrollAreaWidgetContents_fanyi"),
+        ("scrollArea_2", "scrollAreaWidgetContents_guaxiaomulu"),
+    ):
+        area = getattr(ui, scroll_name)
+        page = getattr(ui, page_name)
+        groups = page.findChildren(QGroupBox)
+        if not groups:
+            continue
+        area.verticalScrollBar().setValue(area.verticalScrollBar().maximum())
+        app.processEvents()
+        viewport = area.viewport()
+        save_top = save.mapTo(viewport, QPoint(0, 0)).y()
+        for group in groups:
+            top = group.mapTo(viewport, QPoint(0, 0)).y()
+            bottom = top + group.height()
+            # 只检查滚到底后仍在视口内可见的卡片
+            if 0 <= top < viewport.height():
+                assert bottom <= save_top, (
+                    scroll_name,
+                    group.objectName(),
+                    f"底部 {bottom} 超过保存栏顶边 {save_top}",
+                )
 
 
 def test_paths_save_reload_preserves_cloud_prompts_and_temperature(window, tmp_path):
