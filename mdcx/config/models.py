@@ -108,9 +108,7 @@ class TranslateConfig(BaseModel):
     local_model_search_root: str = Field(default="", title="本机模型查找盘符或目录")
     local_model_server_path: str = Field(default="", title="本机 llama-server 程序路径")
     local_model_path: str = Field(default="", title="本机 Hy-MT2 模型路径")
-    local_model_start_args: str = Field(
-        default="-ngl 99 -c 16384 -np 1", title="本机模型启动参数"
-    )
+    local_model_start_args: str = Field(default="-ngl 99 -c 16384 -np 1", title="本机模型启动参数")
 
     @field_validator("translate_by", mode="before")
     @classmethod

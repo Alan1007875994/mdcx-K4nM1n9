@@ -400,7 +400,9 @@ async def build_actor_constraints(json_data: CrawlersResult, movie_number: str =
                 "请将以下日本演员/人名翻译为简体中文译名。每一行一个，格式必须为：日文原名 -> 中文译名。不得添加任何解释或其他内容。\n"
                 "日文原名列表：\n" + "\n".join(pending_actors)
             )
-            actor_system_prompt = "You are a professional Japanese to Chinese translator specializing in Japanese names."
+            actor_system_prompt = (
+                "You are a professional Japanese to Chinese translator specializing in Japanese names."
+            )
             if tc.llm_thinking == "disabled":
                 actor_system_prompt = actor_system_prompt.rstrip() + "\n/no_think"
             request = {
