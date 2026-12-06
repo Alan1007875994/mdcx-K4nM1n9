@@ -38,6 +38,7 @@ def _controller(checked, server="", model=""):
         paths=lambda: (server, model),
     )
     ctrl.start = lambda: started.append(True)
+    ctrl.autostart = lambda: LocalModelController.autostart(ctrl)
     ctrl._release_service = lambda: stopped.append(True)
     return ctrl, started, stopped
 
