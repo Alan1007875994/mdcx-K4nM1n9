@@ -957,11 +957,13 @@ async def test_actor_mapping_constraints_and_unification(monkeypatch: pytest.Mon
     class MockPrimary:
         async def ask(self, **kwargs):
             prompt = kwargs.get("user_prompt", "")
+            # 人名约束在 system_prompt 里；核查约束时把两段一起看。
+            full_prompt = kwargs.get("system_prompt", "") + "\n" + prompt
             if "日文原名列表" in prompt:
                 actor_reqs.append(prompt)
                 # 模拟大模型将未命中/含假名的人名翻译为中文对照
                 return "宮西ひかる -> 宫西光"
-            prompts_captured.append(("primary", prompt))
+            prompts_captured.append(("primary", full_prompt))
             return None  # 模拟主模型失败以触发备用模型
 
     @asynccontextmanager
@@ -973,7 +975,7 @@ async def test_actor_mapping_constraints_and_unification(monkeypatch: pytest.Mon
     fallback_prompts = []
 
     async def fake_fallback_ask(self, **kwargs):
-        fallback_prompts.append(("fallback", kwargs["user_prompt"]))
+        fallback_prompts.append(("fallback", kwargs.get("system_prompt", "") + "\n" + kwargs["user_prompt"]))
         return "备用译文"
 
     monkeypatch.setattr(LLMClient, "ask", fake_fallback_ask)
