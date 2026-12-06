@@ -55,8 +55,15 @@ def test_cookie_help_bracketed_terms_exist_in_ui_or_controllers():
 def test_readme_and_changelog_ui_terms_allow_only_the_retired_release_note():
     _, _, corpus = _build_ui_and_controller_corpus()
     historical_note = "界面「影评人评分（criticrating）」勾选项已无效果"
-    # 文档里的日志/示例文案，用「」引用但不是界面控件名，不受本测试约束。
-    documented_examples = ("留原地（评价后缀待检查）N", "名A（名B）")
+    # 文档里的日志/路径/示例文案，用「」引用但不是界面控件名，不受本测试约束。
+    documented_examples = (
+        "留原地（评价后缀待检查）N",
+        "名A（名B）",
+        "思考内容：无",
+        "设置 → 翻译 → LLM 翻译 → 本机模型管理",
+        "停止 → 启动备用模型",
+        "检测到异常 URL",
+    )
     for name in ("README.md", "changelog.md"):
         text = Path(name).read_text(encoding="utf-8")
         if name == "changelog.md":
