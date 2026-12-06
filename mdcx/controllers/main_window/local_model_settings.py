@@ -17,7 +17,7 @@ from PyQt6.QtWidgets import (
 )
 
 from mdcx.config.manager import manager
-from mdcx.local_model import LOCAL_URL, LocalModelService, discover, model_alias
+from mdcx.local_model import DEFAULT_START_ARGS, LOCAL_URL, LocalModelService, discover, model_alias
 from mdcx.signals import signal_qt
 
 from .settings_layout import setting_row
@@ -55,6 +55,10 @@ def setup_local_model_controls(window, layout):
         row.addWidget(combo, 1)
         row.addWidget(button)
         setting_row(grid, index, title, row)
+    ui.lineEdit_hymt2_args = QLineEdit()
+    ui.lineEdit_hymt2_args.setObjectName("lineEdit_hymt2_args")
+    ui.lineEdit_hymt2_args.setPlaceholderText(DEFAULT_START_ARGS)
+    setting_row(grid, 4, "本地模型启动参数：", ui.lineEdit_hymt2_args)
     actions = QHBoxLayout()
     for name, title in (
         ("find", "查找 / 验证路径"),
@@ -67,24 +71,24 @@ def setup_local_model_controls(window, layout):
         button.setObjectName(f"pushButton_hymt2_{name}")
         setattr(ui, f"pushButton_hymt2_{name}", button)
         actions.addWidget(button)
-    grid.addLayout(actions, 4, 0, 1, 2)
+    grid.addLayout(actions, 5, 0, 1, 2)
     ui.progressBar_hymt2 = QProgressBar()
     ui.progressBar_hymt2.setRange(0, 0)
     ui.progressBar_hymt2.setFixedHeight(6)
     ui.progressBar_hymt2.setTextVisible(False)
     ui.progressBar_hymt2.hide()
-    grid.addWidget(ui.progressBar_hymt2, 5, 0, 1, 2)
+    grid.addWidget(ui.progressBar_hymt2, 6, 0, 1, 2)
     ui.label_hymt2_status = QLabel("未启动；云端主模型仍为主接口。")
     ui.label_hymt2_status.setTextFormat(Qt.TextFormat.PlainText)
     ui.label_hymt2_status.setWordWrap(True)
-    grid.addWidget(ui.label_hymt2_status, 6, 0, 1, 2)
+    grid.addWidget(ui.label_hymt2_status, 7, 0, 1, 2)
     note = QLabel(
         "首次选择盘符后查找；多份安装可从列表选择，路径随底部“保存”记忆。\n"
         "查找列出有效 GGUF，默认优先 Hy-MT2；切换模型前请先停止正在运行的服务。\n"
         "启动成功只填写备用接口，请保存后刮削。外部服务仅复用；本软件启动的服务会在退出时停止。"
     )
     note.setWordWrap(True)
-    grid.addWidget(note, 7, 0, 1, 2)
+    grid.addWidget(note, 8, 0, 1, 2)
     layout.addWidget(panel)
 
 
@@ -157,7 +161,12 @@ class LocalModelController(QObject):
         running = self.service.owned or bool(self.service.model_id)
         for name in ("find", "rescan", "start", "root", "server", "model"):
             getattr(self.ui, f"pushButton_hymt2_{name}").setEnabled(not self.busy and (name != "start" or not running))
-        for control in (self.ui.lineEdit_hymt2_root, self.ui.comboBox_hymt2_server, self.ui.comboBox_hymt2_model):
+        for control in (
+            self.ui.lineEdit_hymt2_root,
+            self.ui.comboBox_hymt2_server,
+            self.ui.comboBox_hymt2_model,
+            self.ui.lineEdit_hymt2_args,
+        ):
             control.setEnabled(not self.busy)
         self.ui.pushButton_hymt2_stop.setText("取消" if self.busy in ("find", "start") else "停止")
         self.ui.pushButton_hymt2_stop.setEnabled(
@@ -220,7 +229,11 @@ class LocalModelController(QObject):
         if fallback:
             parents.append(Path(fallback) / "MDCx-HyMT2" / "logs")
         self.ui.label_hymt2_status.setText("正在检查本机服务并加载备用模型……")
-        self._work("start", lambda: self.service.start(server, model, parents, self.progress.emit))
+        start_args = self.ui.lineEdit_hymt2_args.text().strip()
+        self._work(
+            "start",
+            lambda: self.service.start(server, model, parents, self.progress.emit, start_args=start_args),
+        )
 
     def stop(self):
         if self.scraping:

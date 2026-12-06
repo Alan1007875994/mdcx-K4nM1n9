@@ -400,13 +400,17 @@ async def build_actor_constraints(json_data: CrawlersResult, movie_number: str =
                 "请将以下日本演员/人名翻译为简体中文译名。每一行一个，格式必须为：日文原名 -> 中文译名。不得添加任何解释或其他内容。\n"
                 "日文原名列表：\n" + "\n".join(pending_actors)
             )
+            actor_system_prompt = "You are a professional Japanese to Chinese translator specializing in Japanese names."
+            if tc.llm_thinking == "disabled":
+                actor_system_prompt = actor_system_prompt.rstrip() + "\n/no_think"
             request = {
-                "system_prompt": "You are a professional Japanese to Chinese translator specializing in Japanese names.",
+                "system_prompt": actor_system_prompt,
                 "user_prompt": user_prompt,
                 "temperature": tc.llm_temperature,
                 "max_try": 1 if primary_is_local else tc.llm_max_try,
                 "log_fn": signal.add_log,
                 "extra_body": primary_extra_body,
+                "request_timeout": 180.0 if tc.llm_thinking == "enabled" else None,
             }
             try:
                 async with manager.acquire_computed() as computed:
