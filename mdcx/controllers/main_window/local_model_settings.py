@@ -19,7 +19,14 @@ from PyQt6.QtWidgets import (
 )
 
 from mdcx.config.manager import manager
-from mdcx.local_model import DEFAULT_PORT, LocalModelService, discover, local_api_url, model_alias
+from mdcx.local_model import (
+    DEFAULT_PORT,
+    SCRAPE_SERVICE_READY,
+    LocalModelService,
+    discover,
+    local_api_url,
+    model_alias,
+)
 from mdcx.signals import signal_qt
 
 from .settings_layout import setting_row
@@ -93,9 +100,9 @@ def setup_local_model_controls(window, layout):
         "启动成功只填写备用接口，请保存后刮削。外部服务仅复用；本软件启动的服务会在退出时停止。"
     )
     note.setWordWrap(True)
-    ui.checkBox_hymt2_autostart = QCheckBox("打开软件时自动启动")
+    ui.checkBox_hymt2_autostart = QCheckBox("刮削时自动启动本机模型")
     ui.checkBox_hymt2_autostart.setObjectName("checkBox_hymt2_autostart")
-    ui.checkBox_hymt2_autostart.setToolTip("只自动拉起本机模型服务；是否用它翻译仍由备用接口配置决定。")
+    ui.checkBox_hymt2_autostart.setToolTip("开始刮削时才拉起本机模型，刮削结束自动释放；不刮削时不占用资源。")
     note_row = QHBoxLayout()
     note_row.addWidget(note, 1)
     note_row.addWidget(ui.checkBox_hymt2_autostart)
@@ -133,6 +140,8 @@ class LocalModelController(QObject):
         self.config_generation = 0
         self.scraping = False
         self.autostarted = False
+        self.active_scrapes = 0
+        self.pending_release = False
         self.discovery_cancel = threading.Event()
         self.progress.connect(self.ui.label_hymt2_status.setText)
         self.finished.connect(self._finished)
@@ -155,6 +164,8 @@ class LocalModelController(QObject):
             control.editingFinished.connect(lambda field=control: field.setText(display_path(field.text())))
         signal_qt.change_buttons_status.connect(self._scrape_started)
         signal_qt.reset_buttons_status.connect(self._scrape_finished)
+        signal_qt.scrape_started.connect(self.on_scrape_started)
+        signal_qt.scrape_finished.connect(self.on_scrape_finished)
         self.timer = QTimer(self)
         self.timer.setInterval(3000)
         self.timer.timeout.connect(self.check)
@@ -234,15 +245,47 @@ class LocalModelController(QObject):
     def paths(self):
         return self.ui.comboBox_hymt2_server.currentText().strip(), self.ui.comboBox_hymt2_model.currentText().strip()
 
-    def autostart(self):
-        """窗口建好、配置填完后触发一次；只拉起服务，不改翻译路由。"""
+    def on_scrape_started(self):
+        """刮削真正开始时拉起本机服务；多个并发刮削只在第一个启动时拉起。"""
+        self.active_scrapes += 1
+        if self.active_scrapes > 1:
+            return
+        self.pending_release = False
+        SCRAPE_SERVICE_READY.clear()
+        self.autostart()
+
+    def on_scrape_finished(self):
+        """刮削全部结束后释放本软件启动的服务；还有并发刮削时保留。"""
+        self.active_scrapes = max(0, self.active_scrapes - 1)
+        if self.active_scrapes:
+            return
+        SCRAPE_SERVICE_READY.set()
+        if self.busy == "start":
+            self.pending_release = True
+            return
+        self._release_service()
+
+    def _release_service(self):
+        """只停本软件启动的进程；复用外部服务不碰。"""
         if self.closed or self.busy:
             return
+        if not self.service.owned:
+            return
+        self.ui.label_hymt2_status.setText("刮削结束，正在释放本机模型……")
+        self._work("stop", self.service.stop)
+
+    def autostart(self):
+        """刮削开始时调用；只拉起服务，不改翻译路由。不启动就立刻放行翻译。"""
+        if self.closed or self.busy:
+            SCRAPE_SERVICE_READY.set()
+            return
         if not self.ui.checkBox_hymt2_autostart.isChecked():
-            self.ui.label_hymt2_status.setText("未启动；已关闭“打开软件时自动启动”。")
+            self.ui.label_hymt2_status.setText("未启动；已关闭“刮削时自动启动本机模型”。")
+            SCRAPE_SERVICE_READY.set()
             return
         server, model = self.paths()
         if not server or not model or not Path(server).is_file() or not Path(model).is_file():
+            SCRAPE_SERVICE_READY.set()
             return
         self.autostarted = True
         self.start()
@@ -303,6 +346,13 @@ class LocalModelController(QObject):
                 value = self.service.check(ready=value)
         else:
             self.busy = ""
+        if operation == "start":
+            # 启动成功或失败都要放行翻译，超时由翻译层兜底走云端备用。
+            SCRAPE_SERVICE_READY.set()
+            if self.pending_release and not self.active_scrapes:
+                self.pending_release = False
+                self._release_service()
+                return
         if generation is not None and generation != self.config_generation and operation in ("find", "start"):
             self.ui.label_hymt2_status.setText("操作已结束；配置已切换，未覆盖当前路径或备用设置。可手动填写本机备用。")
             self.refresh_buttons()
@@ -344,9 +394,7 @@ class LocalModelController(QObject):
             self.apply_fallback(value)
             owner = "本软件管理" if self.service.owned else "复用外部服务，不在此停止"
             if autostarted:
-                self.ui.label_hymt2_status.setText(
-                    f"已自动就绪（{owner}）：{value}；是否用本机翻译由备用接口配置决定。"
-                )
+                self.ui.label_hymt2_status.setText(f"刮削已自动就绪（{owner}）：{value}；刮削结束后会自动释放。")
             else:
                 self.ui.label_hymt2_status.setText(f"已就绪（{owner}）：{value}。请在页面底部保存备用设置。")
         elif operation == "stop":
