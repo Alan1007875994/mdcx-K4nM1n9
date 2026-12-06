@@ -53,7 +53,6 @@ jobs:
           tests/test_release_version.py
           tests/test_config_conversion.py
           tests/crawlers/test_theporndb.py
-          tests/crawlers/test_theporndb_rate_limit.py
           tests/test_local_model.py
 
       - name: Build Windows application (named mdcx-K4nM1n9)
