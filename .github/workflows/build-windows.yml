@@ -83,7 +83,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # changelog 为累积日志，只取当前版本段，避免把历史版本整份贴进 Release。
+          awk -v tag="$RELEASE_TAG" '
+            { sub(/\r$/, "") }
+            /^# MDCx / {
+              if (started) exit
+              if ($0 == "# MDCx " tag) { started=1; print; next }
+            }
+            started { print }
+          ' changelog.md > release-notes.md
+          test -s release-notes.md
           gh release create "$RELEASE_TAG" release-assets/* \
             --verify-tag \
             --title "$APP_NAME $RELEASE_TAG (Camden fork)" \
-            --notes-file changelog.md
+            --notes-file release-notes.md
