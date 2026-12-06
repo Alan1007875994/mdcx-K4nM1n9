@@ -117,8 +117,8 @@ class TranslateConfig(BaseModel):
     )
     local_model_autostart: bool = Field(
         default=True,
-        title="打开软件时自动启动本机模型服务",
-        description="只自动拉起服务使其就绪，不改变翻译时是否使用本机模型；路径未配置完整时自动跳过。",
+        title="刮削时自动启动本机模型服务",
+        description="刮削开始时拉起服务使其就绪，刮削结束后释放；不刮削时不占用资源。翻译是否使用本机由接口配置决定。",
     )
 
     @field_validator("translate_by", mode="before")

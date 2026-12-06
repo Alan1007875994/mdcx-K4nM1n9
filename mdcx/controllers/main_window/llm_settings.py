@@ -1,5 +1,4 @@
 from pydantic import HttpUrl
-from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QDoubleSpinBox, QLabel, QLineEdit, QPushButton, QSpinBox
 
 from mdcx.config.manager import manager
@@ -48,7 +47,7 @@ def setup_llm_settings(window):
     ui.spinBox_llm_max_try.setMinimum(1)
     help_text = QLabel(
         "日常方案：云端主模型 → 同模型重试一次 → 本机备用 → 对应字段原文。\n"
-        "本机默认随软件启动（可在上方关闭）；配置使用页面底部“保存”。备用地址留空可停用。"
+        "本机模型在开始刮削时自动启动、刮削结束自动释放（可在上方关闭）；配置使用页面底部“保存”。备用地址留空可停用。"
     )
     help_text.setWordWrap(True)
     grid.addWidget(help_text, 21, 0, 1, 2)
@@ -67,7 +66,6 @@ def setup_llm_settings(window):
     stack_settings_page(page)
     load_llm_settings(window)
     update_local_mode()
-    QTimer.singleShot(0, window.local_model_controller.autostart)
 
 
 def load_llm_settings(window):

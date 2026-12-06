@@ -252,6 +252,7 @@ class Scraper:
             await self._run(file_mode, movie_list)
         finally:
             await self.crawler_provider.close()
+            signal.scrape_finished.emit()
 
     async def _run(self, file_mode: FileMode, movie_list: list[Path] | None) -> None:
         token = batch_diagnostics.set(BatchDiagnostics(on_service_stop=self._stop_service))
@@ -1306,6 +1307,7 @@ def start_new_scrape(file_mode: FileMode, movie_list: list[Path] | None = None) 
     Flags.service_stop_reason = ""
     signal.stop = False
     signal.change_buttons_status.emit()
+    signal.scrape_started.emit()
     signal.exec_set_processbar.emit(0)
     try:
         Flags.start_time = time.time()
@@ -1316,6 +1318,7 @@ def start_new_scrape(file_mode: FileMode, movie_list: list[Path] | None = None) 
         scraper = Scraper(crawler_provider)
         executor.submit(scraper.run(file_mode, movie_list))
     except Exception:
+        signal.scrape_finished.emit()
         signal.show_traceback_log(traceback.format_exc())
         signal.show_log_text(traceback.format_exc())
 

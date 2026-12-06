@@ -9,6 +9,7 @@ from ..config.enums import Language
 from ..config.manager import manager
 from ..config.models import Translator
 from ..llm import LLMClient, is_loopback_url
+from ..local_model import SCRAPE_READY_TIMEOUT, SCRAPE_SERVICE_READY
 from ..signals import signal
 
 
@@ -263,6 +264,11 @@ async def _llm_translate(
     f_tag = f"{field_name} " if field_name else ""
 
     last_failure_type = "未知错误"
+    if tc.local_model_autostart and (primary_is_local or is_loopback_url(str(tc.llm_fallback_url or ""))):
+        # 刮削触发的本机服务可能还在加载；在 worker 线程里等就绪，不阻塞 Qt 事件循环。
+        ready = await asyncio.to_thread(SCRAPE_SERVICE_READY.wait, SCRAPE_READY_TIMEOUT)
+        if not ready:
+            signal.add_log("⚠️ 本机模型未在 30 秒内就绪，继续请求；失败会走备用接口。")
     async with manager.acquire_computed() as computed:
         primary_client = computed.llm_client
         for attempt in range(tc.llm_refusal_retries + 1):

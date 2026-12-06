@@ -24,6 +24,13 @@ MODEL_ALIAS = "HY-MT2-7B-Q8_0"
 DEFAULT_PORT = 8080
 SKIP_DIRECTORIES = {"$recycle.bin", "system volume information", "windows", "_待删"}
 
+# 刮削触发的本机模型就绪事件：初始为已置位（未刮削时不阻塞翻译）。
+# 刮削开始时清除，本机服务就绪后置位；翻译层在请求本机接口前等待它，
+# 超时则放行——请求失败会自然走云端备用，不会卡住刮削。
+SCRAPE_SERVICE_READY = threading.Event()
+SCRAPE_SERVICE_READY.set()
+SCRAPE_READY_TIMEOUT = 30
+
 
 def local_base_url(port: int = DEFAULT_PORT) -> str:
     return f"http://127.0.0.1:{port}"

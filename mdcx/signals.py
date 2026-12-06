@@ -18,6 +18,8 @@ class Signals(QObject):
     change_buttons_status = pyqtSignal()
     reset_buttons_status = pyqtSignal()
     service_stopped = pyqtSignal(str)
+    scrape_started = pyqtSignal()  # 刮削批次真正开始（含自动/单文件/重试/字幕重刮）
+    scrape_finished = pyqtSignal()  # 刮削批次真正结束（二次刮削不中途触发）
     set_label_file_path = pyqtSignal(str)
     label_result = pyqtSignal(str)
     logs_failed_settext = pyqtSignal(str)  # 失败面板添加信息日志信号
