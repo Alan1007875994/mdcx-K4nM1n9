@@ -61,7 +61,7 @@ def group_layout(group, grid_widget):
     return layout
 
 
-def stack_settings_page(page):
+def stack_settings_page(page, *, bottom_spacer=0):
     groups = sorted(
         page.findChildren(QGroupBox, options=Qt.FindChildOption.FindDirectChildrenOnly), key=lambda c: c.y()
     )
@@ -75,4 +75,11 @@ def stack_settings_page(page):
             # Preserve the dimensions of existing Designer groups.
             group.setFixedHeight(group.height())
         layout.addWidget(group)
+    if bottom_spacer > 0:
+        # 固定保存栏浮在滚动区底部，留出等同高度，避免滚到底时末行控件被遮住。
+        spacer = QWidget(page)
+        spacer.setObjectName("settingsBottomSpacer")
+        spacer.setFixedHeight(bottom_spacer)
+        spacer.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        layout.addWidget(spacer)
     layout.activate()

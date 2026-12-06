@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
 from mdcx.config.manager import manager
 from mdcx.local_model import (
     DEFAULT_PORT,
+    DEFAULT_START_ARGS,
     SCRAPE_SERVICE_READY,
     LocalModelService,
     discover,
@@ -107,6 +108,10 @@ def setup_local_model_controls(window, layout):
     note_row.addWidget(note, 1)
     note_row.addWidget(ui.checkBox_hymt2_autostart)
     grid.addLayout(note_row, 8, 0, 1, 2)
+    ui.lineEdit_hymt2_args = QLineEdit()
+    ui.lineEdit_hymt2_args.setObjectName("lineEdit_hymt2_args")
+    ui.lineEdit_hymt2_args.setPlaceholderText(DEFAULT_START_ARGS)
+    setting_row(grid, 9, "本地模型启动参数：", ui.lineEdit_hymt2_args)
     layout.addWidget(panel)
 
 
@@ -192,7 +197,12 @@ class LocalModelController(QObject):
         running = self.service.owned or bool(self.service.model_id)
         for name in ("find", "rescan", "start", "root", "server", "model"):
             getattr(self.ui, f"pushButton_hymt2_{name}").setEnabled(not self.busy and (name != "start" or not running))
-        for control in (self.ui.lineEdit_hymt2_root, self.ui.comboBox_hymt2_server, self.ui.comboBox_hymt2_model):
+        for control in (
+            self.ui.lineEdit_hymt2_root,
+            self.ui.comboBox_hymt2_server,
+            self.ui.comboBox_hymt2_model,
+            self.ui.lineEdit_hymt2_args,
+        ):
             control.setEnabled(not self.busy)
         self.ui.pushButton_hymt2_stop.setText("取消" if self.busy in ("find", "start") else "停止")
         self.ui.pushButton_hymt2_stop.setEnabled(
@@ -301,7 +311,11 @@ class LocalModelController(QObject):
         if fallback:
             parents.append(Path(fallback) / "MDCx-HyMT2" / "logs")
         self.ui.label_hymt2_status.setText("正在检查本机服务并加载备用模型……")
-        self._work("start", lambda: self.service.start(server, model, parents, self.progress.emit))
+        start_args = self.ui.lineEdit_hymt2_args.text().strip()
+        self._work(
+            "start",
+            lambda: self.service.start(server, model, parents, self.progress.emit, start_args=start_args),
+        )
 
     def stop(self):
         if self.scraping:

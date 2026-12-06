@@ -7,6 +7,7 @@ download, private configuration inspection or unowned process termination.
 import json
 import os
 import re
+import shlex
 import socket
 import stat
 import subprocess
@@ -22,6 +23,10 @@ import httpx
 
 MODEL_ALIAS = "HY-MT2-7B-Q8_0"
 DEFAULT_PORT = 8080
+# 本机模型默认启动参数；只含模型加载参数，不含 host/port/alias。
+DEFAULT_START_ARGS = "-ngl 99 -c 16384 -np 1"
+# 这些参数由程序强制控制，不接受用户输入覆盖，避免监听地址或端口错位。
+CONTROLLED_ARGS = {"--host", "--port", "-p", "--alias"}
 SKIP_DIRECTORIES = {"$recycle.bin", "system volume information", "windows", "_待删"}
 
 # 刮削触发的本机模型就绪事件：初始为已置位（未刮削时不阻塞翻译）。
@@ -172,6 +177,28 @@ def discover(
     return Installation(servers, models)
 
 
+def parse_start_args(text: str) -> list[str]:
+    """解析用户输入的启动参数，剔除由程序强制控制的项及其值。"""
+    raw = text.strip() or DEFAULT_START_ARGS
+    try:
+        tokens = shlex.split(raw)
+    except ValueError:
+        tokens = raw.split()
+    result: list[str] = []
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        key = token.split("=", 1)[0]
+        if key in CONTROLLED_ARGS:
+            if "=" not in token and index + 1 < len(tokens):
+                index += 1
+            index += 1
+            continue
+        result.append(token)
+        index += 1
+    return result
+
+
 class LocalModelService:
     def __init__(self, port: int = DEFAULT_PORT):
         self.port = port
@@ -230,7 +257,15 @@ class LocalModelService:
                 continue
         raise OSError("无法创建本机模型日志目录，请检查配置目录的写入权限。")
 
-    def start(self, server: str, model: str, log_parents: list[Path], progress=lambda _: None, timeout=180) -> str:
+    def start(
+        self,
+        server: str,
+        model: str,
+        log_parents: list[Path],
+        progress=lambda _: None,
+        timeout=180,
+        start_args: str | None = None,
+    ) -> str:
         with self._lock:
             if self._closed or self.cancel.is_set():
                 raise InterruptedError("已取消启动。")
@@ -267,10 +302,7 @@ class LocalModelService:
                 str(Path(server).absolute()),
                 "-m",
                 str(Path(model).absolute()),
-                "-ngl",
-                "999",
-                "-c",
-                "8192",
+                *parse_start_args(start_args if start_args is not None else DEFAULT_START_ARGS),
                 "--host",
                 "127.0.0.1",
                 "--port",
