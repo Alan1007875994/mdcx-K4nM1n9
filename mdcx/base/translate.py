@@ -247,13 +247,19 @@ async def _llm_translate(
     elif tc.llm_thinking == "disabled":
         primary_extra_body = {"thinking": {"type": "disabled"}}
 
+    primary_system_prompt = "You are a professional translator."
+    if tc.llm_thinking == "disabled":
+        primary_system_prompt = primary_system_prompt.rstrip() + "\n/no_think"
+    primary_request_timeout = 180.0 if tc.llm_thinking == "enabled" else None
+
     request = {
-        "system_prompt": "You are a professional translator.",
+        "system_prompt": primary_system_prompt,
         "user_prompt": user_prompt,
         "temperature": tc.llm_temperature,
         "max_try": 1 if primary_is_local else tc.llm_max_try,
         "log_fn": signal.add_log,
         "extra_body": primary_extra_body,
+        "request_timeout": primary_request_timeout,
     }
 
     num_tag = f"[{movie_number}] " if movie_number else ""
@@ -316,11 +322,16 @@ async def _llm_translate(
             elif tc.llm_fallback_thinking == "disabled":
                 fallback_extra_body = {"thinking": {"type": "disabled"}}
 
+            fallback_system_prompt = "You are a professional translator."
+            if tc.llm_fallback_thinking == "disabled":
+                fallback_system_prompt = fallback_system_prompt.rstrip() + "\n/no_think"
             fallback_request = {
                 **request,
+                "system_prompt": fallback_system_prompt,
                 "max_try": 1,
                 "temperature": tc.llm_fallback_temperature,
                 "extra_body": fallback_extra_body,
+                "request_timeout": 180.0 if tc.llm_fallback_thinking == "enabled" else None,
             }
 
             fallback = LLMClient(

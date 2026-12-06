@@ -121,6 +121,7 @@ class LLMClient:
         max_try: int,
         log_fn: Callable[[str], None] = lambda _: None,
         extra_body: object | None = None,
+        request_timeout: float | None = None,
     ) -> str | None:
         messages: list[ChatCompletionMessageParam] = [
             {"role": "system", "content": system_prompt},
@@ -132,12 +133,15 @@ class LLMClient:
             for attempt in range(max_try):
                 async with self.limiter:
                     try:
-                        chat = await self.client.chat.completions.create(
-                            model=model,
-                            messages=messages,
-                            temperature=temperature,
-                            extra_body=extra_body,
-                        )
+                        create_kwargs = {
+                            "model": model,
+                            "messages": messages,
+                            "temperature": temperature,
+                            "extra_body": extra_body,
+                        }
+                        if request_timeout is not None:
+                            create_kwargs["timeout"] = request_timeout
+                        chat = await self.client.chat.completions.create(**create_kwargs)
                         message = chat.choices[0].message if chat.choices else None
                         text = message.content if message else None
 
