@@ -55,10 +55,6 @@ def setup_local_model_controls(window, layout):
         row.addWidget(combo, 1)
         row.addWidget(button)
         setting_row(grid, index, title, row)
-    ui.lineEdit_hymt2_args = QLineEdit()
-    ui.lineEdit_hymt2_args.setObjectName("lineEdit_hymt2_args")
-    ui.lineEdit_hymt2_args.setPlaceholderText(DEFAULT_START_ARGS)
-    setting_row(grid, 4, "本地模型启动参数：", ui.lineEdit_hymt2_args)
     actions = QHBoxLayout()
     for name, title in (
         ("find", "查找 / 验证路径"),
@@ -89,6 +85,10 @@ def setup_local_model_controls(window, layout):
     )
     note.setWordWrap(True)
     grid.addWidget(note, 8, 0, 1, 2)
+    ui.lineEdit_hymt2_args = QLineEdit()
+    ui.lineEdit_hymt2_args.setObjectName("lineEdit_hymt2_args")
+    ui.lineEdit_hymt2_args.setPlaceholderText(DEFAULT_START_ARGS)
+    setting_row(grid, 9, "本地模型启动参数：", ui.lineEdit_hymt2_args)
     layout.addWidget(panel)
 
 

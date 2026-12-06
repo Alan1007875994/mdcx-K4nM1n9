@@ -66,7 +66,8 @@ def setup_llm_settings(window):
     setup_local_model_controls(window, layout)
     window.local_model_controller = LocalModelController(window)
     normalize_controls(group)
-    stack_settings_page(page)
+    # 底部保存按钮栏固定悬浮，预留其高度，滚到底时最后一行说明不被遮挡。
+    stack_settings_page(page, bottom_spacer=120)
     load_llm_settings(window)
     update_local_mode()
 
