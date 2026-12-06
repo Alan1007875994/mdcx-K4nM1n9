@@ -36,10 +36,19 @@ def _controller(checked, server="", model=""):
         active_scrapes=0,
         pending_release=False,
         paths=lambda: (server, model),
-        start=lambda: (started.append(True), SCRAPE_SERVICE_READY.clear()),
-        _release_service=lambda: stopped.append(True),
     )
+    ctrl.start = lambda: started.append(True)
+    ctrl._release_service = lambda: stopped.append(True)
     return ctrl, started, stopped
+
+
+def _start(ctrl):
+    """走真实的 on_scrape_started（内部会调真实 autostart）。"""
+    LocalModelController.on_scrape_started(ctrl)
+
+
+def _finish(ctrl):
+    LocalModelController.on_scrape_finished(ctrl)
 
 
 def _valid_paths(tmp_path):
@@ -58,7 +67,7 @@ def test_scrape_start_off_does_not_start(tmp_path):
     server, model = _valid_paths(tmp_path)
     ctrl, started, _ = _controller(False, server, model)
     SCRAPE_SERVICE_READY.clear()
-    LocalModelController.on_scrape_started(ctrl)
+    _start(ctrl)
     assert started == []
     assert SCRAPE_SERVICE_READY.is_set()
     assert "关闭" in ctrl.ui.label_hymt2_status.text
@@ -67,7 +76,7 @@ def test_scrape_start_off_does_not_start(tmp_path):
 def test_scrape_start_missing_paths_does_not_start():
     ctrl, started, _ = _controller(True, "", "")
     SCRAPE_SERVICE_READY.clear()
-    LocalModelController.on_scrape_started(ctrl)
+    _start(ctrl)
     assert started == []
     assert SCRAPE_SERVICE_READY.is_set()
 
@@ -75,7 +84,7 @@ def test_scrape_start_missing_paths_does_not_start():
 def test_scrape_start_nonexistent_paths_does_not_start(tmp_path):
     ctrl, started, _ = _controller(True, str(tmp_path / "no.exe"), str(tmp_path / "no.gguf"))
     SCRAPE_SERVICE_READY.clear()
-    LocalModelController.on_scrape_started(ctrl)
+    _start(ctrl)
     assert started == []
     assert SCRAPE_SERVICE_READY.is_set()
 
@@ -84,7 +93,7 @@ def test_scrape_start_valid_paths_starts(tmp_path):
     server, model = _valid_paths(tmp_path)
     ctrl, started, _ = _controller(True, server, model)
     SCRAPE_SERVICE_READY.set()
-    LocalModelController.on_scrape_started(ctrl)
+    _start(ctrl)
     assert started == [True]
     assert ctrl.autostarted is True
     assert ctrl.active_scrapes == 1
@@ -95,32 +104,36 @@ def test_scrape_start_skips_while_busy(tmp_path):
     ctrl, started, _ = _controller(True, server, model)
     ctrl.busy = "find"
     SCRAPE_SERVICE_READY.clear()
-    LocalModelController.on_scrape_started(ctrl)
+    _start(ctrl)
     assert started == []
     assert SCRAPE_SERVICE_READY.is_set()
 
 
 def test_concurrent_scrapes_start_once():
     ctrl, started, _ = _controller(True)
-    LocalModelController.on_scrape_started(ctrl)
-    LocalModelController.on_scrape_started(ctrl)
-    assert started == []
+    # 路径无效时 autostart 不会启动；这里只验证并发计数与不重复触发。
+    SCRAPE_SERVICE_READY.set()
+    _start(ctrl)
+    _start(ctrl)
     assert ctrl.active_scrapes == 2
+    assert started == []
 
 
 def test_scrape_finish_waits_for_other_scrapes():
     ctrl, started, stopped = _controller(True)
-    LocalModelController.on_scrape_started(ctrl)
-    LocalModelController.on_scrape_started(ctrl)
-    LocalModelController.on_scrape_finished(ctrl)
+    SCRAPE_SERVICE_READY.set()
+    _start(ctrl)
+    _start(ctrl)
+    _finish(ctrl)
     assert stopped == []
     assert ctrl.active_scrapes == 1
 
 
 def test_scrape_finish_releases_when_last():
     ctrl, started, stopped = _controller(True)
-    LocalModelController.on_scrape_started(ctrl)
-    LocalModelController.on_scrape_finished(ctrl)
+    SCRAPE_SERVICE_READY.set()
+    _start(ctrl)
+    _finish(ctrl)
     assert stopped == [True]
     assert ctrl.active_scrapes == 0
     assert SCRAPE_SERVICE_READY.is_set()
