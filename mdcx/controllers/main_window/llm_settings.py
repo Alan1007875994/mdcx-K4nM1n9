@@ -1,8 +1,9 @@
 from pydantic import HttpUrl
-from PyQt6.QtWidgets import QDoubleSpinBox, QLabel, QLineEdit, QPushButton, QSpinBox
+from PyQt6.QtWidgets import QCheckBox, QDoubleSpinBox, QLabel, QLineEdit, QPushButton, QSpinBox
 
 from mdcx.config.manager import manager
 from mdcx.llm import is_loopback_url
+from mdcx.local_model import DEFAULT_START_ARGS
 
 from .local_model_settings import LocalModelController, display_path, setup_local_model_controls
 from .settings_layout import group_layout, normalize_controls, setting_row, stack_settings_page
@@ -51,6 +52,8 @@ def setup_llm_settings(window):
     )
     help_text.setWordWrap(True)
     grid.addWidget(help_text, 21, 0, 1, 2)
+    reasoning = row(22, "启用模型深度思考 (Reasoning)：", "checkBox_llm_thinking", QCheckBox())
+    reasoning.setToolTip("开启后不附加 /no_think，并将该次请求超时延长至 180 秒。")
 
     def update_local_mode():
         ui.spinBox_llm_max_try.setEnabled(not is_loopback_url(ui.lineEdit_llm_url.text()))
@@ -63,7 +66,8 @@ def setup_llm_settings(window):
     setup_local_model_controls(window, layout)
     window.local_model_controller = LocalModelController(window)
     normalize_controls(group)
-    stack_settings_page(page)
+    # 底部保存按钮栏固定悬浮，预留其高度，滚到底时最后一行说明不被遮挡。
+    stack_settings_page(page, bottom_spacer=120)
     load_llm_settings(window)
     update_local_mode()
 
@@ -85,6 +89,8 @@ def load_llm_settings(window):
     ui.comboBox_hymt2_model.addItem(display_path(tc.local_model_path))
     ui.spinBox_hymt2_port.setValue(tc.local_model_port)
     ui.checkBox_hymt2_autostart.setChecked(getattr(tc, "local_model_autostart", True))
+    ui.lineEdit_hymt2_args.setText(tc.local_model_start_args or DEFAULT_START_ARGS)
+    ui.checkBox_llm_thinking.setChecked(tc.llm_thinking == "enabled")
     window.local_model_controller.sync_port()
 
 
@@ -104,4 +110,7 @@ def save_llm_settings(window):
     tc.local_model_path = ui.comboBox_hymt2_model.currentText().strip()
     tc.local_model_port = ui.spinBox_hymt2_port.value()
     tc.local_model_autostart = ui.checkBox_hymt2_autostart.isChecked()
+    tc.local_model_start_args = ui.lineEdit_hymt2_args.text().strip()
+    tc.llm_thinking = "enabled" if ui.checkBox_llm_thinking.isChecked() else "disabled"
+    tc.llm_fallback_thinking = tc.llm_thinking
     window.local_model_controller.sync_port()

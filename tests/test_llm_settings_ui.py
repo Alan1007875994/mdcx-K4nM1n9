@@ -215,7 +215,7 @@ def test_background_start_repeat_cancel_and_scrape_guard(window, monkeypatch):
     begun = threading.Event()
     calls = []
 
-    def start(*args):
+    def start(*args, **kwargs):
         calls.append(args)
         begun.set()
         assert controller.service.cancel.wait(5)
@@ -308,7 +308,7 @@ def test_start_during_health_poll_ignores_late_observation(window, monkeypatch):
         assert release.wait(5)
         return "HY-MT2-stale-id"
 
-    def start(*args):
+    def start(*args, **kwargs):
         controller.service.model_id = "HY-MT2-new-id"
         return "HY-MT2-new-id"
 

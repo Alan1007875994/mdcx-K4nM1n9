@@ -1165,14 +1165,14 @@ async def test_fallback_retry_diagnosis_and_batch_failure_summary(monkeypatch: p
 
 def test_thinking_mode_config_and_payload():
     """
-    6. 思考开关：单元测试证明三个取值分别对应「不发送 / thinking.type=enabled / thinking.type=disabled」；默认值为 default。
+    6. 思考开关：单元测试证明三个取值分别对应「不发送 / thinking.type=enabled / thinking.type=disabled」；默认值为 disabled。
     """
     from mdcx.config.models import TranslateConfig
 
-    # 默认值
+    # 默认值（新 UI 开关默认关闭，对应 disabled）
     tc_default = TranslateConfig()
-    assert tc_default.llm_thinking == "default"
-    assert tc_default.llm_fallback_thinking == "default"
+    assert tc_default.llm_thinking == "disabled"
+    assert tc_default.llm_fallback_thinking == "disabled"
 
     # 开
     tc_enabled = TranslateConfig(llm_thinking="enabled", llm_fallback_thinking="开")

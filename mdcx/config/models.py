@@ -101,13 +101,14 @@ class TranslateConfig(BaseModel):
     llm_fallback_model: str = Field(default="", title="备用 LLM 模型 ID")
     llm_fallback_read_timeout: int = Field(default=60, gt=0, title="备用 LLM 超时（秒）")
     llm_fallback_temperature: float = Field(default_factory=lambda data: data["llm_temperature"], title="备用 LLM 温度")
-    llm_thinking: Literal["default", "enabled", "disabled"] = Field(default="default", title="LLM 思考模式")
+    llm_thinking: Literal["default", "enabled", "disabled"] = Field(default="disabled", title="LLM 思考模式")
     llm_fallback_thinking: Literal["default", "enabled", "disabled"] = Field(
-        default="default", title="备用 LLM 思考模式"
+        default="disabled", title="备用 LLM 思考模式"
     )
     local_model_search_root: str = Field(default="", title="本机模型查找盘符或目录")
     local_model_server_path: str = Field(default="", title="本机 llama-server 程序路径")
     local_model_path: str = Field(default="", title="本机 Hy-MT2 模型路径")
+    local_model_start_args: str = Field(default="-ngl 99 -c 16384 -np 1", title="本机模型启动参数")
     local_model_port: int = Field(
         default=8080,
         ge=1,
