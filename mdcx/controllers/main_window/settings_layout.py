@@ -49,19 +49,19 @@ def setting_row(grid, index, title, control):
 
 def group_layout(group, grid_widget):
     layout = QVBoxLayout(group)
-    layout.setContentsMargins(20, 30, 20, 16)
-    layout.setSpacing(12)
+    layout.setContentsMargins(20, 22, 20, 12)
+    layout.setSpacing(9)
     layout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
     grid = grid_widget.layout()
     grid.setHorizontalSpacing(12)
-    grid.setVerticalSpacing(8)
+    grid.setVerticalSpacing(6)
     if isinstance(grid, QGridLayout):
         grid.setColumnStretch(1, 1)
     layout.addWidget(grid_widget)
     return layout
 
 
-def stack_settings_page(page, *, bottom_spacer=0):
+def stack_settings_page(page, *, bottom_spacer=120):
     groups = sorted(
         page.findChildren(QGroupBox, options=Qt.FindChildOption.FindDirectChildrenOnly), key=lambda c: c.y()
     )

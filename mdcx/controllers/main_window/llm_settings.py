@@ -52,8 +52,8 @@ def setup_llm_settings(window):
     )
     help_text.setWordWrap(True)
     grid.addWidget(help_text, 21, 0, 1, 2)
-    reasoning = row(22, "启用模型深度思考 (Reasoning)：", "checkBox_llm_thinking", QCheckBox())
-    reasoning.setToolTip("开启后不附加 /no_think，并将该次请求超时延长至 180 秒。")
+    reasoning = row(22, "深度思考：", "checkBox_llm_thinking", QCheckBox())
+    reasoning.setToolTip("启用模型深度思考 (Reasoning)。开启后不附加 /no_think，并将该次请求超时延长至 180 秒。")
 
     def update_local_mode():
         ui.spinBox_llm_max_try.setEnabled(not is_loopback_url(ui.lineEdit_llm_url.text()))
@@ -66,8 +66,7 @@ def setup_llm_settings(window):
     setup_local_model_controls(window, layout)
     window.local_model_controller = LocalModelController(window)
     normalize_controls(group)
-    # 底部保存按钮栏固定悬浮，预留其高度，滚到底时最后一行说明不被遮挡。
-    stack_settings_page(page, bottom_spacer=120)
+    stack_settings_page(page)
     load_llm_settings(window)
     update_local_mode()
 
