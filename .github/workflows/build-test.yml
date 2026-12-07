@@ -9,7 +9,7 @@ on:
       branch:
         description: '要测试的分支名（如 hotfix/v1.0.4 或 fix/ui-settings-layout）'
         required: true
-        default: 'master'
+        default: 'test/staging'
       base_version:
         description: 'exe 内部版本号，必须是 vX.Y.Z（如 v1.0.3）；仅用于构建，不改仓库文件'
         required: true
@@ -75,6 +75,7 @@ jobs:
         run: |
           # 分支名里的 / 替换为 -，避免文件名非法；只在 Artifact 名上标记 -test。
           safe_branch=$(printf '%s' "$BRANCH_REF" | tr '/' '-')
+          echo "SAFE_BRANCH=$safe_branch" >> "$GITHUB_ENV"
           mkdir -p test-assets
           exe_name="$APP_NAME-$BASE_VERSION-test-$safe_branch-windows-x86_64.exe"
           cp "dist/$APP_NAME.exe" "test-assets/$exe_name"
@@ -84,7 +85,7 @@ jobs:
       - name: Upload test artifact
         uses: actions/upload-artifact@v6
         with:
-          name: mdcx-test-${{ github.event.inputs.branch }}
+          name: mdcx-test-${{ env.SAFE_BRANCH }}
           path: test-assets/*
           if-no-files-found: error
           retention-days: 7
