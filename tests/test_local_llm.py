@@ -85,6 +85,9 @@ async def test_real_openai_requests_and_order(server, monkeypatch, path):
     refusal = "抱歉，我无法完成翻译。"
     source = "日本語の題名"
     expected = "测试译文"
+    if path == "timeout":
+        # 本机模型统一给 180s 超时，0.15s 的模拟延迟不再超时，直接返回迟来的译文。
+        expected = "迟来的译文"
     if path == "normal":
         replies[:] = [expected]
     elif path == "retry":
@@ -124,7 +127,11 @@ async def test_real_openai_requests_and_order(server, monkeypatch, path):
             "no_choices": "no_choices",
             "think_only": "<think>analysis</think>",
         }[path]
-        replies[:] = [unavailable, unavailable, expected]
+        if path == "timeout":
+            # 本机统一 180s，0.15s 延迟不算超时，只消费一次回复。
+            replies[:] = [unavailable]
+        else:
+            replies[:] = [unavailable, unavailable, expected]
     cfg = Config(
         use_proxy=True,
         proxy="http://127.0.0.1:1",
@@ -167,7 +174,7 @@ async def test_real_openai_requests_and_order(server, monkeypatch, path):
     assert not replies
     if path in {"fallback_error", "fallback_empty", "fallback_linebreaks"}:
         expected_count = 4
-    elif path == "normal":
+    elif path in {"normal", "timeout"}:
         expected_count = 1
     elif path in {"retry", "disabled_backup"}:
         expected_count = 2
@@ -309,7 +316,10 @@ async def test_cloud_primary_with_keyless_local_fallback(server, monkeypatch, pa
         endpoint, body = local_calls[0]
         assert endpoint == "/v1/chat/completions"
         assert body["model"] == "HY-MT2-7B-Q8_0"
-        assert body["messages"] == cloud_calls[0]["messages"]
+        # 本机备用关思考时 user 消息末尾追加 /no_think，云端主模型不变。
+        expected_messages = [dict(m) for m in cloud_calls[0]["messages"]]
+        expected_messages[-1]["content"] = expected_messages[-1]["content"].rstrip() + "\n/no_think"
+        assert body["messages"] == expected_messages
         assert body["temperature"] == cloud_calls[0]["temperature"]
     assert ("主模型失败，转本机备用" in logs) == bool(local_calls)
     assert ("📝 保留原文" in logs) == (expected == source)
