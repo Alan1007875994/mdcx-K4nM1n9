@@ -1,0 +1,90 @@
+name: Build Test (mdcx-K4nM1n9 fork)
+
+# 测试专用出包：产物与正式版同构（同一套构建步骤、同一 app-name），
+# 只 checkout 指定分支、只在 Artifact 文件名上标记 -test，绝不建 Release / 打 tag / 改 master。
+# 用法：Actions → Build Test → Run workflow，填 branch 与 base_version。
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: '要测试的分支名（如 hotfix/v1.0.4 或 fix/ui-settings-layout）'
+        required: true
+        default: 'master'
+      base_version:
+        description: 'exe 内部版本号，必须是 vX.Y.Z（如 v1.0.3）；仅用于构建，不改仓库文件'
+        required: true
+        default: 'v1.0.3'
+
+permissions:
+  contents: read   # 只读：不建 Release、不打 tag、不改任何分支
+
+concurrency:
+  group: build-test-${{ github.event.inputs.branch }}
+  cancel-in-progress: false
+
+env:
+  BASE_VERSION: ${{ github.event.inputs.base_version }}
+  BRANCH_REF: ${{ github.event.inputs.branch }}
+  APP_NAME: mdcx-K4nM1n9
+  QT_QPA_PLATFORM: offscreen
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.BRANCH_REF }}
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.13'
+          activate-environment: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Validate test version format
+        shell: bash
+        run: |
+          # 只校验格式合法（必须 vX.Y.Z），不要求与仓库版本号一致——测试包不参与发行。
+          uv run --locked python -c "from mdcx.version import normalize_version; import os; v=os.environ['BASE_VERSION']; assert v == normalize_version(v), f'版本号必须为 vX.Y.Z: {v}'; print('测试版本格式合法:', v)"
+
+      - name: Targeted tests (patched areas)
+        shell: bash
+        run: >-
+          uv run --locked pytest -q
+          tests/test_version.py
+          tests/test_release_version.py
+          tests/test_config_conversion.py
+          tests/crawlers/test_theporndb.py
+          tests/crawlers/test_theporndb_rate_limit.py
+          tests/test_local_model.py
+          tests/test_local_model_autostart.py
+
+      - name: Build Windows application (same as release)
+        shell: bash
+        run: |
+          uv run --locked python scripts/build.py --version "$BASE_VERSION" --app-name "$APP_NAME" --debug
+
+      - name: Prepare test asset and checksum
+        shell: bash
+        run: |
+          # 分支名里的 / 替换为 -，避免文件名非法；只在 Artifact 名上标记 -test。
+          safe_branch=$(printf '%s' "$BRANCH_REF" | tr '/' '-')
+          mkdir -p test-assets
+          exe_name="$APP_NAME-$BASE_VERSION-test-$safe_branch-windows-x86_64.exe"
+          cp "dist/$APP_NAME.exe" "test-assets/$exe_name"
+          cd test-assets
+          sha256sum "$exe_name" > "$APP_NAME-$BASE_VERSION-test-$safe_branch-SHA256SUMS.txt"
+
+      - name: Upload test artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: mdcx-test-${{ github.event.inputs.branch }}
+          path: test-assets/*
+          if-no-files-found: error
+          retention-days: 7
