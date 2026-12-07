@@ -1,4 +1,4 @@
-name: Build Test (mdcx-K4nM1n9 fork)
+name: Build Test
 
 # 测试专用出包：产物与正式版同构（同一套构建步骤、同一 app-name），
 # 只 checkout 指定分支、只在 Artifact 文件名上标记 -test，绝不建 Release / 打 tag / 改 master。

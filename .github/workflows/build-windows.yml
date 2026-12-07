@@ -1,4 +1,4 @@
-name: Build Windows (mdcx-K4nM1n9 fork)
+name: Build Windows
 
 # 本 fork 专用出包 workflow：仅 Windows，应用名 mdcx-K4nM1n9，版本独立从 v1.0.0 起。
 # 原 release.yml 保持不动，但它的 tag 触发器（v*.*.*）也会在推 tag 时触发；两条流程互不冲突，
