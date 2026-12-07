@@ -45,6 +45,31 @@ jobs:
         shell: bash
         run: uv run --locked python scripts/check_release_version.py "$RELEASE_TAG"
 
+      - name: Validate fork lineage
+        shell: bash
+        run: |
+          # 防止误把上游版本当 fork 基线发版（曾发生：v1.0.3 基于上游 v1.3.13，
+          # 与 v1.0.2 分叉且 behind 17，丢失端口配置/自动启动/fork 文档）。
+          # 取版本号小于当前 tag 的最大 fork tag 作为基线，不写死具体版本。
+          previous_tag=$(git tag --list "v[0-9]*" --sort=-v:refname \
+            | grep -v "^${RELEASE_TAG}$" | head -n 1)
+          if [ -z "$previous_tag" ]; then
+            echo "未找到上一个 fork tag，无法校验谱系"
+            exit 1
+          fi
+          echo "基线 tag: $previous_tag → 当前 tag: $RELEASE_TAG"
+          if ! git merge-base --is-ancestor "$previous_tag" "$RELEASE_TAG"; then
+            echo "错误：$RELEASE_TAG 不是 $previous_tag 的直系后代（与 fork 版本线分叉）"
+            exit 1
+          fi
+          # fork 专属标记必须存在，缺一说明基线被上游覆盖
+          grep -q "local_model_port" mdcx/config/models.py || { echo "缺少 local_model_port"; exit 1; }
+          grep -q "local_model_autostart" mdcx/config/models.py || { echo "缺少 local_model_autostart"; exit 1; }
+          grep -q "Alan1007875994/mdcx-K4nM1n9" mdcx/consts.py || { echo "GITHUB_REPO 未指向 fork"; exit 1; }
+          ls docs/fork-patches-*.md >/dev/null 2>&1 || { echo "缺少 fork 补丁文档"; exit 1; }
+          grep -q "^# MDCx v1\.0\.0" changelog.md || { echo "changelog 缺少 fork 版本段"; exit 1; }
+          echo "fork 谱系与标记校验通过"
+
       - name: Targeted tests (patched areas)
         shell: bash
         run: >-
