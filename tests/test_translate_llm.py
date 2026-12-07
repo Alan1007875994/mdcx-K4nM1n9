@@ -580,7 +580,7 @@ async def test_translate_llm_field_independence_case_a_title_refused(monkeypatch
     # 情况 A：主接口对标题返回拒绝，对简介正常返回译文。
     # 断言：备用接口正好被调用 1 次，调用的 prompt 是标题的 prompt；最终简介的结果来自主接口，标题的结果来自备用接口。
     assert len(fallback_calls) == 1
-    assert fallback_calls[0] == "TITLE::日本語タイトル"
+    assert fallback_calls[0] == "TITLE::日本語タイトル\n/no_think"
     assert result.title == "备用模型翻译标题"
     assert result.outline == "主模型翻译简介"
 
@@ -639,7 +639,7 @@ async def test_translate_llm_field_independence_case_b_outline_refused(monkeypat
 
     # 情况 B：标题正常，简介被拒。断言方式和情况 A 对称。
     assert len(fallback_calls) == 1
-    assert fallback_calls[0] == "OUTLINE::日本語概要"
+    assert fallback_calls[0] == "OUTLINE::日本語概要\n/no_think"
     assert result.title == "主模型翻译标题"
     assert result.outline == "备用模型翻译简介"
 
@@ -697,8 +697,8 @@ async def test_translate_llm_field_independence_case_c_both_refused(monkeypatch:
 
     # 情况 C：两个字段都被拒。断言：备用接口被调用 2 次。
     assert len(fallback_calls) == 2
-    assert "TITLE::日本語タイトル" in fallback_calls
-    assert "OUTLINE::日本語概要" in fallback_calls
+    assert "TITLE::日本語タイトル\n/no_think" in fallback_calls
+    assert "OUTLINE::日本語概要\n/no_think" in fallback_calls
     assert result.title == "备用模型翻译标题"
     assert result.outline == "备用模型翻译简介"
 
@@ -1266,3 +1266,56 @@ async def test_thinking_mode_client_payload_and_reasoning_logging(monkeypatch: p
     assert captured_extra_body[-1] is None
     assert any("🧠 思考内容：无" in log for log in logs)
     await client.close()
+
+
+@pytest.mark.asyncio
+async def test_llm_translate_local_no_think_and_timeout(monkeypatch: pytest.MonkeyPatch):
+    """本机模型关思考：/no_think 在 user 末尾、chat_template_kwargs 生效、超时 180s。"""
+    from mdcx.base import translate as base_translate
+
+    cfg = base_translate.manager.config.translate_config
+    monkeypatch.setattr(cfg, "llm_url", "http://127.0.0.1:8080/v1")
+    monkeypatch.setattr(cfg, "llm_thinking", "disabled")
+    monkeypatch.setattr(cfg, "llm_prompt_title", "{content}")
+    monkeypatch.setattr(cfg, "llm_prompt_outline", "{content}")
+
+    captured = {}
+
+    async def fake_ask(*, user_prompt: str, extra_body: object, request_timeout: float | None, **kwargs):
+        captured["user_prompt"] = user_prompt
+        captured["extra_body"] = extra_body
+        captured["request_timeout"] = request_timeout
+        return "译文"
+
+    monkeypatch.setattr(base_translate.manager.computed.llm_client, "ask", fake_ask)
+
+    title, outline, error = await base_translate.llm_translate("Hello", "World")
+
+    assert error is None
+    assert captured["user_prompt"].rstrip().endswith("/no_think")
+    assert captured["extra_body"]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert captured["request_timeout"] == 180.0
+
+
+@pytest.mark.asyncio
+async def test_llm_translate_cloud_thinking_default_timeout(monkeypatch: pytest.MonkeyPatch):
+    """云端主模型关思考：不强制 180s，沿用默认超时。"""
+    from mdcx.base import translate as base_translate
+
+    cfg = base_translate.manager.config.translate_config
+    monkeypatch.setattr(cfg, "llm_url", "https://api.example.com/v1")
+    monkeypatch.setattr(cfg, "llm_thinking", "disabled")
+    monkeypatch.setattr(cfg, "llm_prompt_title", "{content}")
+    monkeypatch.setattr(cfg, "llm_prompt_outline", "{content}")
+
+    captured = {}
+
+    async def fake_ask(*, request_timeout: float | None, **kwargs):
+        captured["request_timeout"] = request_timeout
+        return "译文"
+
+    monkeypatch.setattr(base_translate.manager.computed.llm_client, "ask", fake_ask)
+
+    await base_translate.llm_translate("Hello", "World")
+
+    assert captured["request_timeout"] is None

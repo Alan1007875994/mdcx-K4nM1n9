@@ -391,20 +391,22 @@ async def build_actor_constraints(json_data: CrawlersResult, movie_number: str =
         if tc and Translator.LLM in getattr(tc, "translate_by", []) and not get_translator_skip_reason(Translator.LLM):
             primary_is_local = is_loopback_url(str(tc.llm_url))
             primary_extra_body = None
-            if tc.llm_thinking == "enabled":
-                primary_extra_body = {"thinking": {"type": "enabled"}}
-            elif tc.llm_thinking == "disabled":
-                primary_extra_body = {"thinking": {"type": "disabled"}}
-
             user_prompt = (
                 "请将以下日本演员/人名翻译为简体中文译名。每一行一个，格式必须为：日文原名 -> 中文译名。不得添加任何解释或其他内容。\n"
                 "日文原名列表：\n" + "\n".join(pending_actors)
             )
+            if tc.llm_thinking == "enabled":
+                primary_extra_body = {"thinking": {"type": "enabled"}}
+            elif tc.llm_thinking == "disabled":
+                primary_extra_body = {"thinking": {"type": "disabled"}}
+                if primary_is_local:
+                    # llama.cpp 不认 thinking.type，用 chat_template_kwargs 才能真正关思考。
+                    primary_extra_body["chat_template_kwargs"] = {"enable_thinking": False}
+                    # /no_think 必须放在 user 消息末尾才生效。
+                    user_prompt = user_prompt.rstrip() + "\n/no_think"
             actor_system_prompt = (
                 "You are a professional Japanese to Chinese translator specializing in Japanese names."
             )
-            if tc.llm_thinking == "disabled":
-                actor_system_prompt = actor_system_prompt.rstrip() + "\n/no_think"
             request = {
                 "system_prompt": actor_system_prompt,
                 "user_prompt": user_prompt,
@@ -412,7 +414,8 @@ async def build_actor_constraints(json_data: CrawlersResult, movie_number: str =
                 "max_try": 1 if primary_is_local else tc.llm_max_try,
                 "log_fn": signal.add_log,
                 "extra_body": primary_extra_body,
-                "request_timeout": 180.0 if tc.llm_thinking == "enabled" else None,
+                # 本机模型给 180s，云端沿用配置超时。
+                "request_timeout": 180.0 if primary_is_local else None,
             }
             try:
                 async with manager.acquire_computed() as computed:

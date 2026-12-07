@@ -250,10 +250,13 @@ async def _llm_translate(
         primary_extra_body = {"thinking": {"type": "enabled"}}
     elif tc.llm_thinking == "disabled":
         primary_extra_body = {"thinking": {"type": "disabled"}}
-
-    if tc.llm_thinking == "disabled":
-        system_prompt = system_prompt.rstrip() + "\n/no_think"
-    primary_request_timeout = 180.0 if tc.llm_thinking == "enabled" else None
+        if primary_is_local:
+            # llama.cpp 不认 thinking.type，用 chat_template_kwargs 才能真正关思考。
+            primary_extra_body["chat_template_kwargs"] = {"enable_thinking": False}
+            # /no_think 必须放在 user 消息末尾才生效，放 system 里无效。
+            user_prompt = user_prompt.rstrip() + "\n/no_think"
+    # 本机模型响应可能含大量思考，统一给 180s；云端主模型沿用配置超时。
+    primary_request_timeout = 180.0 if primary_is_local else None
 
     request = {
         "system_prompt": system_prompt,
@@ -325,21 +328,22 @@ async def _llm_translate(
                 details["switch_msg"] = switch_msg
 
             fallback_extra_body = None
+            fallback_user_prompt = request["user_prompt"]
             if tc.llm_fallback_thinking == "enabled":
                 fallback_extra_body = {"thinking": {"type": "enabled"}}
             elif tc.llm_fallback_thinking == "disabled":
                 fallback_extra_body = {"thinking": {"type": "disabled"}}
-
-            fallback_system_prompt = request["system_prompt"]
-            if tc.llm_fallback_thinking == "disabled" and "\n/no_think" not in fallback_system_prompt:
-                fallback_system_prompt = fallback_system_prompt.rstrip() + "\n/no_think"
+                if fallback_is_local:
+                    fallback_extra_body["chat_template_kwargs"] = {"enable_thinking": False}
+                    if "\n/no_think" not in fallback_user_prompt:
+                        fallback_user_prompt = fallback_user_prompt.rstrip() + "\n/no_think"
             fallback_request = {
                 **request,
-                "system_prompt": fallback_system_prompt,
+                "user_prompt": fallback_user_prompt,
                 "max_try": 1,
                 "temperature": tc.llm_fallback_temperature,
                 "extra_body": fallback_extra_body,
-                "request_timeout": 180.0 if tc.llm_fallback_thinking == "enabled" else None,
+                "request_timeout": 180.0 if fallback_is_local else None,
             }
 
             fallback = LLMClient(
