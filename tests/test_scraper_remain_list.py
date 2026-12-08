@@ -8,7 +8,7 @@ from mdcx.models.flags import Flags
 
 
 @pytest.mark.asyncio
-async def test_run_uses_copied_remain_list(monkeypatch: pytest.MonkeyPatch):
+async def test_run_uses_copied_remain_list(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     from mdcx.core import scraper as scraper_module
 
     Flags.reset()
@@ -32,7 +32,9 @@ async def test_run_uses_copied_remain_list(monkeypatch: pytest.MonkeyPatch):
         return None
 
     def fake_get_movie_path_setting(_file_path=None, movie_path_override=None):
-        movie_path = Path(movie_path_override) if movie_path_override is not None else Path(".")
+        # 用 pytest 的临时目录而不是 Path(".")：后者会把工作区当刮削目录，
+        # 运行时会顺手删掉工程里的 resources/html 等资源（2026-12-09 实测）。
+        movie_path = Path(movie_path_override) if movie_path_override is not None else tmp_path
         return MoviePathSetting(
             movie_path=movie_path,
             movie_paths=[movie_path],

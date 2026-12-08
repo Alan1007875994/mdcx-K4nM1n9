@@ -69,6 +69,8 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 [lint.per-file-ignores]
 # Ignore import violations in all `__init__.py` files.
 "__init__.py" = ["E402", "F401", "F403", "F811"]
+# 界面自检脚本必须在导入 Qt 前设置 offscreen 平台，故 import 不在文件顶部。
+"scripts/ui_integrity_check.py" = ["E402"]
 
 [format]
 # Like Black, use double quotes for strings.

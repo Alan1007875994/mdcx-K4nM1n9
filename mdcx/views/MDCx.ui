@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
   <class>MDCx</class>
   <widget class="QMainWindow" name="MDCx">
@@ -7,7 +7,7 @@
         <x>0</x>
         <y>0</y>
         <width>1089</width>
-        <height>700</height>
+        <height>784</height>
       </rect>
     </property>
     <property name="sizePolicy">
@@ -29,14 +29,14 @@
             <x>210</x>
             <y>6</y>
             <width>820</width>
-            <height>692</height>
+            <height>776</height>
           </rect>
         </property>
         <property name="contextMenuPolicy">
           <enum>Qt::NoContextMenu</enum>
         </property>
         <property name="styleSheet">
-          <string />
+          <string/>
         </property>
         <property name="currentIndex">
           <number>4</number>
@@ -97,7 +97,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>false</bool>
@@ -138,7 +138,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
           </widget>
           <widget class="QLabel" name="label_actor1">
@@ -180,7 +180,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>false</bool>
@@ -205,7 +205,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="textFormat">
               <enum>Qt::PlainText</enum>
@@ -258,7 +258,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>false</bool>
@@ -299,7 +299,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>true</bool>
@@ -324,7 +324,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>true</bool>
@@ -381,7 +381,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>true</bool>
@@ -406,7 +406,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>true</bool>
@@ -463,7 +463,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="wordWrap">
               <bool>true</bool>
@@ -582,7 +582,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
           </widget>
           <widget class="Line" name="line_6">
@@ -914,7 +914,7 @@
               </rect>
             </property>
             <property name="styleSheet">
-              <string notr="true" />
+              <string notr="true"/>
             </property>
             <property name="frameShape">
               <enum>QFrame::Box</enum>
@@ -961,7 +961,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="alignment">
               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -998,7 +998,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="scaledContents">
               <bool>false</bool>
@@ -1034,7 +1034,7 @@
               <number>0</number>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="alignment">
               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -1053,7 +1053,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="iconSize">
               <size>
@@ -1081,7 +1081,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="iconSize">
               <size>
@@ -1109,7 +1109,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="iconSize">
               <size>
@@ -1140,7 +1140,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="iconSize">
               <size>
@@ -1168,7 +1168,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="iconSize">
               <size>
@@ -1246,7 +1246,7 @@
               <enum>Qt::StrongFocus</enum>
             </property>
             <property name="styleSheet">
-              <string notr="true" />
+              <string notr="true"/>
             </property>
             <property name="frameShape">
               <enum>QFrame::Box</enum>
@@ -1258,22 +1258,22 @@
               <bool>true</bool>
             </property>
             <property name="html">
-              <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-                &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+              <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+                &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
                 p, li { white-space: pre-wrap; }
-                &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;&quot;&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="textInteractionFlags">
               <set>Qt::TextBrowserInteraction</set>
@@ -1323,22 +1323,22 @@
               <bool>true</bool>
             </property>
             <property name="html">
-              <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-                &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+              <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+                &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
                 p, li { white-space: pre-wrap; }
-                &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;&quot;&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="textInteractionFlags">
               <set>Qt::TextBrowserInteraction</set>
@@ -1363,7 +1363,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="icon">
               <iconset>
@@ -1408,14 +1408,14 @@
                 <x>0</x>
                 <y>0</y>
                 <width>690</width>
-                <height>693</height>
+                <height>777</height>
               </rect>
             </property>
             <property name="focusPolicy">
               <enum>Qt::StrongFocus</enum>
             </property>
             <property name="styleSheet">
-              <string notr="true" />
+              <string notr="true"/>
             </property>
             <property name="frameShape">
               <enum>QFrame::Box</enum>
@@ -1427,22 +1427,22 @@
               <bool>true</bool>
             </property>
             <property name="html">
-              <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-                &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+              <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+                &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
                 p, li { white-space: pre-wrap; }
-                &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;&quot;&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="textInteractionFlags">
               <set>Qt::TextBrowserInteraction</set>
@@ -1485,7 +1485,7 @@
               <bool>true</bool>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
             <property name="icon">
               <iconset>
@@ -1528,7 +1528,7 @@
               </rect>
             </property>
             <property name="styleSheet">
-              <string notr="true" />
+              <string notr="true"/>
             </property>
             <property name="readOnly">
               <bool>true</bool>
@@ -1734,7 +1734,7 @@
                   </rect>
                 </property>
                 <property name="styleSheet">
-                  <string notr="true">font:&quot;Courier&quot;;</string>
+                  <string notr="true">font:"Courier";</string>
                 </property>
                 <property name="title">
                   <string>裁剪图片（将某个图片裁剪为封面图大小，支持加水印）</string>
@@ -2216,7 +2216,7 @@
                   <property name="geometry">
                     <rect>
                       <x>140</x>
-                      <y>170</y>
+                      <y>180</y>
                       <width>521</width>
                       <height>57</height>
                     </rect>
@@ -2317,7 +2317,7 @@
               </size>
             </property>
             <property name="accessibleDescription">
-              <string />
+              <string/>
             </property>
             <property name="autoFillBackground">
               <bool>false</bool>
@@ -2379,7 +2379,7 @@
                   </sizepolicy>
                 </property>
                 <property name="styleSheet">
-                  <string />
+                  <string/>
                 </property>
                 <property name="frameShape">
                   <enum>QFrame::Box</enum>
@@ -2421,7 +2421,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true" />
+                      <string notr="true"/>
                     </property>
                     <property name="title">
                       <string>刮削目录</string>
@@ -2453,7 +2453,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -2539,7 +2539,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -2763,7 +2763,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -2809,7 +2809,7 @@
                               <enum>Qt::RightToLeft</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -2858,7 +2858,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -2931,7 +2931,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true" />
+                      <string notr="true"/>
                     </property>
                     <property name="title">
                       <string>文件扫描设置</string>
@@ -3072,7 +3072,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3149,7 +3149,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -3299,7 +3299,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true" />
+                      <string notr="true"/>
                     </property>
                     <property name="title">
                       <string>文件清理设置</string>
@@ -3337,7 +3337,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3444,7 +3444,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3554,7 +3554,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3683,7 +3683,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3806,7 +3806,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3857,7 +3857,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -3950,7 +3950,7 @@
                         <enum>Qt::LeftToRight</enum>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true" />
+                        <string notr="true"/>
                       </property>
                       <property name="text">
                         <string>我已同意：无论出现任何问题，均与开发者无关，后果自行承担。</string>
@@ -3981,7 +3981,7 @@
                         <enum>Qt::LeftToRight</enum>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true" />
+                        <string notr="true"/>
                       </property>
                       <property name="text">
                         <string>我已知晓：文件删除后无法恢复！操作须谨慎！</string>
@@ -4038,7 +4038,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true" />
+                      <string notr="true"/>
                     </property>
                     <property name="title">
                       <string>文件格式设置</string>
@@ -4068,7 +4068,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -4115,7 +4115,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -4276,7 +4276,7 @@
                               <enum>QFrame::NoFrame</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -4341,7 +4341,7 @@
                                     QPushButton:pressed{ background-color: rgba(255, 255, 255, 10);}</string>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="icon">
                                   <iconset theme="system-help">
@@ -4354,7 +4354,7 @@
                                   </size>
                                 </property>
                                 <property name="shortcut">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="checkable">
                                   <bool>false</bool>
@@ -4458,7 +4458,7 @@
                                       <enum>QFrame::NoFrame</enum>
                                     </property>
                                     <property name="text">
-                                      <string />
+                                      <string/>
                                     </property>
                                     <property name="alignment">
                                       <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -4630,7 +4630,7 @@
                                     QPushButton:pressed{ background-color: rgba(255, 255, 255, 10);}</string>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="icon">
                                   <iconset theme="system-help">
@@ -4643,7 +4643,7 @@
                                   </size>
                                 </property>
                                 <property name="shortcut">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="checkable">
                                   <bool>false</bool>
@@ -4754,7 +4754,7 @@
                                     QPushButton:pressed{ background-color: rgba(255, 255, 255, 10);}</string>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="icon">
                                   <iconset theme="system-help">
@@ -4767,7 +4767,7 @@
                                   </size>
                                 </property>
                                 <property name="shortcut">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="checkable">
                                   <bool>false</bool>
@@ -4842,7 +4842,7 @@
                               <enum>QFrame::NoFrame</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -4907,7 +4907,7 @@
                                     QPushButton:pressed{ background-color: rgba(255, 255, 255, 10);}</string>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="icon">
                                   <iconset theme="system-help">
@@ -4920,7 +4920,7 @@
                                   </size>
                                 </property>
                                 <property name="shortcut">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="checkable">
                                   <bool>false</bool>
@@ -5128,7 +5128,13 @@
                             </property>
                           </widget>
                         </item>
-                      </layout>
+                      <item row="2" column="0" rowspan="1" colspan="2">
+  <widget class="QCheckBox" name="checkBox_skip_failed_files">
+    <property name="minimumSize"><size><width>0</width><height>24</height></size></property>
+    <property name="text"><string>跳过本次运行中刮削失败的文件（重启程序后重置）</string></property>
+    <property name="toolTip"><string>仅在本次运行内有效，重启程序后重置；文件大小或修改时间变化时会重新刮削</string></property>
+  </widget>
+</item></layout>
                     </widget>
                   </widget>
                   <widget class="QGroupBox" name="groupBox_30">
@@ -5281,7 +5287,7 @@
                               <enum>QFrame::NoFrame</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -5333,7 +5339,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -5419,7 +5425,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -5449,7 +5455,7 @@
                               <enum>QFrame::NoFrame</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -5501,7 +5507,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -5610,7 +5616,7 @@
                               <enum>QFrame::NoFrame</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -5653,7 +5659,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
                                   </string>
@@ -5707,7 +5713,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -5800,7 +5806,7 @@
                         <enum>QFrame::NoFrame</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -5912,7 +5918,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>多线程刮削</string>
@@ -6382,19 +6388,19 @@
                                   </sizepolicy>
                                 </property>
                                 <property name="toolTip">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="statusTip">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="whatsThis">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="accessibleName">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="accessibleDescription">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="styleSheet">
                                   <string notr="true">color: rgb(8, 128, 128);</string>
@@ -6447,7 +6453,7 @@
                                     QPushButton:pressed{ background-color: rgba(255, 255, 255, 10);}</string>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="icon">
                                   <iconset theme="system-help">
@@ -6460,7 +6466,7 @@
                                   </size>
                                 </property>
                                 <property name="shortcut">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="checkable">
                                   <bool>false</bool>
@@ -6486,19 +6492,19 @@
                                   </sizepolicy>
                                 </property>
                                 <property name="toolTip">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="statusTip">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="whatsThis">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="accessibleName">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="accessibleDescription">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="styleSheet">
                                   <string notr="true">color: rgb(8, 128, 128);</string>
@@ -6551,7 +6557,7 @@
                                     QPushButton:pressed{ background-color: rgba(255, 255, 255, 10);}</string>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="icon">
                                   <iconset theme="system-help">
@@ -6564,7 +6570,7 @@
                                   </size>
                                 </property>
                                 <property name="shortcut">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="checkable">
                                   <bool>false</bool>
@@ -6696,7 +6702,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -6774,7 +6780,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -6900,7 +6906,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -6922,7 +6928,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7082,7 +7088,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7157,7 +7163,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7348,7 +7354,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7398,7 +7404,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7420,7 +7426,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7442,7 +7448,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7520,7 +7526,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7542,7 +7548,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7620,7 +7626,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7726,7 +7732,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7748,7 +7754,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7770,7 +7776,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7820,7 +7826,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7926,7 +7932,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7976,7 +7982,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -7998,7 +8004,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -8048,7 +8054,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -8098,7 +8104,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -8204,7 +8210,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -8226,7 +8232,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -8248,7 +8254,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -8522,7 +8528,7 @@
                               <enum>Qt::NoFocus</enum>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true" />
+                              <string notr="true"/>
                             </property>
                             <property name="maxVisibleItems">
                               <number>30</number>
@@ -8951,7 +8957,7 @@
                       <x>0</x>
                       <y>0</y>
                       <width>760</width>
-                    <height>1640</height>
+                    <height>1740</height>
                     </rect>
                   </property>
                   <widget class="QGroupBox" name="groupBox_24">
@@ -9602,13 +9608,13 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>1330</y>
+                        <y>1350</y>
                         <width>701</width>
                         <height>211</height>
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>创建主题视频</string>
@@ -9675,7 +9681,7 @@
                         </rect>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true" />
+                        <string notr="true"/>
                       </property>
                       <property name="text">
                         <string>添加所有主题视频</string>
@@ -9699,7 +9705,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>1050</y>
+                        <y>1080</y>
                         <width>701</width>
                         <height>261</height>
                       </rect>
@@ -9757,7 +9763,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -9811,7 +9817,7 @@
                         </rect>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true" />
+                        <string notr="true"/>
                       </property>
                       <property name="text">
                         <string>添加所有剧照副本</string>
@@ -10026,7 +10032,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>显示剧照</string>
@@ -10092,7 +10098,7 @@
                         </rect>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true" />
+                        <string notr="true"/>
                       </property>
                       <property name="text">
                         <string>为所有视频复制剧照</string>
@@ -10112,7 +10118,34 @@
                       </property>
                     </widget>
                   </widget>
-                </widget>
+                <widget class="QGroupBox" name="groupBox_upscale">
+  <property name="geometry"><rect><x>30</x><y>1570</y><width>701</width><height>148</height></rect></property>
+  <property name="minimumSize"><size><width>500</width><height>0</height></size></property>
+  <property name="title"><string>图片超分</string></property>
+  <widget class="QCheckBox" name="checkBox_upscale_enabled">
+    <property name="geometry"><rect><x>30</x><y>28</y><width>420</width><height>24</height></rect></property>
+    <property name="text"><string>启用低分辨率图片超分</string></property>
+  </widget>
+  <widget class="QLabel" name="label_upscale_targets">
+    <property name="geometry"><rect><x>30</x><y>62</y><width>72</width><height>24</height></rect></property>
+    <property name="alignment"><set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set></property>
+    <property name="text"><string>作用于</string></property>
+  </widget>
+  <widget class="QCheckBox" name="checkBox_upscale_poster">
+    <property name="geometry"><rect><x>108</x><y>62</y><width>80</width><height>24</height></rect></property>
+    <property name="text"><string>封面图</string></property>
+  </widget>
+  <widget class="QCheckBox" name="checkBox_upscale_thumb">
+    <property name="geometry"><rect><x>196</x><y>62</y><width>80</width><height>24</height></rect></property>
+    <property name="text"><string>缩略图</string></property>
+  </widget>
+  <widget class="QLabel" name="label_upscale_desc">
+    <property name="geometry"><rect><x>30</x><y>92</y><width>636</width><height>46</height></rect></property>
+    <property name="styleSheet"><string notr="true">color: rgb(8, 128, 128);</string></property>
+    <property name="text"><string>只对本次新下载的图片生效，已有图片不受影响。高度低于 700px 的图会放大 2 倍，放大后仍不足 700px 的极小图直接跳过；图上文字可能轻微失真。</string></property>
+    <property name="wordWrap"><bool>true</bool></property>
+  </widget>
+</widget></widget>
               </widget>
             </widget>
             <widget class="QWidget" name="tab_3">
@@ -10149,7 +10182,7 @@
                       <x>0</x>
                       <y>0</y>
                       <width>760</width>
-                      <height>3772</height>
+                      <height>3850</height>
                     </rect>
                   </property>
                   <property name="sizePolicy">
@@ -10168,7 +10201,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>视频命名规则</string>
@@ -10192,7 +10225,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -10208,7 +10241,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -10287,7 +10320,7 @@
                               <string>测试</string>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -10435,7 +10468,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -10460,7 +10493,7 @@
                               <enum>Qt::RightToLeft</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -10501,7 +10534,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 8px;
 </string>
@@ -10552,7 +10585,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>2342</y>
+                        <y>2510</y>
                         <width>701</width>
                         <height>441</height>
                       </rect>
@@ -11000,13 +11033,13 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>1320</y>
+                        <y>1500</y>
                         <width>701</width>
                         <height>351</height>
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>长度命名规则</string>
@@ -11027,7 +11060,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11227,7 +11260,7 @@
                         <string>测试</string>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11249,7 +11282,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11271,7 +11304,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11281,7 +11314,7 @@
                       <property name="geometry">
                         <rect>
                           <x>21</x>
-                          <y>370</y>
+                          <y>302</y>
                           <width>130</width>
                           <height>30</height>
                         </rect>
@@ -11302,7 +11335,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11333,7 +11366,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11364,7 +11397,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11395,7 +11428,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11406,7 +11439,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>1690</y>
+                        <y>1860</y>
                         <width>701</width>
                         <height>633</height>
                       </rect>
@@ -11470,7 +11503,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11501,7 +11534,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11596,7 +11629,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11618,7 +11651,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11671,7 +11704,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11724,7 +11757,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -11755,7 +11788,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11914,7 +11947,7 @@
                         <enum>Qt::RightToLeft</enum>
                       </property>
                       <property name="text">
-                        <string />
+                        <string/>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -11967,7 +12000,7 @@
                         </size>
                       </property>
                       <property name="styleSheet">
-                        <string notr="true"> font: &quot;Courier&quot;;
+                        <string notr="true"> font: "Courier";
                           border: 1px solid rgba(0,0,0, 50);
                           border-radius: 15px;
 </string>
@@ -12082,7 +12115,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>2802</y>
+                        <y>2970</y>
                         <width>701</width>
                         <height>121</height>
                       </rect>
@@ -12189,7 +12222,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>2942</y>
+                        <y>3110</y>
                         <width>701</width>
                         <height>121</height>
                       </rect>
@@ -12296,7 +12329,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>890</y>
+                        <y>1080</y>
                         <width>701</width>
                         <height>411</height>
                       </rect>
@@ -12396,7 +12429,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -12488,7 +12521,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -12545,7 +12578,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -12644,7 +12677,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>3082</y>
+                        <y>3250</y>
                         <width>701</width>
                         <height>301</height>
                       </rect>
@@ -12974,7 +13007,7 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>3402</y>
+                        <y>3570</y>
                         <width>701</width>
                         <height>271</height>
                       </rect>
@@ -13047,9 +13080,9 @@
                         <string>&lt;p&gt;1）Emby 支持多版本显示（类似选集），
                           需要：&lt;/p&gt;&lt;p&gt;视频文件名的开头部分必须包含视频目录名。（比如：SSIS-111/SSIS-111-4K.mp4）
                           &lt;/p&gt;&lt;p&gt;查看规则：&lt;a
-                          href=&quot;https://emby.media/support/solutions/articles/44001159102-movie-naming/&quot;&gt;&lt;span
-                          style=&quot; text-decoration: underline;
-                          color:#094fd1;&quot;&gt;https://emby.media/support/solutions/articles/44001159102-movie-naming/&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;2）分集视频默认会显示为附加视频，如果要以多版本样式显示，分集命名规则还需要选择「-1」&lt;/p&gt;</string>
+                          href="https://emby.media/support/solutions/articles/44001159102-movie-naming/"&gt;&lt;span
+                          style=" text-decoration: underline;
+                          color:#094fd1;"&gt;https://emby.media/support/solutions/articles/44001159102-movie-naming/&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;2）分集视频默认会显示为附加视频，如果要以多版本样式显示，分集命名规则还需要选择「-1」&lt;/p&gt;</string>
                       </property>
                       <property name="alignment">
                         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
@@ -13183,7 +13216,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -13247,7 +13280,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -13279,7 +13312,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -13313,7 +13346,7 @@
                             <property name="styleSheet">
                               <string notr="true"> border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 1px;
-                                font: &quot;Courier&quot;;</string>
+                                font: "Courier";</string>
                             </property>
                           </widget>
                         </item>
@@ -13344,7 +13377,7 @@
                             <property name="styleSheet">
                               <string notr="true"> border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 1px;
-                                font: &quot;Courier&quot;;</string>
+                                font: "Courier";</string>
                             </property>
                           </widget>
                         </item>
@@ -13367,7 +13400,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true" />
+                              <string notr="true"/>
                             </property>
                           </widget>
                         </item>
@@ -14819,7 +14852,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>中文字幕字符规则</string>
@@ -14843,7 +14876,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -14884,7 +14917,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -15049,7 +15082,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>添加外挂字幕</string>
@@ -15098,7 +15131,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -15247,7 +15280,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -15424,7 +15457,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>自定义水印样式</string>
@@ -15458,6 +15491,7 @@
                           字幕水印：\配置文件目录\userdata\watermark\sub.png&lt;br&gt;
                           有码水印：\配置文件目录\userdata\watermark\youma.png&lt;br&gt;
                           破解水印：\配置文件目录\userdata\watermark\umr.png&lt;br&gt;
+                          LTX破解水印：\配置文件目录\userdata\watermark\ltx.png&lt;br&gt;
                           流出水印：\配置文件目录\userdata\watermark\leak.png&lt;br&gt;
                           无码水印：\配置文件目录\userdata\watermark\wuma.png&lt;br&gt;
                           4K水印：\配置文件目录\userdata\watermark\4k.png&lt;br&gt;
@@ -15466,6 +15500,7 @@
                           字幕水印：/配置文件目录/userdata/watermark/sub.png&lt;br&gt;
                           有码水印：/配置文件目录/userdata/watermark/youma.png&lt;br&gt;
                           破解水印：/配置文件目录/userdata/watermark/umr.png&lt;br&gt;
+                          LTX破解水印：/配置文件目录/userdata/watermark/ltx.png&lt;br&gt;
                           流出水印：/配置文件目录/userdata/watermark/leak.png&lt;br&gt;
                           无码水印：/配置文件目录/userdata/watermark/wuma.png&lt;br&gt;
                           4K水印：/配置文件目录/userdata/watermark/4k.png&lt;br&gt;
@@ -15532,7 +15567,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>水印设置</string>
@@ -16071,7 +16106,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>不固定位置</string>
@@ -16204,7 +16239,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>固定不同位置</string>
@@ -16571,7 +16606,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>固定一个位置</string>
@@ -16785,7 +16820,7 @@
                                   <enum>Qt::LeftToRight</enum>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="alignment">
                                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -16876,7 +16911,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -16914,7 +16949,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -17062,7 +17097,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17087,7 +17122,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17112,7 +17147,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17137,7 +17172,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17288,7 +17323,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -17345,7 +17380,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -17377,7 +17412,7 @@
                                   <enum>Qt::LeftToRight</enum>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="alignment">
                                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17533,7 +17568,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17558,7 +17593,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17707,7 +17742,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17759,7 +17794,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -17968,7 +18003,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -17995,7 +18030,7 @@
                                   <enum>Qt::LeftToRight</enum>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="alignment">
                                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -18186,7 +18221,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -18238,7 +18273,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -18268,7 +18303,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -18320,7 +18355,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -18347,7 +18382,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -18428,7 +18463,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -18538,7 +18573,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>Emby/Jellyfin 设置</string>
@@ -18568,7 +18603,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -18700,7 +18735,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true" />
+                                  <string notr="true"/>
                                 </property>
                                 <property name="text">
                                   <string>查看</string>
@@ -18748,7 +18783,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -18901,7 +18936,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -19263,7 +19298,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -19288,7 +19323,7 @@
                               <enum>Qt::LeftToRight</enum>
                             </property>
                             <property name="text">
-                              <string />
+                              <string/>
                             </property>
                             <property name="alignment">
                               <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -19383,7 +19418,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -19643,7 +19678,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true">font: &quot;Courier&quot;;
+                                  <string notr="true">font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
                                   </string>
@@ -19771,7 +19806,7 @@
                                   </widget>
                                 </item>
                                 <item>
-                                  <layout class="QHBoxLayout" name="horizontalLayout_160" />
+                                  <layout class="QHBoxLayout" name="horizontalLayout_160"/>
                                 </item>
                               </layout>
                             </item>
@@ -19825,7 +19860,7 @@
                                   <enum>QFrame::NoFrame</enum>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="alignment">
                                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -20252,7 +20287,7 @@
                       <x>0</x>
                       <y>0</y>
                       <width>760</width>
-                      <height>1560</height>
+                      <height>1630</height>
                     </rect>
                   </property>
                   <widget class="QGroupBox" name="groupBox_10">
@@ -20265,7 +20300,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>Cookie设置</string>
@@ -20329,7 +20364,7 @@
                             <property name="styleSheet">
                               <string notr="true"> border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 1px;
-                                font: &quot;Courier&quot;;</string>
+                                font: "Courier";</string>
                             </property>
                             <property name="placeholderText">
                               <string>刮削FC2需要填写</string>
@@ -20369,7 +20404,7 @@
                                   <enum>Qt::RightToLeft</enum>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="alignment">
                                   <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -20425,12 +20460,12 @@
                               </size>
                             </property>
                             <property name="accessibleDescription">
-                              <string />
+                              <string/>
                             </property>
                             <property name="styleSheet">
                               <string notr="true"> border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 1px;
-                                font: &quot;Courier&quot;;</string>
+                                font: "Courier";</string>
                             </property>
                             <property name="placeholderText">
                               <string>美国节点需要填写，其他节点一般不需要填写，除非提示需要填写。</string>
@@ -20470,7 +20505,7 @@
                                   <enum>Qt::RightToLeft</enum>
                                 </property>
                                 <property name="text">
-                                  <string />
+                                  <string/>
                                 </property>
                                 <property name="alignment">
                                   <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -20582,7 +20617,7 @@
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>网络设置</string>
@@ -20932,7 +20967,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -20954,7 +20989,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -20979,7 +21014,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -21120,13 +21155,13 @@
                     <property name="geometry">
                       <rect>
                         <x>30</x>
-                        <y>1200</y>
+                        <y>1280</y>
                         <width>701</width>
                         <height>301</height>
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>网站设置</string>
@@ -21215,7 +21250,7 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
@@ -21234,7 +21269,7 @@
                               <string notr="true">color: rgb(8, 128, 128);</string>
                             </property>
                             <property name="text">
-                              <string>&lt;p&gt;可在下方设置选定网站的配置。&lt;span style=&quot; color:#d9001f;&quot;&gt;切换网站前需先保存，否则不会生效&lt;/span&gt;&lt;/p&gt;&lt;p&gt;注意：当前并非所有网站均支持这些配置，某些设置可能无效&lt;/p&gt;</string>
+                              <string>&lt;p&gt;可在下方设置选定网站的配置。&lt;span style=" color:#d9001f;"&gt;切换网站前需先保存，否则不会生效&lt;/span&gt;&lt;/p&gt;&lt;p&gt;注意：当前并非所有网站均支持这些配置，某些设置可能无效&lt;/p&gt;</string>
                             </property>
                             <property name="openExternalLinks">
                               <bool>true</bool>
@@ -21313,11 +21348,11 @@
                         <x>30</x>
                         <y>1000</y>
                         <width>701</width>
-                        <height>181</height>
+                        <height>260</height>
                       </rect>
                     </property>
                     <property name="styleSheet">
-                      <string notr="true">font:&quot;Courier&quot;;</string>
+                      <string notr="true">font:"Courier";</string>
                     </property>
                     <property name="title">
                       <string>API Token</string>
@@ -21328,7 +21363,7 @@
                           <x>20</x>
                           <y>30</y>
                           <width>661</width>
-                          <height>51</height>
+                          <height>85</height>
                         </rect>
                       </property>
                       <layout class="QGridLayout" name="gridLayout_65">
@@ -21372,20 +21407,28 @@
                               </size>
                             </property>
                             <property name="styleSheet">
-                              <string notr="true"> font: &quot;Courier&quot;;
+                              <string notr="true"> font: "Courier";
                                 border: 1px solid rgba(0,0,0, 50);
                                 border-radius: 15px;
 </string>
                             </property>
                           </widget>
                         </item>
-                      </layout>
+                      <item row="1" column="0">
+  <widget class="QLabel" name="label_tmdb"><property name="text"><string>TMDb：</string></property><property name="alignment"><set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set></property></widget>
+</item><item row="1" column="1">
+  <widget class="QLineEdit" name="lineEdit_tmdb_api_key">
+    <property name="minimumSize"><size><width>0</width><height>30</height></size></property>
+    <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+    <property name="toolTip"><string>TMDb API Key，用于补全演员信息</string></property>
+  </widget>
+</item></layout>
                     </widget>
                     <widget class="QLabel" name="label_356">
                       <property name="geometry">
                         <rect>
                           <x>120</x>
-                          <y>90</y>
+                          <y>125</y>
                           <width>561</width>
                           <height>41</height>
                         </rect>
@@ -21401,9 +21444,9 @@
                       </property>
                       <property name="text">
                         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a
-                          href=&quot;https://theporndb.net/&quot;&gt;&lt;span style=&quot;
+                          href="https://theporndb.net/"&gt;&lt;span style="
                           text-decoration: underline;
-                          color:#094fd1;&quot;&gt;https://theporndb.net/&lt;/span&gt;&lt;/a&gt;
+                          color:#094fd1;"&gt;https://theporndb.net/&lt;/span&gt;&lt;/a&gt;
                           注册登录后，点头像 - API Tokens - CREATE。复制生成的 API Token
                           填入此处。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                       </property>
@@ -22011,7 +22054,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -22137,7 +22180,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -22406,7 +22449,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -22453,7 +22496,7 @@
                                   </size>
                                 </property>
                                 <property name="styleSheet">
-                                  <string notr="true"> font: &quot;Courier&quot;;
+                                  <string notr="true"> font: "Courier";
                                     border: 1px solid rgba(0,0,0, 50);
                                     border-radius: 15px;
 </string>
@@ -22646,20 +22689,20 @@
             <property name="geometry">
               <rect>
                 <x>0</x>
-                <y>620</y>
+                <y>694</y>
                 <width>799</width>
                 <height>74</height>
               </rect>
             </property>
             <property name="text">
-              <string />
+              <string/>
             </property>
           </widget>
           <widget class="QPushButton" name="pushButton_init_config">
             <property name="geometry">
               <rect>
                 <x>380</x>
-                <y>630</y>
+                <y>704</y>
                 <width>91</width>
                 <height>40</height>
               </rect>
@@ -22672,7 +22715,7 @@
             <property name="geometry">
               <rect>
                 <x>490</x>
-                <y>630</y>
+                <y>704</y>
                 <width>241</width>
                 <height>50</height>
               </rect>
@@ -22685,7 +22728,7 @@
             <property name="geometry">
               <rect>
                 <x>100</x>
-                <y>635</y>
+                <y>709</y>
                 <width>151</width>
                 <height>30</height>
               </rect>
@@ -22721,7 +22764,7 @@
               <enum>Qt::ActionsContextMenu</enum>
             </property>
             <property name="styleSheet">
-              <string notr="true" />
+              <string notr="true"/>
             </property>
             <property name="maxVisibleItems">
               <number>30</number>
@@ -22737,7 +22780,7 @@
             <property name="geometry">
               <rect>
                 <x>20</x>
-                <y>629</y>
+                <y>703</y>
                 <width>81</width>
                 <height>40</height>
               </rect>
@@ -22771,7 +22814,7 @@
             <property name="geometry">
               <rect>
                 <x>270</x>
-                <y>630</y>
+                <y>704</y>
                 <width>91</width>
                 <height>40</height>
               </rect>
@@ -22808,7 +22851,7 @@
                 <enum>Qt::StrongFocus</enum>
               </property>
               <property name="styleSheet">
-                <string notr="true" />
+                <string notr="true"/>
               </property>
               <property name="frameShape">
                 <enum>QFrame::Box</enum>
@@ -22820,22 +22863,22 @@
                 <bool>false</bool>
               </property>
               <property name="html">
-                <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-                  &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+                <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+                  &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
                   p, li { white-space: pre-wrap; }
-                  &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;&quot;&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
               </property>
               <property name="overwriteMode">
                 <bool>false</bool>
@@ -22952,7 +22995,7 @@
                 <enum>Qt::StrongFocus</enum>
               </property>
               <property name="styleSheet">
-                <string notr="true" />
+                <string notr="true"/>
               </property>
               <property name="frameShape">
                 <enum>QFrame::Box</enum>
@@ -22964,22 +23007,22 @@
                 <bool>false</bool>
               </property>
               <property name="html">
-                <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-                  &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+                <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+                  &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
                   p, li { white-space: pre-wrap; }
-                  &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;&quot;&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt; &lt;/p&gt;
-                  &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Microsoft YaHei UI'; font-size:9pt;&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;"&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt; &lt;/p&gt;
+                  &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-family:'Microsoft YaHei UI'; font-size:9pt;"&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
               </property>
               <property name="overwriteMode">
                 <bool>false</bool>
@@ -23054,14 +23097,14 @@
               </rect>
             </property>
             <property name="styleSheet">
-              <string notr="true" />
+              <string notr="true"/>
             </property>
             <property name="openExternalLinks">
               <bool>true</bool>
             </property>
             <property name="html">
-              <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+              <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 body { font-family: 'PingFang SC', 'Microsoft YaHei UI', sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222222; }
 h2 { font-size: 13pt; margin-top: 14px; margin-bottom: 6px; color: #111827; }
 h3 { font-size: 11pt; margin-top: 12px; margin-bottom: 4px; color: #1d4ed8; }
@@ -23075,7 +23118,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 
 &lt;h3&gt;一、适用版本与平台、首次设置与下载入口&lt;/h3&gt;
 &lt;p&gt;&lt;b&gt;适用版本与平台：&lt;/b&gt;提供 Windows（&lt;code&gt;x86_64&lt;/code&gt;）与 macOS（&lt;code&gt;arm64&lt;/code&gt;）桌面版。&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;当前成品下载与更新入口：&lt;/b&gt;&lt;a href=&quot;https://github.com/Marcus515J/mdcx/releases&quot;&gt;https://github.com/Marcus515J/mdcx/releases&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;当前成品下载与更新入口：&lt;/b&gt;&lt;a href="https://github.com/Marcus515J/mdcx/releases"&gt;https://github.com/Marcus515J/mdcx/releases&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;首次设置：&lt;/b&gt;首次启动会在数据目录自动生成默认 JSON 配置文件；可在「设置」页底部切换、新建或重置配置文件。若指向旧版 &lt;code&gt;.ini&lt;/code&gt; 配置，程序会自动转换并保存为 &lt;code&gt;.v2.json&lt;/code&gt;，同时保留原 &lt;code&gt;.ini&lt;/code&gt; 文件不删除。&lt;/p&gt;
 
 &lt;h3&gt;二、快速开始&lt;/h3&gt;
@@ -23113,7 +23156,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 &lt;ul&gt;
   &lt;li&gt;支持直接组合字段名（如 &lt;code&gt;actor/number [title]&lt;/code&gt;）或使用 &lt;b&gt;Jinja2 模板语法&lt;/b&gt;。&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;常用字段：&lt;/b&gt;&lt;code&gt;title&lt;/code&gt;（标题）、&lt;code&gt;originaltitle&lt;/code&gt;（原标题）、&lt;code&gt;actor&lt;/code&gt;（演员）、&lt;code&gt;all_actor&lt;/code&gt;（全体演员）、&lt;code&gt;first_actor&lt;/code&gt;（首位演员）、&lt;code&gt;studio&lt;/code&gt;（片商）、&lt;code&gt;publisher&lt;/code&gt;（发行商）、&lt;code&gt;director&lt;/code&gt;（导演）、&lt;code&gt;series&lt;/code&gt;（系列）、&lt;code&gt;release&lt;/code&gt;（发行日）、&lt;code&gt;year&lt;/code&gt;（年份）、&lt;code&gt;number&lt;/code&gt;（番号）、&lt;code&gt;letters&lt;/code&gt;（番号前缀）、&lt;code&gt;runtime&lt;/code&gt;（时长）、&lt;code&gt;definition&lt;/code&gt;（清晰度）、&lt;code&gt;mosaic&lt;/code&gt;（有码/无码）、&lt;code&gt;website&lt;/code&gt;（来源网站）等。&lt;/li&gt;
-  &lt;li&gt;可自定义中文字幕、无码/破解/流出、4K/8K 等后缀词及其排列顺序；Emby 多版本合并显示规则参见 &lt;a href=&quot;https://emby.media/support/solutions/articles/44001159102-movie-naming/&quot;&gt;Emby 官方文档&lt;/a&gt;。&lt;/li&gt;
+  &lt;li&gt;可自定义中文字幕、无码/破解/流出、4K/8K 等后缀词及其排列顺序；Emby 多版本合并显示规则参见 &lt;a href="https://emby.media/support/solutions/articles/44001159102-movie-naming/"&gt;Emby 官方文档&lt;/a&gt;。&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;六、来源网站与网络设置&lt;/h3&gt;
@@ -23181,12 +23224,12 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 &lt;h3&gt;十四、来源与致谢、许可证&lt;/h3&gt;
 &lt;p&gt;本软件基于以下开源项目演进开发，特此向各阶段原作者与贡献者致谢：&lt;/p&gt;
 &lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;当前维护仓库：&lt;/b&gt;&lt;a href=&quot;https://github.com/Marcus515J/mdcx&quot;&gt;https://github.com/Marcus515J/mdcx&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;直接上游仓库：&lt;/b&gt;&lt;a href=&quot;https://github.com/Hazard804/mdcx&quot;&gt;https://github.com/Hazard804/mdcx&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;MDCx 上游仓库：&lt;/b&gt;&lt;a href=&quot;https://github.com/sqzw-x/mdcx&quot;&gt;https://github.com/sqzw-x/mdcx&lt;/a&gt;（及早期历史分发 &lt;a href=&quot;https://github.com/anyabc/something/releases&quot;&gt;https://github.com/anyabc/something/releases&lt;/a&gt;）&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;AVDC-GUI（GUI 原作者 moyy996，早期说明与历史版本出处）：&lt;/b&gt;&lt;a href=&quot;https://github.com/moyy996/AVDC&quot;&gt;https://github.com/moyy996/AVDC&lt;/a&gt;（历史旧版发布页：&lt;a href=&quot;https://github.com/moyy996/AVDC/releases&quot;&gt;AVDC Releases&lt;/a&gt;、历史教程：&lt;a href=&quot;https://github.com/moyy996/AVDC/blob/master/README.md&quot;&gt;AVDC README&lt;/a&gt;，注意非本仓库当前安装包）&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;Movie_Data_Capture（核心原作者 yoshiko2）：&lt;/b&gt;&lt;a href=&quot;https://github.com/yoshiko2/Movie_Data_Capture&quot;&gt;https://github.com/yoshiko2/Movie_Data_Capture&lt;/a&gt;（现迁移至 &lt;a href=&quot;https://github.com/mvdctop/Movie_Data_Capture&quot;&gt;mvdctop/Movie_Data_Capture&lt;/a&gt;）&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;外部容器部署参考：&lt;/b&gt;&lt;a href=&quot;https://github.com/northsea4/mdcx-docker&quot;&gt;https://github.com/northsea4/mdcx-docker&lt;/a&gt;（第三方 Docker/Web 方案，非本仓库 Windows/macOS 成品，不承诺与本版本兼容）&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;当前维护仓库：&lt;/b&gt;&lt;a href="https://github.com/Marcus515J/mdcx"&gt;https://github.com/Marcus515J/mdcx&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;直接上游仓库：&lt;/b&gt;&lt;a href="https://github.com/Hazard804/mdcx"&gt;https://github.com/Hazard804/mdcx&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;MDCx 上游仓库：&lt;/b&gt;&lt;a href="https://github.com/sqzw-x/mdcx"&gt;https://github.com/sqzw-x/mdcx&lt;/a&gt;（及早期历史分发 &lt;a href="https://github.com/anyabc/something/releases"&gt;https://github.com/anyabc/something/releases&lt;/a&gt;）&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;AVDC-GUI（GUI 原作者 moyy996，早期说明与历史版本出处）：&lt;/b&gt;&lt;a href="https://github.com/moyy996/AVDC"&gt;https://github.com/moyy996/AVDC&lt;/a&gt;（历史旧版发布页：&lt;a href="https://github.com/moyy996/AVDC/releases"&gt;AVDC Releases&lt;/a&gt;、历史教程：&lt;a href="https://github.com/moyy996/AVDC/blob/master/README.md"&gt;AVDC README&lt;/a&gt;，注意非本仓库当前安装包）&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Movie_Data_Capture（核心原作者 yoshiko2）：&lt;/b&gt;&lt;a href="https://github.com/yoshiko2/Movie_Data_Capture"&gt;https://github.com/yoshiko2/Movie_Data_Capture&lt;/a&gt;（现迁移至 &lt;a href="https://github.com/mvdctop/Movie_Data_Capture"&gt;mvdctop/Movie_Data_Capture&lt;/a&gt;）&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;外部容器部署参考：&lt;/b&gt;&lt;a href="https://github.com/northsea4/mdcx-docker"&gt;https://github.com/northsea4/mdcx-docker&lt;/a&gt;（第三方 Docker/Web 方案，非本仓库 Windows/macOS 成品，不承诺与本版本兼容）&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;b&gt;许可证：&lt;/b&gt;本项目遵循 &lt;b&gt;GPL-3.0&lt;/b&gt; 开源许可证，完整条款请参阅仓库根目录 &lt;code&gt;LICENSE&lt;/code&gt; 文件。&lt;/p&gt;
 &lt;/body&gt;&lt;/html&gt;</string>
@@ -23200,7 +23243,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <x>0</x>
             <y>0</y>
             <width>210</width>
-            <height>700</height>
+            <height>784</height>
           </rect>
         </property>
         <property name="contextMenuPolicy">
@@ -23210,7 +23253,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
           <property name="geometry">
             <rect>
               <x>0</x>
-              <y>489</y>
+              <y>573</y>
               <width>210</width>
               <height>201</height>
             </rect>
@@ -23219,7 +23262,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <number>0</number>
           </property>
           <property name="text">
-            <string />
+            <string/>
           </property>
           <property name="alignment">
             <set>Qt::AlignBottom|Qt::AlignHCenter</set>
@@ -23247,7 +23290,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <number>0</number>
           </property>
           <property name="text">
-            <string />
+            <string/>
           </property>
           <property name="alignment">
             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -23505,7 +23548,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
               <x>0</x>
               <y>0</y>
               <width>210</width>
-              <height>700</height>
+              <height>784</height>
             </rect>
           </property>
         </widget>
@@ -23559,7 +23602,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             </property>
             <property name="styleSheet">
               <string notr="true">QPushButton{
-                font: 900 14pt &quot;Tahoma&quot;;
+                font: 900 14pt "Tahoma";
                 color:#F14C4C;
                 background:#F14C4C;
                 border-radius:8px;
@@ -23615,7 +23658,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             </property>
             <property name="styleSheet">
               <string notr="true">QPushButton{
-                font: 900 14pt &quot;Tahoma&quot;;
+                font: 900 14pt "Tahoma";
                 color:#FFBC3C;
                 background:#FFBC3C;
                 border-radius:8px;
@@ -23690,7 +23733,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_41" />
+        <layout class="QHBoxLayout" name="horizontalLayout_41"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23701,7 +23744,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_52" />
+        <layout class="QHBoxLayout" name="horizontalLayout_52"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23712,7 +23755,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_64" />
+        <layout class="QHBoxLayout" name="horizontalLayout_64"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23723,7 +23766,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_99" />
+        <layout class="QHBoxLayout" name="horizontalLayout_99"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23734,7 +23777,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_118" />
+        <layout class="QHBoxLayout" name="horizontalLayout_118"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23745,7 +23788,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_129" />
+        <layout class="QHBoxLayout" name="horizontalLayout_129"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23756,7 +23799,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_131" />
+        <layout class="QHBoxLayout" name="horizontalLayout_131"/>
       </widget>
       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
@@ -23767,7 +23810,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <height>2</height>
           </rect>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_43" />
+        <layout class="QHBoxLayout" name="horizontalLayout_43"/>
       </widget>
       <widget class="QWidget" name="widget_nfo" native="true">
         <property name="geometry">
@@ -24470,7 +24513,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
                 </rect>
               </property>
               <property name="text">
-                <string />
+                <string/>
               </property>
               <property name="wordWrap">
                 <bool>true</bool>
@@ -24568,7 +24611,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
             <string notr="true">color: rgb(8, 128, 128);</string>
           </property>
           <property name="text">
-            <string />
+            <string/>
           </property>
           <property name="alignment">
             <set>Qt::AlignCenter</set>
@@ -24588,7 +24631,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
       <zorder>stackedWidget</zorder>
       <zorder>widget_nfo</zorder>
     </widget>
-  </widget>
+  <property name="minimumSize"><size><width>1089</width><height>784</height></size></property></widget>
   <customwidgets>
     <customwidget>
       <class>CustomQSlider</class>
@@ -24596,6 +24639,6 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
       <header>.CustomClass</header>
     </customwidget>
   </customwidgets>
-  <resources />
-  <connections />
+  <resources/>
+  <connections/>
 </ui>
