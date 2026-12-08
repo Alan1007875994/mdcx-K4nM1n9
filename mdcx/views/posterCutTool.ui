@@ -297,6 +297,11 @@
                                 <string>破解</string>
                             </property>
                         </widget>
+<widget class="QRadioButton" name="radioButton_add_ltx">
+                            <property name="text">
+                                <string>破解</string>
+                            </property>
+                        </widget>
                     </item>
                     <item row="0" column="0">
                         <widget class="QCheckBox" name="checkBox_add_sub">
