@@ -4,6 +4,12 @@ from typing import Literal
 
 from PyQt6.QtCore import QObject, pyqtSignal
 
+from .models.log_hub import (
+    CHANNEL_MAIN,
+    CHANNEL_REQUEST,
+    current_log_number,
+    log_hub,
+)
 from .models.types import ShowData
 from .utils import singleton
 
@@ -46,6 +52,11 @@ class Signals(QObject):
                 self.detail_log_list.append(f" ⏰ {time.strftime('%H:%M:%S', time.localtime())} {' '.join(text)}")
         except Exception:
             pass
+        # 旁路写入 LogHub（百万行有界内存 + 番号上下文），保留原 UI emit 不变
+        try:
+            log_hub.write(CHANNEL_MAIN, " ".join(str(item) for item in text), source=current_log_number() or None)
+        except Exception:
+            pass
 
     def get_log(self):
         with self.log_lock:
@@ -59,12 +70,20 @@ class Signals(QObject):
 
     def show_log_text(self, text):
         self.log_text.emit(text)
+        try:
+            log_hub.write(CHANNEL_MAIN, text, source=current_log_number() or None)
+        except Exception:
+            pass
 
     def show_scrape_info(self, before_info=""):
         self.scrape_info.emit(before_info)
 
     def show_net_info(self, text):
         self.net_info.emit(text)
+        try:
+            log_hub.write(CHANNEL_REQUEST, text)
+        except Exception:
+            pass
 
     def set_main_info(self, show_data=None):
         if show_data is None:

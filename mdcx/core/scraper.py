@@ -36,6 +36,7 @@ from ..gen.field_enums import CrawlerResultFields
 from ..models.crawl_status import BatchDiagnostics, batch_diagnostics, check_service_stop
 from ..models.enums import FileMode
 from ..models.flags import FileDoneDict, Flags
+from ..models.log_hub import set_log_number
 from ..models.log_buffer import LogBuffer
 from ..models.types import CrawlersResult, FileInfo, OtherInfo, ScrapeResult, ShowData
 from ..signals import signal
@@ -476,6 +477,7 @@ class Scraper:
             signal.exec_exit_app.emit()
 
     async def process_one_file(self, task: tuple[Path, int, int]) -> None:
+        set_log_number(task[0].stem if task else "")
         self._check_stop("开始处理")
         # Explicit/resumed tasks also bypass site search for quarantined or matched files.
         file_path, count, count_all = task
