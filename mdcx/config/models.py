@@ -29,6 +29,7 @@ from .enums import (
     Switch,
     TagInclude,
     Translator,
+    UpscaleTarget,
     Website,
 )
 from .migrations import migrate_config_data
@@ -698,6 +699,10 @@ class Config(BaseModel):
     mark_pos_sub: str = Field(default="top_left", title="中文字幕水印位置")
     mark_pos_mosaic: str = Field(default="top_right", title="马赛克类型水印位置")
     mark_pos_hd: str = Field(default="bottom_right", title="清晰度水印位置")
+    # 放大倍数、触发阈值等均由 core/upscale.py 内部按画质最优固定，不对外暴露：
+    # 普通用户无法判断"设 200KB 还是 700px"，多一个旋钮只会多一种配置错误。
+    upscale_enabled: bool = Field(default=False, title="图片超分")
+    upscale_targets: list[UpscaleTarget] = Field(default_factory=lambda: [UpscaleTarget.POSTER], title="超分目标")
     # endregion
 
     # region: Network Settings

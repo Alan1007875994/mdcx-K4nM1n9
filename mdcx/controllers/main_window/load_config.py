@@ -22,6 +22,7 @@ from mdcx.config.enums import (
     ReadMode,
     Switch,
     TagInclude,
+    UpscaleTarget,
     Website,
 )
 from mdcx.config.extend import get_movie_path_setting
@@ -866,6 +867,20 @@ def load_config(self: "MyMAinWindow"):
             (self.Ui.radioButton_bottom_right_mosaic, "bottom_right"),
             default=self.Ui.radioButton_top_right_mosaic,
         )
+        # endregion
+
+        # region upscale
+        # 图片超分：倍数与阈值由内部固定，界面只保留开关与作用范围
+        self.Ui.checkBox_upscale_enabled.setChecked(bool(manager.config.upscale_enabled))
+        set_checkboxes(
+            manager.config.upscale_targets,
+            (self.Ui.checkBox_upscale_poster, UpscaleTarget.POSTER),
+            (self.Ui.checkBox_upscale_thumb, UpscaleTarget.THUMB),
+        )
+        # 裸 QMainWindow 单测（无 controller 方法）也能加载配置，故做容错调用
+        update_state = getattr(self, "update_upscale_state", None)
+        if callable(update_state):
+            update_state()
         # endregion
 
         # region network

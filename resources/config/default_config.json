@@ -815,6 +815,10 @@
   "mark_pos_sub": "top_left",
   "mark_pos_mosaic": "top_right",
   "mark_pos_hd": "bottom_right",
+  "upscale_enabled": false,
+  "upscale_targets": [
+    "poster"
+  ],
   "use_proxy": true,
   "proxy": "http://127.0.0.1:7897",
   "cf_bypass_url": "",

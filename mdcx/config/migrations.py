@@ -1,7 +1,7 @@
 import re
 from typing import Any
 
-from .enums import CleanAction, DownloadableFile, HDPicSource, Translator, Website
+from .enums import CleanAction, DownloadableFile, HDPicSource, Translator, UpscaleTarget, Website
 
 CURRENT_CONFIG_VERSION = 2
 
@@ -62,6 +62,28 @@ def _migrate_removed_hd_pic_sources(data: dict[str, Any]) -> None:
     else:
         return
     data["download_hd_pics"] = [item for item in items if str(_enum_value(item)) in valid_values]
+
+
+def _migrate_upscale_options(data: dict[str, Any]) -> None:
+    """超分改为内部固定策略，只保留开关与作用范围。
+
+    旧版本暴露过倍数、触发条件、大小/高度阈值，普通用户无法判断该怎么填，
+    改成内部按画质最优固定后这些字段全部失效，统一在这里删除，避免保存时又写回配置。
+    同时过滤掉已废弃的 fanart 目标。
+    """
+    for key in ("upscale_scale", "upscale_trigger", "upscale_max_kb", "upscale_max_height"):
+        data.pop(key, None)
+
+    targets = data.get("upscale_targets")
+    if isinstance(targets, str):
+        items: list[Any] = _str_to_list(targets, ",")
+    elif isinstance(targets, list | set):
+        items = list(targets)
+    else:
+        return
+    valid = {UpscaleTarget.POSTER.value, UpscaleTarget.THUMB.value}
+    kept = [str(_enum_value(item)) for item in items if str(_enum_value(item)) in valid]
+    data["upscale_targets"] = list(dict.fromkeys(kept)) or [UpscaleTarget.POSTER.value]
 
 
 def _migrate_builtin_naming_templates(data: dict[str, Any]) -> None:
@@ -163,6 +185,7 @@ def migrate_config_data(data: dict[str, Any]) -> list[str]:
     data.pop("google_used", None)
     data.pop("google_exclude", None)
     _migrate_builtin_naming_templates(data)
+    _migrate_upscale_options(data)
     _migrate_removed_hd_pic_sources(data)
 
     if _is_removed_airav_site(data.get("website_single")):

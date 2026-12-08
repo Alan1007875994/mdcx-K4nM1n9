@@ -27,7 +27,16 @@ from ..base.file import (
     save_success_list,
 )
 from ..base.image import extrafanart_copy2, extrafanart_extras_copy
-from ..config.enums import DownloadableFile, EmbyAction, FixedScrapingType, KeepableFile, ReadMode, Switch, TagInclude
+from ..config.enums import (
+    DownloadableFile,
+    EmbyAction,
+    FixedScrapingType,
+    KeepableFile,
+    ReadMode,
+    Switch,
+    TagInclude,
+    UpscaleTarget,
+)
 from ..config.extend import get_movie_path_setting, parse_media_paths
 from ..config.manager import manager
 from ..config.resources import resources
@@ -67,6 +76,7 @@ from .translate import (
     translate_info,
     translate_title_outline,
 )
+from .upscale import upscale_images
 from .utils import (
     add_definition_tag,
     deal_some_field,
@@ -1222,6 +1232,16 @@ class Scraper:
 
             # 清理冗余图片
             await pic_some_deal(res.number, thumb_final_path, fanart_final_path)
+
+            # 低分辨率图片超分: 必须放在加水印之前, 否则水印图标会被一起放大变糊
+            # fanart 恒为 thumb 的副本, 不在超分目标里, 避免同一张图被处理两次
+            await upscale_images(
+                [
+                    (other.poster_path, UpscaleTarget.POSTER),
+                    (other.thumb_path, UpscaleTarget.THUMB),
+                ],
+                LogBuffer.log().write,
+            )
 
             # 加水印
             await add_mark(other, file_info, res.mosaic)

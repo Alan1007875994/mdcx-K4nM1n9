@@ -26,6 +26,7 @@ from mdcx.config.enums import (
     SuffixSort,
     Switch,
     TagInclude,
+    UpscaleTarget,
     Website,
 )
 from mdcx.config.extend import get_movie_path_setting
@@ -604,6 +605,14 @@ def save_config(self: "MyMAinWindow"):
     # endregion
 
     # region network
+    # region upscale
+    manager.config.upscale_enabled = self.Ui.checkBox_upscale_enabled.isChecked()
+    manager.config.upscale_targets = get_checkboxes(
+        (self.Ui.checkBox_upscale_poster, UpscaleTarget.POSTER),
+        (self.Ui.checkBox_upscale_thumb, UpscaleTarget.THUMB),
+    )
+    # endregion
+
     manager.config.use_proxy = self.Ui.checkBox_use_proxy.isChecked()
     proxy = self.Ui.lineEdit_proxy.text()  # 代理地址
     manager.config.proxy = proxy
