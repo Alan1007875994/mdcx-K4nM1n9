@@ -10,7 +10,12 @@
   4. 集成分支存在且 behind master = 0
   5. fork 标记齐全
 """
-import base64, json, re, subprocess, sys
+
+import base64
+import json
+import re
+import subprocess
+import sys
 
 STRICT = "--strict" in sys.argv
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -19,7 +24,7 @@ errs, warns = [], []
 
 
 def api(path):
-    r = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], capture_output=True)
     if r.returncode != 0:
         return None
     return json.loads(r.stdout) if r.stdout.strip() else None
@@ -33,7 +38,11 @@ repo_ver = re.search(r'LOCAL_VERSION\s*=\s*"([^"]+)"', base64.b64decode(consts["
 print(f"仓库版本: {repo_ver}")
 
 tree = api("git/trees/master?recursive=1")
-wfs = [x["path"] for x in tree["tree"] if x["path"].startswith(".github/workflows/") and x["path"].endswith((".yml", ".yaml"))]
+wfs = [
+    x["path"]
+    for x in tree["tree"]
+    if x["path"].startswith(".github/workflows/") and x["path"].endswith((".yml", ".yaml"))
+]
 n_refs = 0
 for wf in wfs:
     f = api(f"contents/{wf}?ref=master")
@@ -98,7 +107,9 @@ consts_txt = base64.b64decode(consts["content"]).decode("utf-8", "replace")
 if "Alan1007875994/mdcx-K4nM1n9" not in consts_txt:
     errs.append("GITHUB_REPO 未指向 fork")
 
-print(f"检查 workflow {len(wfs)} 个、default 引用 {n_refs} 处、open PR {len(prs)} 个（跨仓 {n_cross}）、集成分支 behind={cmp.get('behind_by', '?') if integ else 'N/A'}")
+print(
+    f"检查 workflow {len(wfs)} 个、default 引用 {n_refs} 处、open PR {len(prs)} 个（跨仓 {n_cross}）、集成分支 behind={cmp.get('behind_by', '?') if integ else 'N/A'}"
+)
 for w in warns:
     print("  ⚠️", w)
 if errs:
