@@ -1,15 +1,19 @@
 from ..config.models import Website
 from . import (
     avbase_new,
+    avfan,
     avsox,
     cableav,
+    caribbeancom,
     cnmdb,
     dahlia,
     faleno,
     fantastica,
     giga,
+    heyzo,
     hscangku,
     jav321,
+    javarchive,
     javday,
     javdbapi,
     kin8,
@@ -23,9 +27,11 @@ from . import (
 )
 from .airav_cc import AiravCcCrawler
 from .avbase_new import AvbaseCrawler
+from .avfan import AvfanCrawler
 from .avsox import AvsoxCrawler
 from .base import get_crawler, get_registered_crawler_sites, register_crawler
 from .cableav import CableavCrawler
+from .caribbeancom import CaribbeancomCrawler, CaribbeancomprCrawler
 from .cnmdb import CnmdbCrawler
 from .dahlia import DahliaCrawler
 from .dmm_new import DmmCrawler
@@ -40,14 +46,18 @@ from .getchu import GetchuCrawler
 from .getchu_dmm import GetchuDmmCrawler
 from .giga import GigaCrawler
 from .hdouban import HdoubanCrawler
+from .heyzo import HeyzoCrawler
 from .hscangku import HscangkuCrawler
 from .iqqtv import IqqtvCrawler
 from .jav321 import Jav321Crawler
+from .javarchive import JavarchiveCrawler
 from .javbus import JavbusCrawler
 from .javday import JavdayCrawler
 from .javdb_new import JavdbCrawler
 from .javlibrary import JavlibraryCrawler
+from .javrate import JavrateCrawler
 from .kin8 import Kin8Crawler
+from .libredmm import LibredmmCrawler
 from .lulubar import LulubarCrawler
 from .madouqu import MadouquCrawler
 from .mdtv import MdtvCrawler
@@ -63,9 +73,14 @@ register_crawler(DmmCrawler)
 register_crawler(JavdbCrawler)
 register_crawler(javdbapi.JavdbApiCrawler)
 register_crawler(AvbaseCrawler)
+register_crawler(AvfanCrawler)
 register_crawler(missav.MissavCrawler)
+register_crawler(CaribbeancomCrawler)
+register_crawler(CaribbeancomprCrawler)
+register_crawler(HeyzoCrawler)
 register_crawler(FalenoCrawler)
 register_crawler(Jav321Crawler)
+register_crawler(JavarchiveCrawler)
 register_crawler(CableavCrawler)
 register_crawler(MadouquCrawler)
 register_crawler(MmtvCrawler)
@@ -75,6 +90,7 @@ register_crawler(AvsoxCrawler)
 register_crawler(CnmdbCrawler)
 register_crawler(HscangkuCrawler)
 register_crawler(Kin8Crawler)
+register_crawler(LibredmmCrawler)
 register_crawler(LulubarCrawler)
 register_crawler(XcityCrawler)
 register_crawler(GigaCrawler)
@@ -97,6 +113,7 @@ register_crawler(MywifeCrawler)
 register_crawler(JavlibraryCrawler)
 register_crawler(OfficialCrawler)
 register_crawler(TheporndbCrawler)
+register_crawler(JavrateCrawler)
 
 
 def get_registered_crawler_site_values(*, include_hidden: bool = False) -> list[str]:

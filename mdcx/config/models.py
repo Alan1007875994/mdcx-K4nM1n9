@@ -211,6 +211,9 @@ DEFAULT_FIELD_SITE_PRIORITY = [
     Website.AVBASE,
     Website.JAV321,
     Website.MMTV,
+    Website.CARIBBEANCOM,
+    Website.CARIBBEANCOMPR,
+    Website.HEYZO,
     Website.JAVDB,
     Website.JAVBUS,
     Website.IQQTV,
@@ -220,6 +223,10 @@ DEFAULT_FIELD_SITE_PRIORITY = [
     Website.FC2HUB,
     Website.FC2,
     Website.FC2PPVDB,
+    Website.JAVRATE,
+    Website.AVFAN,
+    Website.JAVARCHIVE,
+    Website.LIBREDMM,
 ]
 
 
@@ -449,14 +456,23 @@ class Config(BaseModel):
             Website.JAV321,
             Website.DMM,
             Website.AVBASE,
+            Website.JAVRATE,
+            Website.AVFAN,
+            Website.JAVARCHIVE,
+            Website.LIBREDMM,
         ],
         title="有码网站源",
     )
     website_wuma: list[Website] = Field(
         default_factory=lambda: [
             Website.MISSAV,
+            Website.CARIBBEANCOM,
+            Website.CARIBBEANCOMPR,
+            Website.HEYZO,
             Website.MMTV,
             Website.AVSOX,
+            Website.JAVRATE,
+            Website.JAVARCHIVE,
         ],
         title="无码网站源",
     )
@@ -477,6 +493,7 @@ class Config(BaseModel):
             Website.MMTV,
             Website.FC2HUB,
             Website.FC2CLUB,
+            Website.JAVARCHIVE,
         ],
         title="FC2网站源",
     )
@@ -720,6 +737,8 @@ class Config(BaseModel):
     javdb: str = Field(default="", title="Javdb")
     fc2ppvdb: str = Field(default="", title="FC2PPVDB")
     javbus: str = Field(default="", title="Javbus")
+    # avfan 的搜索接口已要求登录, 匿名访问会被 302 到 /zh-CN/sign_in
+    avfan: str = Field(default="", title="Avfan")
     # endregion
 
     # region: Log Settings
