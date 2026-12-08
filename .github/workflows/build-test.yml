@@ -47,6 +47,10 @@ jobs:
       - name: Install locked dependencies
         run: uv sync --locked --dev
 
+      - name: Install ffmpeg (for video metadata tests)
+        shell: powershell
+        run: choco install ffmpeg -y --no-progress
+
       - name: Validate test version format
         shell: bash
         run: |
@@ -61,7 +65,7 @@ jobs:
 
       - name: Preflight self-check (strict)
         env:
-          GH_TOKEN: ${{\ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/selfcheck.py "$GITHUB_REPOSITORY" --strict
 
       - name: Build Windows application (same as release)
