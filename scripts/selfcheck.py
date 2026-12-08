@@ -51,6 +51,25 @@ for wf in wfs:
             if api(f"branches/{val}") is None:
                 errs.append(f"{wf}: default 分支 '{val}' 不存在（已删？）")
 
+# 1b) workflow 里 pull_request.branches / push.branches 引用的分支必须存在
+for wf in wfs:
+    f = api(f"contents/{wf}?ref=master")
+    txt = base64.b64decode(f["content"]).decode("utf-8", "replace")
+    in_branches = False
+    for line in txt.splitlines():
+        if re.match(r"\s*(pull_request|push):", line):
+            in_branches = True
+            continue
+        if in_branches and re.match(r"\s*branches:", line):
+            continue
+        if in_branches and re.match(r"\s*-\s+\S", line):
+            br = re.sub(r"^\s*-\s*", "", line).strip()
+            if br and br not in ("*",) and api(f"branches/{br}") is None:
+                errs.append(f"{wf}: 触发分支 '{br}' 不存在")
+            continue
+        if line.strip() and not line.startswith(" ") and not line.startswith("#"):
+            in_branches = False
+
 prs = api("pulls?state=open&per_page=100") or []
 n_cross = 0
 for pr in prs:
