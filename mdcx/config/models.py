@@ -10,6 +10,7 @@ from pydantic.fields import FieldInfo
 
 from ..gen.field_enums import CrawlerResultFields
 from ..manual import ManualConfig
+from ..utils.secret import normalize_api_key, normalize_model_id
 from .enums import (
     CDChar,
     CleanAction,
@@ -135,6 +136,18 @@ class TranslateConfig(BaseModel):
                 return kept
             return [Translator.LLM]
         return [Translator.LLM]
+
+    @field_validator("llm_key", "llm_fallback_key", mode="before")
+    @classmethod
+    def normalize_key(cls, value):
+        """把复制 Key 时带入的换行/引号/`Bearer ` 前缀归一成标准形态."""
+        return normalize_api_key(value) if isinstance(value, str) else value
+
+    @field_validator("llm_model", mode="before")
+    @classmethod
+    def normalize_token(cls, value):
+        """模型 ID 只保留单行有效字符."""
+        return normalize_model_id(value) if isinstance(value, str) else value
 
     @field_validator("llm_fallback_url", mode="before")
     @classmethod
