@@ -1,5 +1,5 @@
 {
-  "config_version": 2,
+  "config_version": 3,
   "media_path": "D:\\Media\\Input",
   "softlink_path": "X:\\Media\\Softlink",
   "success_output_folder": "D:\\Media\\Input",
@@ -851,5 +851,6 @@
   "garbage_domain_rule": true,
   "garbage_permanent_delete": false,
   "garbage_directory": "",
-  "garbage_dry_run": false
+  "garbage_dry_run": false,
+  "tmdb_api_key": ""
 }

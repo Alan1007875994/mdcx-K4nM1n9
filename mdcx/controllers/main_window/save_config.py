@@ -604,6 +604,7 @@ def save_config(self: "MyMAinWindow"):
     # endregion
 
     # region network
+    manager.config.tmdb_api_key = self.Ui.lineEdit_tmdb_api_key.text().strip()
     manager.config.use_proxy = self.Ui.checkBox_use_proxy.isChecked()
     proxy = self.Ui.lineEdit_proxy.text()  # 代理地址
     manager.config.proxy = proxy

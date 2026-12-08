@@ -33,6 +33,7 @@ from .emby_actor_image import (
     _is_jellyfin_server,
     update_emby_actor_photo,
 )
+from .tmdb_actor import get_tmdb_actor_data, merge_tmdb_actor_data
 from .wiki import get_detail, search_wiki
 
 
@@ -163,6 +164,16 @@ async def _process_actor_async(actor: dict, emby_on: list[EmbyAction]) -> tuple[
             _raise_if_stop_requested()
             if result:  # 成功
                 wiki_found = 1
+        # TMDb: 串行补全（维基之后、数据库之前），只补缺失字段，不改 wiki.py 的并发结构
+        tmdb_found = 0
+        if manager.config.tmdb_api_key.strip():
+            tmdb_data, tmdb_msg = await get_tmdb_actor_data(actor_name, emby_on)
+            if tmdb_msg:
+                logs.append(tmdb_msg)
+            if tmdb_data:
+                for msg in merge_tmdb_actor_data(actor_info, tmdb_data):
+                    logs.append(f"{actor_name}: {msg}")
+                tmdb_found = 1
         # db
         if manager.config.use_database:
             if "数据库补全" in overview and EmbyAction.ACTOR_INFO_MISS in emby_on:  # 已有数据库信息
@@ -173,7 +184,7 @@ async def _process_actor_async(actor: dict, emby_on: list[EmbyAction]) -> tuple[
                 logs.append(msg)
         # summary
         summary = "\n    " + "\n".join(logs) if logs else ""
-        if db_exist or wiki_found:
+        if db_exist or wiki_found or tmdb_found:
             headers = _build_jellyfin_headers() if _is_jellyfin_server() else None
             async with manager.acquire_computed() as computed:
                 res, error = await computed.async_client.post_text(
@@ -182,7 +193,7 @@ async def _process_actor_async(actor: dict, emby_on: list[EmbyAction]) -> tuple[
             _raise_if_stop_requested()
             if res is not None:
                 return (
-                    wiki_found + (db_exist << 1),
+                    wiki_found + (db_exist << 1) + (tmdb_found << 2),
                     f"✅ {actor_name} 更新成功.{summary}\n主页: {actor_homepage}",
                 )
             else:
