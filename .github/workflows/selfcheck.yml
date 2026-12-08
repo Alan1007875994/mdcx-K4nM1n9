@@ -1,0 +1,30 @@
+name: Self Check
+
+# 交付前自查：抓"引用了不存在的分支/旧版本"这类遗漏（删分支、改版本后最易漏）。
+# 触发：push 到 master / 分支被删除 / 手动。结果只报 Checks，不改仓库、不发版。
+on:
+  push:
+    branches: [master]
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run preflight self-check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/selfcheck.py "$GITHUB_REPOSITORY"
+
+      - name: Strict check before test build
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/selfcheck.py "$GITHUB_REPOSITORY" --strict
