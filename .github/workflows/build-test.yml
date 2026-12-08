@@ -53,17 +53,11 @@ jobs:
           # 只校验格式合法（必须 vX.Y.Z），不要求与仓库版本号一致——测试包不参与发行。
           uv run --locked python -c "from mdcx.version import normalize_version; import os; v=os.environ['BASE_VERSION']; assert v == normalize_version(v), f'版本号必须为 vX.Y.Z: {v}'; print('测试版本格式合法:', v)"
 
-      - name: Targeted tests (patched areas)
+      - name: Full test suite (integration state)
         shell: bash
-        run: >-
-          uv run --locked pytest -q
-          tests/test_version.py
-          tests/test_release_version.py
-          tests/test_config_conversion.py
-          tests/crawlers/test_theporndb.py
-          tests/crawlers/test_theporndb_rate_limit.py
-          tests/test_local_model.py
-          tests/test_local_model_autostart.py
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: uv run --locked pytest -q
 
       - name: Preflight self-check (strict)
         env:
