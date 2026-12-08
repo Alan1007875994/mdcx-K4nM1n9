@@ -61,7 +61,7 @@ jobs:
 
       - name: Preflight self-check (strict)
         env:
-          GH_TOKEN: ${{\ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/selfcheck.py "$GITHUB_REPOSITORY" --strict
 
       - name: Build Windows application (same as release)
