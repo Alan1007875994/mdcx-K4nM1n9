@@ -47,6 +47,10 @@ jobs:
       - name: Install locked dependencies
         run: uv sync --locked --dev
 
+      - name: Install ffmpeg (for video metadata tests)
+        shell: powershell
+        run: choco install ffmpeg -y --no-progress
+
       - name: Validate test version format
         shell: bash
         run: |
