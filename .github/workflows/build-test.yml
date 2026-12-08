@@ -65,6 +65,11 @@ jobs:
           tests/test_local_model.py
           tests/test_local_model_autostart.py
 
+      - name: Preflight self-check (strict)
+        env:
+          GH_TOKEN: ${{\ secrets.GITHUB_TOKEN }}
+        run: python scripts/selfcheck.py "$GITHUB_REPOSITORY" --strict
+
       - name: Build Windows application (same as release)
         shell: bash
         run: |
