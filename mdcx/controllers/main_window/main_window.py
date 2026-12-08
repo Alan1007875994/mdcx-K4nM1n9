@@ -1861,7 +1861,7 @@ class MyMAinWindow(QMainWindow):
                 f"文件名: {main_file_name}\n支持网站:airav_cc、avsex、avsox、dmm、getchu、fc2"
                 f"、fc2club、fc2hub、iqqtv、jav321、javbus、javdb、freejavbt、javlibrary、mdtv"
                 f"、madouqu、mgstage、7mmtv、xcity、mywife、giga、faleno、dahlia、fantastica、avbase"
-                f"、prestige、hdouban、lulubar、love6、cnmdb、theporndb、kin8\n请输入番号对应的网址（不是网站首页地址！！！是番号页面地址！！！）:",
+                f"、prestige、hdouban、lulubar、love6、cnmdb、theporndb、kin8、javrate、avfan、javarchive、libredmm\n请输入番号对应的网址（不是网站首页地址！！！是番号页面地址！！！）:",
             )
             if ok and text:
                 website, url = deal_url(text)
@@ -2069,6 +2069,16 @@ class MyMAinWindow(QMainWindow):
     def update_field_priority_try_all_images_state(self, *_args):
         self.Ui.checkBox_field_priority_try_all_images.setEnabled(self.Ui.radioButton_scrape_info.isChecked())
 
+    def update_upscale_state(self, *_args):
+        """超分开关关闭时禁用作用范围，避免用户勾完以为已经生效。"""
+        enabled = self.Ui.checkBox_upscale_enabled.isChecked()
+        for widget in (
+            self.Ui.label_upscale_targets,
+            self.Ui.checkBox_upscale_poster,
+            self.Ui.checkBox_upscale_thumb,
+        ):
+            widget.setEnabled(enabled)
+
     # region 主界面编辑nfo
     def _show_nfo_info(self):
         try:
@@ -2260,8 +2270,11 @@ class MyMAinWindow(QMainWindow):
 
     # 日志页点一键刮削失败列表
     def pushButton_scraper_failed_list_clicked(self):
-        if len(Flags.failed_list) and self.Ui.pushButton_start_cap.text() == "开始":
-            start_new_scrape(FileMode.Default, movie_list=[s[0] for s in Flags.failed_list])
+        # 失败文件已记入本次运行的跳过列表, 手动重刮前先移除, 否则会被跳过逻辑过滤掉
+        failed_paths = [Path(p) for p in Flags.failed_session if Path(p).is_file()]
+        if failed_paths and self.Ui.pushButton_start_cap.text() == "开始":
+            Flags.forget_failed_files(failed_paths)
+            start_new_scrape(FileMode.Default, movie_list=failed_paths)
             self.show_hide_failed_list(False)
 
     # 日志页点另存失败列表
@@ -3347,8 +3360,9 @@ class MyMAinWindow(QMainWindow):
         )
         Flags.file_mode = FileMode.Default
         self.threads_list = []
-        if len(Flags.failed_list):
-            self.Ui.pushButton_scraper_failed_list.setText(f"一键重新刮削当前 {len(Flags.failed_list)} 个失败文件")
+        failed_session_count = len(Flags.failed_session)
+        if failed_session_count:
+            self.Ui.pushButton_scraper_failed_list.setText(f"一键重新刮削本次运行失败的 {failed_session_count} 个文件")
         else:
             self.Ui.pushButton_scraper_failed_list.setText("当有失败任务时，点击可以一键刮削当前失败列表")
 

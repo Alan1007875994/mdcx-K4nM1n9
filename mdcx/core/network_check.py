@@ -74,6 +74,8 @@ DEFAULT_SITE_URLS: dict[Website, str] = {
     Website.DMM: "https://www.dmm.co.jp",
     Website.AVSOX: "https://avsox.click",
     Website.OFFICIAL: "",
+    # libredmm 首页只是 SPA 空壳(固定 200), 真正要检测的是数据接口
+    Website.LIBREDMM: "/api/v1/movies?limit=1",
 }
 
 GROUP_ORDER = ("基础环境", "基础连通性", "刮削站点", "账号/API", "辅助服务")

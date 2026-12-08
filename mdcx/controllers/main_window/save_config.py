@@ -26,6 +26,7 @@ from mdcx.config.enums import (
     SuffixSort,
     Switch,
     TagInclude,
+    UpscaleTarget,
     Website,
 )
 from mdcx.config.extend import get_movie_path_setting
@@ -357,6 +358,7 @@ def save_config(self: "MyMAinWindow"):
     # 文件操作设置
     manager.config.success_file_move = self.Ui.radioButton_succ_move_on.isChecked()
     manager.config.failed_file_move = self.Ui.radioButton_fail_move_on.isChecked()
+    manager.config.skip_failed_files = self.Ui.checkBox_skip_failed_files.isChecked()
     manager.config.success_file_rename = self.Ui.radioButton_succ_rename_on.isChecked()
     manager.config.del_empty_folder = self.Ui.radioButton_del_empty_folder_on.isChecked()
     manager.config.show_poster = self.Ui.checkBox_cover.isChecked()
@@ -604,6 +606,15 @@ def save_config(self: "MyMAinWindow"):
     # endregion
 
     # region network
+    # region upscale
+    manager.config.upscale_enabled = self.Ui.checkBox_upscale_enabled.isChecked()
+    manager.config.upscale_targets = get_checkboxes(
+        (self.Ui.checkBox_upscale_poster, UpscaleTarget.POSTER),
+        (self.Ui.checkBox_upscale_thumb, UpscaleTarget.THUMB),
+    )
+    # endregion
+
+    manager.config.tmdb_api_key = self.Ui.lineEdit_tmdb_api_key.text().strip()
     manager.config.use_proxy = self.Ui.checkBox_use_proxy.isChecked()
     proxy = self.Ui.lineEdit_proxy.text()  # 代理地址
     manager.config.proxy = proxy

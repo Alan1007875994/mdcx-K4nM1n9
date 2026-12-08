@@ -107,6 +107,7 @@ class ConfigV1:
     soft_link: int = 0
     success_file_move: bool = True
     failed_file_move: bool = True
+    tmdb_api_key: str = r""
     success_file_rename: bool = True
     del_empty_folder: bool = True
     show_poster: bool = True
