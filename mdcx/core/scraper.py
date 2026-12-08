@@ -254,6 +254,22 @@ class Scraper:
             await self.crawler_provider.close()
             signal.scrape_finished.emit()
 
+    def _skip_session_failed(self, movie_list: list[Path]) -> list[Path]:
+        """
+        过滤掉本次运行中已经失败且文件未变化的项目.
+
+        失败记录只保存在内存中(见 Flags.failed_session), 重启程序即清空;
+        同一文件被替换(大小或修改时间变化)后会重新进入刮削队列.
+        """
+        if not manager.config.skip_failed_files or not Flags.failed_session:
+            return movie_list
+
+        kept = [path for path in movie_list if not Flags.is_failed_in_session(path)]
+        skipped_count = len(movie_list) - len(kept)
+        if skipped_count:
+            signal.show_log_text(f" ⏭ 跳过 {skipped_count} 个本次运行中刮削失败的文件（重启程序后重置）")
+        return kept
+
     async def _run(self, file_mode: FileMode, movie_list: list[Path] | None) -> None:
         token = batch_diagnostics.set(BatchDiagnostics(on_service_stop=self._stop_service))
         try:
@@ -342,6 +358,7 @@ class Scraper:
                     )
                     scan_path = current_paths.softlink_path
                 movie_list.extend(await get_movie_list(file_mode, scan_path, scan_ignore_dirs))
+            movie_list = self._skip_session_failed(movie_list)
         else:
             signal.show_log_text("\n ⏰ Start time: " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()))
         Flags.remain_list = movie_list.copy()
@@ -664,6 +681,7 @@ class Scraper:
                     else await move_file_to_failed_folder(failed_folder, file_path, folder_old_path)
                 )
                 Flags.failed_list.append((fail_file_path, LogBuffer.error().get()))
+                Flags.record_failed_file(fail_file_path)
                 await self._failed_file_info_show(str(Flags.fail_count), fail_file_path, LogBuffer.error().get())
                 signal.view_failed_list_settext.emit(f"失败 {Flags.fail_count}")
         except Exception as e:
