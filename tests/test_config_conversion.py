@@ -193,8 +193,21 @@ def test_config_default_site_priorities_follow_current_frontend_defaults():
         Website.JAV321,
         Website.DMM,
         Website.AVBASE,
+        Website.JAVRATE,
+        Website.AVFAN,
+        Website.JAVARCHIVE,
+        Website.LIBREDMM,
     ]
-    assert config.website_wuma == [Website.MISSAV, Website.MMTV, Website.AVSOX]
+    assert config.website_wuma == [
+        Website.MISSAV,
+        Website.CARIBBEANCOM,
+        Website.CARIBBEANCOMPR,
+        Website.HEYZO,
+        Website.MMTV,
+        Website.AVSOX,
+        Website.JAVRATE,
+        Website.JAVARCHIVE,
+    ]
     assert config.website_suren == [
         Website.MGSTAGE,
         Website.JAVBUS,
@@ -203,7 +216,13 @@ def test_config_default_site_priorities_follow_current_frontend_defaults():
         Website.AVBASE,
         Website.MMTV,
     ]
-    assert config.website_fc2 == [Website.FC2, Website.MMTV, Website.FC2HUB, Website.FC2CLUB]
+    assert config.website_fc2 == [
+        Website.FC2,
+        Website.MMTV,
+        Website.FC2HUB,
+        Website.FC2CLUB,
+        Website.JAVARCHIVE,
+    ]
     assert config.website_oumei == [Website.THEPORNDB]
     assert config.website_guochan == [
         Website.CNMDB,
@@ -221,11 +240,16 @@ def test_config_default_site_priorities_follow_current_frontend_defaults():
         Website.JAV321,
         Website.JAVBUS,
         Website.MISSAV,
+        Website.JAVRATE,
+        Website.AVFAN,
+        Website.JAVARCHIVE,
+        Website.LIBREDMM,
     ]
     assert config.get_type_field_config(FixedScrapingType.FC2, CrawlerResultFields.TITLE).site_prority == [
         Website.MMTV,
         Website.FC2HUB,
         Website.FC2,
+        Website.JAVARCHIVE,
     ]
 
 
@@ -248,7 +272,7 @@ def test_removed_hd_pic_sources_are_filtered_from_old_config():
     config = Config.model_validate(data)
 
     assert config.download_hd_pics == [HDPicSource.AMAZON]
-    assert config.config_version == 2
+    assert config.config_version == 3
     assert "google_used" not in data
     assert "google_exclude" not in data
 
@@ -262,6 +286,26 @@ def test_old_config_gets_default_amazon_strict_pic_verify():
     assert config.amazon_skip_poster_size_precheck is False
     assert config.amazon_strict_pic_verify is False
     assert config.field_priority_try_all_images is False
+
+
+def test_old_config_gets_default_skip_failed_files():
+    """#126: 旧配置没有 skip_failed_files 时按默认值开启加载。"""
+    data = {"config_version": 1}
+
+    Config.update(data)
+    config = Config.model_validate(data)
+
+    assert config.skip_failed_files is True
+
+
+def test_skip_failed_files_can_be_disabled():
+    data = Config().model_dump(mode="json")
+    data["skip_failed_files"] = False
+
+    Config.update(data)
+    config = Config.model_validate(data)
+
+    assert config.skip_failed_files is False
 
 
 def test_frontend_field_priority_fields_include_legacy_configurable_fields():

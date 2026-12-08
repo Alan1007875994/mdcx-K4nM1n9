@@ -22,6 +22,7 @@ from mdcx.config.enums import (
     ReadMode,
     Switch,
     TagInclude,
+    UpscaleTarget,
     Website,
 )
 from mdcx.config.extend import get_movie_path_setting
@@ -507,6 +508,8 @@ def load_config(self: "MyMAinWindow"):
             (self.Ui.radioButton_fail_move_off, False),
             default=self.Ui.radioButton_fail_move_off,
         )
+        # 跳过本次运行中刮削失败的文件
+        self.Ui.checkBox_skip_failed_files.setChecked(manager.config.skip_failed_files)
         # 成功后重命名文件
         set_radio_buttons(
             manager.config.success_file_rename,
@@ -868,10 +871,25 @@ def load_config(self: "MyMAinWindow"):
         )
         # endregion
 
+        # region upscale
+        # 图片超分：倍数与阈值由内部固定，界面只保留开关与作用范围
+        self.Ui.checkBox_upscale_enabled.setChecked(bool(manager.config.upscale_enabled))
+        set_checkboxes(
+            manager.config.upscale_targets,
+            (self.Ui.checkBox_upscale_poster, UpscaleTarget.POSTER),
+            (self.Ui.checkBox_upscale_thumb, UpscaleTarget.THUMB),
+        )
+        # 裸 QMainWindow 单测（无 controller 方法）也能加载配置，故做容错调用
+        update_state = getattr(self, "update_upscale_state", None)
+        if callable(update_state):
+            update_state()
+        # endregion
+
         # region network
         # 启用代理
         self.Ui.checkBox_use_proxy.setChecked(manager.config.use_proxy)
         # 代理地址
+        self.Ui.lineEdit_tmdb_api_key.setText(manager.config.tmdb_api_key)
         self.Ui.lineEdit_proxy.setText(manager.config.proxy)
         # Cloudflare bypass 服务地址
         self.Ui.lineEdit_cf_bypass_url.setText(manager.config.cf_bypass_url)

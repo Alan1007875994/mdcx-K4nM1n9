@@ -419,6 +419,21 @@ class MarkType(Enum):
         return ["字幕", "有码", "破解", "流出", "无码", "高清"]
 
 
+class UpscaleTarget(Enum):
+    """超分作用的图片类型。thumb 与 poster 高度可能相同，只能按类型区分而不是按尺寸。
+
+    不含 fanart: 背景图恒为缩略图的副本（core/web.py 的 fanart_download 直接复制 thumb），
+    单独列出只会让同一张图被处理两次，没有独立意义。
+    """
+
+    POSTER = "poster"
+    THUMB = "thumb"
+
+    @classmethod
+    def names(cls):
+        return ["封面图", "缩略图"]
+
+
 class Switch(Enum):
     # todo 许多配置项不适用 web 应用
     AUTO_START = "auto_start"
@@ -480,11 +495,14 @@ class SuffixSort(Enum):
 
 class Website(Enum):
     AVBASE = "avbase"
+    AVFAN = "avfan"
     AIRAV = "airav"
     AIRAV_CC = "airav_cc"
     AVSEX = "avsex"
     AVSOX = "avsox"
     CABLEAV = "cableav"
+    CARIBBEANCOM = "caribbeancom"
+    CARIBBEANCOMPR = "caribbeancompr"
     CNMDB = "cnmdb"
     DMM = "dmm"
     FALENO = "faleno"
@@ -497,15 +515,19 @@ class Website(Enum):
     GETCHU = "getchu"
     GIGA = "giga"
     HDOUBAN = "hdouban"
+    HEYZO = "heyzo"
     HSCANGKU = "hscangku"
     IQQTV = "iqqtv"
     JAV321 = "jav321"
+    JAVARCHIVE = "javarchive"
     JAVBUS = "javbus"
     JAVDAY = "javday"
     JAVDB = "javdb"
     JAVDBAPI = "javdbapi"
     JAVLIBRARY = "javlibrary"
+    JAVRATE = "javrate"
     KIN8 = "kin8"
+    LIBREDMM = "libredmm"
     LOVE6 = "love6"
     LULUBAR = "lulubar"
     MADOUQU = "madouqu"

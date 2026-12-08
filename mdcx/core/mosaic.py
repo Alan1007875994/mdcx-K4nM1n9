@@ -14,6 +14,14 @@ UMR_MOSAIC = "无码破解"
 LEAK_MOSAIC = "流出"
 UNCENSORED_LEAK_MOSAIC = "无码流出"
 GUOCHAN_MOSAIC = "国产"
+
+
+# LTX 是破解来源标识, 由 umr_stage 承载（不写入 destroyed/mosaic 分类）
+def has_ltx_stage(umr_stage: object) -> bool:
+    """umr_stage 是否为 LTX 破解（Camden 自有 umr_stage 体系）。"""
+    return str(umr_stage or "").strip().upper() == "LTX"
+
+
 UMR_STAGE_TAGS: dict[str, str] = {
     "LTX": "LTX破解",
     "L": "L破解",

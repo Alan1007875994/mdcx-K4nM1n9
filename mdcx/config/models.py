@@ -10,6 +10,7 @@ from pydantic.fields import FieldInfo
 
 from ..gen.field_enums import CrawlerResultFields
 from ..manual import ManualConfig
+from ..utils.secret import normalize_api_key, normalize_model_id
 from .enums import (
     CDChar,
     CleanAction,
@@ -29,6 +30,7 @@ from .enums import (
     Switch,
     TagInclude,
     Translator,
+    UpscaleTarget,
     Website,
 )
 from .migrations import migrate_config_data
@@ -136,6 +138,18 @@ class TranslateConfig(BaseModel):
             return [Translator.LLM]
         return [Translator.LLM]
 
+    @field_validator("llm_key", "llm_fallback_key", mode="before")
+    @classmethod
+    def normalize_key(cls, value):
+        """把复制 Key 时带入的换行/引号/`Bearer ` 前缀归一成标准形态."""
+        return normalize_api_key(value) if isinstance(value, str) else value
+
+    @field_validator("llm_model", mode="before")
+    @classmethod
+    def normalize_token(cls, value):
+        """模型 ID 只保留单行有效字符."""
+        return normalize_model_id(value) if isinstance(value, str) else value
+
     @field_validator("llm_fallback_url", mode="before")
     @classmethod
     def empty_fallback_url(cls, value):
@@ -211,6 +225,9 @@ DEFAULT_FIELD_SITE_PRIORITY = [
     Website.AVBASE,
     Website.JAV321,
     Website.MMTV,
+    Website.CARIBBEANCOM,
+    Website.CARIBBEANCOMPR,
+    Website.HEYZO,
     Website.JAVDB,
     Website.JAVBUS,
     Website.IQQTV,
@@ -220,6 +237,10 @@ DEFAULT_FIELD_SITE_PRIORITY = [
     Website.FC2HUB,
     Website.FC2,
     Website.FC2PPVDB,
+    Website.JAVRATE,
+    Website.AVFAN,
+    Website.JAVARCHIVE,
+    Website.LIBREDMM,
 ]
 
 
@@ -230,7 +251,7 @@ def default_field_config(language: Language = Language.UNDEFINED, translate: boo
 class Config(BaseModel):
     model_config = ConfigDict()
     # region: General Settings
-    config_version: int = Field(default=2, title="配置版本")
+    config_version: int = Field(default=3, title="配置版本")
     media_path: str = Field(default="./media", title="媒体路径")
     softlink_path: str = Field(default="softlink", title="软链接路径")
     success_output_folder: str = Field(default="JAV_output", title="成功输出目录")
@@ -381,6 +402,11 @@ class Config(BaseModel):
     soft_link: int = Field(default=0, title="软链接")
     success_file_move: bool = Field(default=True, title="成功后移动文件")
     failed_file_move: bool = Field(default=True, title="失败后移动文件")
+    skip_failed_files: bool = Field(
+        default=True,
+        title="跳过本次运行中刮削失败的文件",
+        description="仅在本次运行内有效，重启程序后重置；文件大小或修改时间变化时会重新刮削",
+    )
     success_file_rename: bool = Field(default=True, title="成功后重命名文件")
     del_empty_folder: bool = Field(default=True, title="删除空目录")
     show_poster: bool = Field(default=True, title="显示海报")
@@ -449,14 +475,23 @@ class Config(BaseModel):
             Website.JAV321,
             Website.DMM,
             Website.AVBASE,
+            Website.JAVRATE,
+            Website.AVFAN,
+            Website.JAVARCHIVE,
+            Website.LIBREDMM,
         ],
         title="有码网站源",
     )
     website_wuma: list[Website] = Field(
         default_factory=lambda: [
             Website.MISSAV,
+            Website.CARIBBEANCOM,
+            Website.CARIBBEANCOMPR,
+            Website.HEYZO,
             Website.MMTV,
             Website.AVSOX,
+            Website.JAVRATE,
+            Website.JAVARCHIVE,
         ],
         title="无码网站源",
     )
@@ -477,6 +512,7 @@ class Config(BaseModel):
             Website.MMTV,
             Website.FC2HUB,
             Website.FC2CLUB,
+            Website.JAVARCHIVE,
         ],
         title="FC2网站源",
     )
@@ -667,6 +703,7 @@ class Config(BaseModel):
     )
     use_database: bool = Field(default=False, title="使用数据库")
     info_database_path: str = Field(default="", title="信息数据库路径")
+    tmdb_api_key: str = Field(default="", title="TMDb API 密钥")
     gfriends_github: HttpUrl = Field(default=HttpUrl("https://github.com/gfriends/gfriends"), title="Gfriends Github")
     actor_photo_folder: str = Field(default="", title="演员照片目录")
     actor_photo_kodi_auto: bool = Field(default=False, title="演员照片Kodi自动")
@@ -698,6 +735,10 @@ class Config(BaseModel):
     mark_pos_sub: str = Field(default="top_left", title="中文字幕水印位置")
     mark_pos_mosaic: str = Field(default="top_right", title="马赛克类型水印位置")
     mark_pos_hd: str = Field(default="bottom_right", title="清晰度水印位置")
+    # 放大倍数、触发阈值等均由 core/upscale.py 内部按画质最优固定，不对外暴露：
+    # 普通用户无法判断"设 200KB 还是 700px"，多一个旋钮只会多一种配置错误。
+    upscale_enabled: bool = Field(default=False, title="图片超分")
+    upscale_targets: list[UpscaleTarget] = Field(default_factory=lambda: [UpscaleTarget.POSTER], title="超分目标")
     # endregion
 
     # region: Network Settings
@@ -720,6 +761,8 @@ class Config(BaseModel):
     javdb: str = Field(default="", title="Javdb")
     fc2ppvdb: str = Field(default="", title="FC2PPVDB")
     javbus: str = Field(default="", title="Javbus")
+    # avfan 的搜索接口已要求登录, 匿名访问会被 302 到 /zh-CN/sign_in
+    avfan: str = Field(default="", title="Avfan")
     # endregion
 
     # region: Log Settings

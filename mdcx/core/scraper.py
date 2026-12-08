@@ -27,7 +27,16 @@ from ..base.file import (
     save_success_list,
 )
 from ..base.image import extrafanart_copy2, extrafanart_extras_copy
-from ..config.enums import DownloadableFile, EmbyAction, FixedScrapingType, KeepableFile, ReadMode, Switch, TagInclude
+from ..config.enums import (
+    DownloadableFile,
+    EmbyAction,
+    FixedScrapingType,
+    KeepableFile,
+    ReadMode,
+    Switch,
+    TagInclude,
+    UpscaleTarget,
+)
 from ..config.extend import get_movie_path_setting, parse_media_paths
 from ..config.manager import manager
 from ..config.resources import resources
@@ -37,6 +46,7 @@ from ..models.crawl_status import BatchDiagnostics, batch_diagnostics, check_ser
 from ..models.enums import FileMode
 from ..models.flags import FileDoneDict, Flags
 from ..models.log_buffer import LogBuffer
+from ..models.log_hub import set_log_number
 from ..models.types import CrawlersResult, FileInfo, OtherInfo, ScrapeResult, ShowData
 from ..signals import signal
 from ..tools.emby_actor_image import update_emby_actor_photo
@@ -67,6 +77,7 @@ from .translate import (
     translate_info,
     translate_title_outline,
 )
+from .upscale import upscale_images
 from .utils import (
     add_definition_tag,
     deal_some_field,
@@ -254,6 +265,22 @@ class Scraper:
             await self.crawler_provider.close()
             signal.scrape_finished.emit()
 
+    def _skip_session_failed(self, movie_list: list[Path]) -> list[Path]:
+        """
+        过滤掉本次运行中已经失败且文件未变化的项目.
+
+        失败记录只保存在内存中(见 Flags.failed_session), 重启程序即清空;
+        同一文件被替换(大小或修改时间变化)后会重新进入刮削队列.
+        """
+        if not manager.config.skip_failed_files or not Flags.failed_session:
+            return movie_list
+
+        kept = [path for path in movie_list if not Flags.is_failed_in_session(path)]
+        skipped_count = len(movie_list) - len(kept)
+        if skipped_count:
+            signal.show_log_text(f" ⏭ 跳过 {skipped_count} 个本次运行中刮削失败的文件（重启程序后重置）")
+        return kept
+
     async def _run(self, file_mode: FileMode, movie_list: list[Path] | None) -> None:
         token = batch_diagnostics.set(BatchDiagnostics(on_service_stop=self._stop_service))
         try:
@@ -342,6 +369,7 @@ class Scraper:
                     )
                     scan_path = current_paths.softlink_path
                 movie_list.extend(await get_movie_list(file_mode, scan_path, scan_ignore_dirs))
+            movie_list = self._skip_session_failed(movie_list)
         else:
             signal.show_log_text("\n ⏰ Start time: " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()))
         Flags.remain_list = movie_list.copy()
@@ -476,6 +504,7 @@ class Scraper:
             signal.exec_exit_app.emit()
 
     async def process_one_file(self, task: tuple[Path, int, int]) -> None:
+        set_log_number(task[0].stem if task else "")
         self._check_stop("开始处理")
         # Explicit/resumed tasks also bypass site search for quarantined or matched files.
         file_path, count, count_all = task
@@ -664,6 +693,7 @@ class Scraper:
                     else await move_file_to_failed_folder(failed_folder, file_path, folder_old_path)
                 )
                 Flags.failed_list.append((fail_file_path, LogBuffer.error().get()))
+                Flags.record_failed_file(fail_file_path)
                 await self._failed_file_info_show(str(Flags.fail_count), fail_file_path, LogBuffer.error().get())
                 signal.view_failed_list_settext.emit(f"失败 {Flags.fail_count}")
         except Exception as e:
@@ -1222,6 +1252,16 @@ class Scraper:
 
             # 清理冗余图片
             await pic_some_deal(res.number, thumb_final_path, fanart_final_path)
+
+            # 低分辨率图片超分: 必须放在加水印之前, 否则水印图标会被一起放大变糊
+            # fanart 恒为 thumb 的副本, 不在超分目标里, 避免同一张图被处理两次
+            await upscale_images(
+                [
+                    (other.poster_path, UpscaleTarget.POSTER),
+                    (other.thumb_path, UpscaleTarget.THUMB),
+                ],
+                LogBuffer.log().write,
+            )
 
             # 加水印
             await add_mark(other, file_info, res.mosaic)
