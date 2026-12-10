@@ -13,7 +13,7 @@ def test_consts_has_no_upstream_resources():
     text = (ROOT / "mdcx/consts.py").read_text(encoding="utf-8")
     assert "GITHUB_RESOURCES" not in text
     assert "Marcus515J" not in text
-    assert "Alan1007875994/mdcx-K4nM1n9" in text
+    assert "K4nM1n9/mdcx-K4nM1n9" in text
 
 
 def test_main_window_has_no_resource_entry_handlers():

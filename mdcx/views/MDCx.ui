@@ -22988,7 +22988,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 
 &lt;h3&gt;一、适用版本与平台、首次设置与下载入口&lt;/h3&gt;
 &lt;p&gt;&lt;b&gt;适用版本与平台：&lt;/b&gt;本分支当前提供 Windows（&lt;code&gt;x86_64&lt;/code&gt;）构建；macOS 构建脚本保留，未随本分支发布。&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;当前成品下载与更新入口：&lt;/b&gt;&lt;a href="https://github.com/Alan1007875994/mdcx-K4nM1n9/releases"&gt;https://github.com/Alan1007875994/mdcx-K4nM1n9/releases&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;当前成品下载与更新入口：&lt;/b&gt;&lt;a href="https://github.com/K4nM1n9/mdcx-K4nM1n9/releases"&gt;https://github.com/K4nM1n9/mdcx-K4nM1n9/releases&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;首次设置：&lt;/b&gt;首次启动会在数据目录自动生成默认 JSON 配置文件；可在「设置」页底部切换、新建或重置配置文件。若指向旧版 &lt;code&gt;.ini&lt;/code&gt; 配置，程序会自动转换并保存为 &lt;code&gt;.v2.json&lt;/code&gt;，同时保留原 &lt;code&gt;.ini&lt;/code&gt; 文件不删除。&lt;/p&gt;
 
 &lt;h3&gt;二、快速开始&lt;/h3&gt;
@@ -23094,7 +23094,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 &lt;h3&gt;十四、来源与致谢、许可证&lt;/h3&gt;
 &lt;p&gt;本软件基于以下开源项目演进开发，特此向各阶段原作者与贡献者致谢：&lt;/p&gt;
 &lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;本分支维护仓库：&lt;/b&gt;&lt;a href="https://github.com/Alan1007875994/mdcx-K4nM1n9"&gt;https://github.com/Alan1007875994/mdcx-K4nM1n9&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;本分支维护仓库：&lt;/b&gt;&lt;a href="https://github.com/K4nM1n9/mdcx-K4nM1n9"&gt;https://github.com/K4nM1n9/mdcx-K4nM1n9&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;本分支直接上游仓库：&lt;/b&gt;&lt;a href="https://github.com/Marcus515J/mdcx"&gt;https://github.com/Marcus515J/mdcx&lt;/a&gt;（v1.3.x 版本线）&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;更上游仓库：&lt;/b&gt;&lt;a href="https://github.com/Hazard804/mdcx"&gt;https://github.com/Hazard804/mdcx&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;MDCx 上游仓库：&lt;/b&gt;&lt;a href="https://github.com/sqzw-x/mdcx"&gt;https://github.com/sqzw-x/mdcx&lt;/a&gt;（及早期历史分发 &lt;a href="https://github.com/anyabc/something/releases"&gt;https://github.com/anyabc/something/releases&lt;/a&gt;）&lt;/li&gt;
