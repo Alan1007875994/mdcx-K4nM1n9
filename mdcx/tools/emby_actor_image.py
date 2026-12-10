@@ -358,6 +358,7 @@ async def _update_emby_actor_photo_execute(actor_list: list[dict], gfriends_acto
 
     i = 0
     succ = 0
+    keep = 0
     fail = 0
     skip = 0
     count_all = len(actor_list)
@@ -402,14 +403,8 @@ async def _update_emby_actor_photo_execute(actor_list: list[dict], gfriends_acto
                 pic_path = gfriends_actor_data.get(f"{jp_name}.png")
             if not pic_path:
                 if actor_imagetages:
-                    signal.show_log_text(
-                        f"\n{deal_percent} ✅ {i}/{count_all} 没有找到头像！继续使用原有头像！ 👩🏻 {actor_name} {logs}\n{actor_homepage}"
-                    )
-                    succ += 1
+                    keep += 1
                     continue
-                signal.show_log_text(
-                    f"\n{deal_percent} 🔴 {i}/{count_all} 没有找到头像！ 👩🏻 {actor_name}  {logs}\n{actor_homepage}"
-                )
                 fail += 1
                 continue
         else:
@@ -423,9 +418,6 @@ async def _update_emby_actor_photo_execute(actor_list: list[dict], gfriends_acto
             file_path = actor_folder / file_name
             if not await aiofiles.os.path.isfile(file_path):
                 if not await download_file_with_filepath(pic_path, file_path, actor_folder):
-                    signal.show_log_text(
-                        f"\n{deal_percent} 🔴 {i}/{count_all} 头像下载失败！ 👩🏻 {actor_name}  {logs}\n{actor_homepage}"
-                    )
                     fail += 1
                     continue
             pic_path = file_path
@@ -476,7 +468,8 @@ async def _update_emby_actor_photo_execute(actor_list: list[dict], gfriends_acto
             )
             fail += 1
     signal.show_log_text(
-        f"\n\n 🎉🎉🎉 演员头像补全完成！用时: {get_used_time(start_time)}秒 成功: {succ} 失败: {fail} 跳过: {skip}\n"
+        f"\n\n 🎉🎉🎉 演员头像补全完成！用时: {get_used_time(start_time)}秒 "
+        f"成功: {succ}（更新 {succ} / 保留原图 {keep}）失败: {fail} 跳过: {skip}\n"
     )
 
 
