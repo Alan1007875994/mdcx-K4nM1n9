@@ -6,7 +6,7 @@
 
 当前版本 **v1.1.1**，应用名与安装包名均为 `mdcx-K4nM1n9`。本分支单独发行、单独编号（v1.x），与上游的版本线相互独立。
 
-> 普通使用者无需自行构建，请到本仓库的 [Releases](https://github.com/Alan1007875994/mdcx-K4nM1n9/releases) 页面下载 Windows 安装包；exe 作为发布归档，日常验收在本地源码环境运行。
+> 普通使用者无需自行构建，请到本仓库的 [Releases](https://github.com/K4nM1n9/mdcx-K4nM1n9/releases) 页面下载 Windows 安装包；exe 作为发布归档，日常验收在本地源码环境运行。
 
 ## 上游项目与致谢
 
@@ -56,7 +56,7 @@
 
 ## 安装与运行
 
-- **安装包**：见本仓库 [Releases](https://github.com/Alan1007875994/mdcx-K4nM1n9/releases)，仅提供 Windows（`x86_64`）构建。
+- **安装包**：见本仓库 [Releases](https://github.com/K4nM1n9/mdcx-K4nM1n9/releases)，仅提供 Windows（`x86_64`）构建。
 - **本地源码运行**（验收方式）：
   - 要求 Python 3.13.4 或更新版本、[uv](https://docs.astral.sh/uv/getting-started/installation/)；
   - `uv sync --locked --dev`；

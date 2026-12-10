@@ -12,7 +12,7 @@
 ### clone
 
 ```bash
-git clone https://github.com/Alan1007875994/mdcx-K4nM1n9.git
+git clone https://github.com/K4nM1n9/mdcx-K4nM1n9.git
 cd mdcx-K4nM1n9
 uv sync --locked --python 3.13 --dev
 uv run pre-commit install

@@ -5,7 +5,7 @@ from pathlib import Path
 LOCAL_VERSION = "v1.1.1"
 
 # 本 fork：更新检查与发行页指向本仓库，不跟随上游仓库。
-GITHUB_REPO = "Alan1007875994/mdcx-K4nM1n9"
+GITHUB_REPO = "K4nM1n9/mdcx-K4nM1n9"
 GITHUB_RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 GITHUB_RELEASES_API_LATEST = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 

@@ -19,7 +19,7 @@ import sys
 
 STRICT = "--strict" in sys.argv
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-REPO = args[0] if args else "Alan1007875994/mdcx-K4nM1n9"
+REPO = args[0] if args else "K4nM1n9/mdcx-K4nM1n9"
 errs, warns = [], []
 
 
@@ -104,7 +104,7 @@ for kw in ["local_model_port", "local_model_autostart"]:
     if kw not in mtxt:
         errs.append(f"fork 标记缺失: {kw}")
 consts_txt = base64.b64decode(consts["content"]).decode("utf-8", "replace")
-if "Alan1007875994/mdcx-K4nM1n9" not in consts_txt:
+if "K4nM1n9/mdcx-K4nM1n9" not in consts_txt:
     errs.append("GITHUB_REPO 未指向 fork")
 if "GITHUB_RESOURCES" in consts_txt or "Marcus515J" in consts_txt:
     errs.append("consts.py 仍引用上游资源仓库")

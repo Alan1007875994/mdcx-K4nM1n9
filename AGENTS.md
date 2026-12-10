@@ -29,7 +29,7 @@ MDCx 是整理本地影片、获取元数据和图片、生成 NFO，并支持�
 
 ## 本项目规定
 
-- 仓库：独立 fork，可见性由 Camden 决定（当前 public）；所有 GitHub 操作显式指定 `--repo Alan1007875994/mdcx-K4nM1n9`，PR 目标也是本仓库，不发给上游。
+- 仓库：独立 fork，可见性由 Camden 决定（当前 public）；所有 GitHub 操作显式指定 `--repo K4nM1n9/mdcx-K4nM1n9`，PR 目标也是本仓库，不发给上游。
 - 合并方式：squash；PR 的 Code Quality 与 Tests 双绿后才可合并。未获 Camden 明确点头，不合并、不发版、不打标签。
 - 任务与交接以 `交接说明.md`、`UI重构任务说明.md` 和 Camden 当次指令为准；过程细节写 daily/project 记忆，不重复塞进仓库。
 - 真实配置、运行数据、样本、依赖和构建产物不提交；公开 Issue/PR 不写密钥、账号、节点名或内网路径。

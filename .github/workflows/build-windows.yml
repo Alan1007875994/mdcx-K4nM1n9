@@ -64,7 +64,7 @@ jobs:
           # fork 专属标记必须存在，缺一说明基线被上游覆盖
           grep -q "local_model_port" mdcx/config/models.py || { echo "缺少 local_model_port"; exit 1; }
           grep -q "local_model_autostart" mdcx/config/models.py || { echo "缺少 local_model_autostart"; exit 1; }
-          grep -q "Alan1007875994/mdcx-K4nM1n9" mdcx/consts.py || { echo "GITHUB_REPO 未指向 fork"; exit 1; }
+          grep -q "K4nM1n9/mdcx-K4nM1n9" mdcx/consts.py || { echo "GITHUB_REPO 未指向 fork"; exit 1; }
           ls docs/fork-patches-*.md >/dev/null 2>&1 || { echo "缺少 fork 补丁文档"; exit 1; }
           grep -q "^# MDCx v1\.0\.0" changelog.md || { echo "changelog 缺少 fork 版本段"; exit 1; }
           echo "fork 谱系与标记校验通过"
