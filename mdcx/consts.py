@@ -2,7 +2,7 @@ import platform
 import sys
 from pathlib import Path
 
-LOCAL_VERSION = "v1.1.0"
+LOCAL_VERSION = "v1.1.1"
 
 # 本 fork：更新检查与发行页指向本仓库，不跟随上游仓库。
 GITHUB_REPO = "Alan1007875994/mdcx-K4nM1n9"

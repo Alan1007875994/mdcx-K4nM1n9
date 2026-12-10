@@ -849,7 +849,7 @@ class MyMAinWindow(QMainWindow):
             signal_qt.show_log_text(traceback.format_exc())
 
     def _show_version_thread(self):
-        version_info = f"基于 MDC-GUI 修改 当前版本: {self.localversion}"
+        version_info = f"mdcx-K4nM1n9 · 独立分支 · 当前版本: {self.localversion}"
         download_link = ""
         latest_version = check_version()
         if latest_version:
@@ -860,7 +860,7 @@ class MyMAinWindow(QMainWindow):
                 version_info = f'mdcx-K4nM1n9 · 独立分支 · 当前版本: {self.localversion} （ <font color="red" >最新版本是: {latest_version}，请及时更新！🚀 </font>）'
                 download_link = f' ⬇️ <a href="{GITHUB_RELEASES_URL}">下载新版本</a>'
             else:
-                version_info = f'基于 MDC-GUI 修改 · 当前版本: {self.localversion} （ <font color="green">你使用的是最新版本！🎉 </font>）'
+                version_info = f'mdcx-K4nM1n9 · 独立分支 · 当前版本: {self.localversion} （ <font color="green">你使用的是最新版本！🎉 </font>）'
 
         # 显示版本信息和下载入口
         signal_qt.show_log_text(version_info)
