@@ -11,9 +11,9 @@ on:
         required: true
         default: 'test/integration-all'
       base_version:
-        description: 'exe 内部版本号，必须是 vX.Y.Z（如 v1.0.5，须与仓库版本一致）；仅用于构建，不改仓库文件'
+        description: 'exe 内部版本号，必须是 vX.Y.Z（如 v1.1.0，须与仓库版本一致）；仅用于构建，不改仓库文件'
         required: true
-        default: 'v1.0.5'
+        default: 'v1.1.0'
 
 permissions:
   contents: read   # 只读：不建 Release、不打 tag、不改任何分支

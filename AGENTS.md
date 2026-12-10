@@ -1,63 +1,44 @@
-# AGENTS.md（执行方规则，本仓库正本）
+# AGENTS.md（本分支执行规则）
 
-> 给执行方（Codex 等）看。指挥（Claude）只读不照做。
-> 通用流程按 git-workflow skill：任务以 GitHub Issue 为准，汇报写在 PR 描述里，审核意见在 PR 评论里，项目进度看「项目状态」Issue #149。不在本地另建交接、报告文件。
-
-## 执行者合同（无人值守派活，所有仓库通用）
-
-> 本段在每个仓库的 AGENTS.md 里一字不差；要改，所有仓库一起改。与具体执行者无关，Codex、agy、DSH 或以后接入的执行者都照做。
-> 优先级：用户当前明确指令 > 本 AGENTS.md（含本段）> git-workflow skill。本段只补「没人在场」时的做法，其余照 git-workflow。
-
-指挥会在后台用命令行启动你，派活语只有一句：「读 GitHub Issue #N（仓库 owner/repo），按 Issue 正文和最新派活评论执行，两者冲突以评论为准」。这时**没有人能回答你的问题**。
-
-1. **任务从哪来**：`gh issue view N --repo <owner/repo> --comments`。Issue 正文开头的「派活头」和后面的任务单是任务本身；评论里以「派活 第 X 次」开头的是指挥的后续指令，以最新一条为准，覆盖派活头里同名的字段。
-2. **开工前先读**：git-workflow skill、本文件。
-3. **要问的不等人**：git-workflow 里所有「停下问用户」的情况，不要停在等待输入的状态。把问题写清楚（看到了什么、为什么停、需要谁定什么）：已开 PR 的写进 PR 描述「5. 需要你做什么」，并在 PR 下发一条评论重复；还没开 PR 的写成 Issue 评论。写完就结束运行。
-4. **D 级事项**：派活头或派活评论里「J 已拍板」写了原话的，按原话列的逐项做，不再停下问；原话以外的 D 级事项照第 3 条停下。
-5. **合并**：只在最新派活评论写了「合并 PR #M」，且该 PR 最新一条指挥核对评论末行是「结论：通过」时合并。A 级照 git-workflow 自己合并。
-6. **工作目录共用**：本地仓库只有一个工作目录，指挥和其他执行者都用它。不建 worktree（Issue 写了才建）。运行结束前切回开发主线、工作区干净（任务分支保留）。做不到就按第 3 条写明后结束。
-7. **报错不绕**：额度用完、权限被拦、网络不通、找不到命令：不换办法、不改配置、不重试，把报错原文按第 3 条写下来后结束。
-8. **汇报加一行**：PR 描述「3. 仓库状态」里加「执行者 / 模型 / 推理强度」：运行时能看到的照实抄；看不到的写「以派活参数为准，运行时无法确认」。
-9. **最后一行输出**：PR 链接（没开 PR 就写 Issue 评论链接）加一句结论。指挥读你输出的末尾。
-10. **什么时候跑全量**：照 git-workflow 第四节「测试分级」。本文件「怎么验证」里写的命令是全量命令，只在合并前的收尾单和发版前跑；开发中只跑相关的测试。本文件其他段落写着每次都跑全量、推送前跑全量的，以本条为准。
+> 本仓库源自 mdcx 开源项目，上游沿袭与致谢见 [README](README.md)；本文件只写本分支的开工、验证与交付规则。
+> 优先级：Camden 当前明确指令 > 本文件 > 交接说明/任务书。
 
 ## 项目是什么
 
-MDCx 是整理本地影片、获取元数据和图片、生成 NFO，并支持文件清理及大模型翻译的桌面工具。本仓库是独立维护的 fork，保留 LICENSE、上游署名和来源；版本线与应用名独立，规则以本仓库当前文档为准。
+MDCx 是整理本地影片、获取元数据和图片、生成 NFO，并支持文件清理及大模型翻译的桌面工具。本仓库是独立维护的 fork，保留 LICENSE、上游署名和来源；版本线与应用名独立（`mdcx-K4nM1n9`，v1.x），规则以本仓库当前文档为准。
 
 ## 怎么启动
 
-- 需要 Python ≥3.13.4 和 uv。环境准备以 CONTRIBUTING.md 为准；视频测试还需要 PATH 中有 ffmpeg 和 ffprobe。
-- 在仓库根目录运行 `uv run main.py`。
-- 主力仓库：`~/Documents/Projects/mdcx`，这个目录就是仓库本身。
-- 配置 `MDCx.config`、`config.json` 和运行数据 `userdata/` 随主力保留，不提交，不作为样本或旧资料打包。
+- 需要 Python ≥3.13.4 和 uv。环境准备以 [CONTRIBUTING.md](CONTRIBUTING.md) 为准；视频测试还需要 PATH 中有 ffmpeg 和 ffprobe。
+- 本机源码目录：`I:\MDCx工具\MDCx-Build_project`（tarball 快照，**不是 git 仓库**；提交走 GitHub API / `I:\MDCx工具\_tools\ghops.py`，不要在这里 `git init`）。
+- 运行：`uv run main.py`，或双击 `一键运行MDCx.bat`。
+- 配置 `MDCx.config`、`config.json` 和运行数据 `userdata/` 随本机保留，不提交，不作为样本或旧资料打包。
 
 ## 怎么验证
 
-- 沿用 CONTRIBUTING.md：`QT_QPA_PLATFORM=offscreen uv run --locked pytest -q`；格式和静态检查使用 `uv run --locked ruff format --check .`、`uv run --locked ruff check .`。
-- 说明里用「」括起的界面名称，要有自动测试对照 `mdcx/views/MDCx.ui`；现有对照测试为 `tests/test_ui_terms.py`。
-- 样本路径固定为 `~/Documents/样本/MDCx/`。目前没有已确认的本地样本；不存在时如实报告，不编造测试输入。
-- 测试少而有效：同样 3 部片、同一套配置只测一次。Windows 验证所用设备、路径和配置以当次 Issue 和 J 的实际环境为准，不照搬历史值。
-- CI 和本机自动测试不保证外站可用，不代替 Windows/macOS 桌面交互、真实翻译和成品验证。明确区分本机实测、用户实测与尚未验证的部分。
+- 格式与静态检查：`uv run --locked ruff format --check .`、`uv run --locked ruff check .`。
+- 自动测试：`QT_QPA_PLATFORM=offscreen uv run --locked pytest -q`。开发中只跑相关测试；合并前、发版前跑一次全量。
+- 说明页/教程里用「」括起的界面名称，必须能在 `mdcx/views/MDCx.ui` 或 controllers 中找到；对照测试为 `tests/test_ui_terms.py`。
+- 改 `.ui` 后必须：① `sh scripts/pyuic.sh` 重新生成；② `python scripts/ui_integrity_check.py` 0 问题；③ 对改动页截图并逐张查看。整图缩略不算验过，并排元素要同结构、裁剪放大复验。
+- 明确区分本机实测、CI 结果与尚未验证的部分；本机无 ffmpeg、外站不可达或没有本机模型时，相关失败按环境差异如实报告，不编造测试输入。
 
 ## 目录结构
 
 - `mdcx/`：刮削、网络、配置、翻译和 Qt 控制器；`mdcx/views/` 放 `.ui` 与生成的 Python 文件。
 - `resources/`：随软件分发的资源；`scripts/`：开发和构建脚本；`tests/`：自动测试；`docs/`：功能与开发说明。
-- 仓库外的 `~/Documents/样本/MDCx/` 放经确认的样本，`~/Documents/归档/` 放经批准的历史归档和备份。
 
-## 本项目特有规定
+## 本项目规定
 
-- 仓库：本仓库（独立 fork），可见性：公开；默认分支：master。所有 gh 命令都显式指定 `--repo <本仓库 owner/repo>`，PR 的目标也是本仓库，不发给上游。
-- 合并方式：squash；权限与暂停条件按 git-workflow 和当次 Issue。未获准不合并、不发版、不打标签。
-- 任务、审核和项目状态以 GitHub 为正本。handoff 分支停用、只读保留，不往里面新增任务或汇报，不删除该分支。
-- 设置问题不改代码；已经决定的方向，不再劝阻。归置不顺手重构已有功能，不动工具目录中的副本。
-- 容器镜像保持最新，出问题向前修，最后才回退。
-- UI 的源文件是 `.ui`，修改后按 CONTRIBUTING.md 运行 `sh scripts/pyuic.sh` 生成 Python 文件，不直接手改生成内容。
+- 仓库：独立 fork，可见性由 Camden 决定（当前 public）；所有 GitHub 操作显式指定 `--repo Alan1007875994/mdcx-K4nM1n9`，PR 目标也是本仓库，不发给上游。
+- 合并方式：squash；PR 的 Code Quality 与 Tests 双绿后才可合并。未获 Camden 明确点头，不合并、不发版、不打标签。
+- 任务与交接以 `交接说明.md`、`UI重构任务说明.md` 和 Camden 当次指令为准；过程细节写 daily/project 记忆，不重复塞进仓库。
 - 真实配置、运行数据、样本、依赖和构建产物不提交；公开 Issue/PR 不写密钥、账号、节点名或内网路径。
-- 删除前先备份或确认可恢复，逐项核对并发布精确清单；Issue #17 的所有删除均须等 J 明确说「确认删除」。搬家不等于删除其他副本的授权。
+- 删除前先备份或确认可恢复，逐项核对并发布精确清单；删除类操作须 Camden 明确说「确认删除」。
+- `.ui` 是界面唯一源文件，不直接手改生成的 `.py`。
+- 不部署到生产/外网，不外发，不在任务期间发中间版本。
 
 ## 已知限制
 
-- shallow/partial clone 的本地对象和旧远程引用不能证明最新云端状态；缺对象时不把“没有本地对象”写成“没有合并”。
-- 设置、外站或网络问题先核实现象与来源；未复现不能宣称修复。挂起需求与最新 Windows 验收进度查 Issue #149，不把旧 handoff 的状态当现状。
+- 本机全量 pytest 存在环境类失败（缺少 ffmpeg、外站网络、本机模型）；同一代码在 CI 干净环境通过，汇报时分开写。
+- 上游最后 2 个提交（javlibrary 修复与 v1.3.14 准备）未吸收；需要时再手工等价移植。
+- 本机路径与 CI 不同（Windows 本地 vs ubuntu/windows-latest），绝对性能与路径相关结论以本机实测为准。

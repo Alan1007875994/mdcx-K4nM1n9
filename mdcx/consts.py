@@ -2,15 +2,12 @@ import platform
 import sys
 from pathlib import Path
 
-LOCAL_VERSION = "v1.0.5"
+LOCAL_VERSION = "v1.1.0"
 
 # 本 fork：更新检查与发行页指向本仓库，不跟随上游仓库。
 GITHUB_REPO = "Alan1007875994/mdcx-K4nM1n9"
 GITHUB_RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 GITHUB_RELEASES_API_LATEST = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
-
-GITHUB_RESOURCES_REPO = "Marcus515J/mdcx-resources"
-GITHUB_RESOURCES_RELEASES_URL = f"https://github.com/{GITHUB_RESOURCES_REPO}/releases"
 
 
 os_name = platform.system()

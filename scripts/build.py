@@ -184,7 +184,7 @@ class BuildManager:
   ffi=FixedFileInfo(filevers={components!r}, prodvers={components!r},
     mask=0x3f, flags=0, OS=0x40004, fileType=0x1, subtype=0, date=(0, 0)),
   kids=[StringFileInfo([StringTable('040904B0', [
-    StringStruct('CompanyName', 'Marcus515J'),
+    StringStruct('CompanyName', 'mdcx-K4nM1n9'),
     StringStruct('FileDescription', {f"{self.app_name} {self.app_version}"!r}),
     StringStruct('FileVersion', {version!r}),
     StringStruct('ProductName', {self.app_name!r}),

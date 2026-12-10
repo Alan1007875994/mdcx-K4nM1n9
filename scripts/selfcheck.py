@@ -106,6 +106,14 @@ for kw in ["local_model_port", "local_model_autostart"]:
 consts_txt = base64.b64decode(consts["content"]).decode("utf-8", "replace")
 if "Alan1007875994/mdcx-K4nM1n9" not in consts_txt:
     errs.append("GITHUB_REPO 未指向 fork")
+if "GITHUB_RESOURCES" in consts_txt or "Marcus515J" in consts_txt:
+    errs.append("consts.py 仍引用上游资源仓库")
+
+readme = api("contents/README.md?ref=master")
+if readme and readme.get("content"):
+    readme_txt = base64.b64decode(readme["content"]).decode("utf-8", "replace")
+    if "mdcx-resources" in readme_txt or "Marcus515J/mdcx/releases" in readme_txt:
+        errs.append("README 仍指向上游资源仓库或上游下载入口")
 
 print(
     f"检查 workflow {len(wfs)} 个、default 引用 {n_refs} 处、open PR {len(prs)} 个（跨仓 {n_cross}）、集成分支 behind={cmp.get('behind_by', '?') if integ else 'N/A'}"

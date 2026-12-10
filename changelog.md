@@ -1,3 +1,24 @@
+# MDCx v1.1.0
+
+发布日期：2026-12-10
+
+> 本 fork 独立版本线的第七个发行版，应用名 `mdcx-K4nM1n9`。
+> 本版做仓库内容独立化与说明重构：移除上游专属流程文件与运行时资源链接，README、软件内说明页、开发文档按本分支事实重写；上游致谢、LICENSE 与历史版本说明保留。
+
+## 变更
+
+- **仓库内容独立化**：移除上游双平台发布流程 `release.yml` 与 `finalize-release` 脚本、上游指挥角色文件 `CLAUDE.md`；本分支发布统一走 `build-windows.yml`。
+- **运行时去上游依赖**：删除 `GITHUB_RESOURCES_REPO` 与四个资源下载入口（演员头像包、字幕包、水印图片包、演员数据库）；水印图仍放 `userdata/watermark/`，其余资源改为自备。
+- **说明重构**：README、软件内说明页、CONTRIBUTING、AGENTS 按本分支事实重写；上游沿袭链、致谢、LICENSE 与 changelog 历史版本保留。
+- **构建与标识**：Windows 文件属性 `CompanyName` 改为 `mdcx-K4nM1n9`；版本行改为 `mdcx-K4nM1n9 · 独立分支`。
+- **自查加固**：新增运行时上游链接检查，防止资源仓库与上游下载入口回潮。
+
+## 验证边界
+
+- 本机 ruff 全过；界面完整性自检 0 问题；说明页与四个删除区域截图复核。
+- 全量 pytest 与本机基线对比无新增失败；环境类失败照旧。
+- CI 双绿后合并；Build Windows 出包并核对 Release、SHA256、内嵌版本与谱系。
+
 # MDCx v1.0.5
 
 发布日期：2026-12-09
