@@ -492,6 +492,7 @@ class ManualConfig:
         "caribbeancompr": Website.CARIBBEANCOMPR,
         "heyzo": Website.HEYZO,
         "javrate": Website.JAVRATE,
+        "javtrailers": Website.JAVTRAILERS,
         "avfan": Website.AVFAN,
         "javarchive": Website.JAVARCHIVE,
         "libredmm": Website.LIBREDMM,
