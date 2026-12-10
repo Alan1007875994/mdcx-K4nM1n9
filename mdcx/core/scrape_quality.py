@@ -4,6 +4,7 @@ import re
 
 from ..config.enums import FixedScrapingType, Website
 from ..models.crawl_status import ERROR_STATUSES, CrawlStatus
+from ..models.log_buffer import LogBuffer
 from ..models.types import score_to_10
 from .actor_quality import valid_actor_names, valid_suren_actor_names
 
@@ -14,6 +15,17 @@ REQUIRED_FIELDS = {
     FixedScrapingType.FC2: ("thumb",),
 }
 FIELD_LABELS = {"score": "评分", "outline": "简介", "actors": "演员", "thumb": "封面"}
+# 显式映射：不用 FixedScrapingType.names() 的 zip，避免枚举增删后静默错位
+TYPE_LABELS = {
+    FixedScrapingType.AUTO: "自动判断",
+    FixedScrapingType.YOUMA: "有码",
+    FixedScrapingType.WUMA: "无码",
+    FixedScrapingType.SUREN: "素人",
+    FixedScrapingType.FC2: "FC2",
+    FixedScrapingType.OUMEI: "欧美",
+    FixedScrapingType.GUOCHAN: "国产",
+}
+NO_RESULT_MAX_CHARS = 300
 
 
 class QualityDeferred(Exception):
@@ -61,19 +73,77 @@ async def retryable_sites(scraper, *, include_suren_missing_actors: bool = False
     return sites
 
 
-def error_summary(reports):
+def _sanitize_reason(reason: object, *, limit: int = 160) -> str:
+    """公开摘要只要原因，不要 URL 查询值或响应正文。"""
+    text = str(reason or "")
+    text = re.sub(r"https?://[^\s；]+", "[URL]", text)
+    text = re.sub(r"(API Token[^:：]*[:：]).*", r"\1 [已隐藏]", text)
+    text = text.split("input_value=", 1)[0]
+    text = text.split("response=", 1)[0].split("响应正文", 1)[0]
+    return text[:limit]
+
+
+def error_summary(reports, *, include_not_found: bool = False):
+    """逐站诊断摘要（已脱敏）。
+
+    include_not_found 默认关闭，保持既有质量摘要行为；刮削阶段"没有任何数据"时打开，
+    这样"未找到"也算一条可读结论。
+    """
+    statuses = ERROR_STATUSES | {CrawlStatus.NOT_FOUND} if include_not_found else ERROR_STATUSES
     lines = []
     for report in reports:
         for issue in report.issues:
-            if issue.status not in ERROR_STATUSES:
+            if issue.status not in statuses:
                 continue
-            # The public summary needs causes, not URL query values or response bodies.
-            reason = re.sub(r"https?://\S+", "[URL]", issue.reason)
-            reason = re.sub(r"(API Token[^:：]*[:：]).*", r"\1 [已隐藏]", reason)
-            reason = reason.split("input_value=", 1)[0]
-            reason = reason.split("response=", 1)[0].split("响应正文", 1)[0]
-            lines.append(f"{report.site}: {issue.status} ({reason[:160]})")
+            lines.append(f"{report.site}: {issue.status} ({_sanitize_reason(issue.reason)})")
     return "；".join(dict.fromkeys(lines))
+
+
+def no_result_summary(number, scraping_type, reports, *, max_chars: int = NO_RESULT_MAX_CHARS) -> str:
+    """刮削阶段没有任何数据时的一句结论：番号 + 类型 + 各站原因（已脱敏）。
+
+    同一站点可能有多条观测（hash 失败、搜索失败、最终汇总），只保留信息量最大的那条，
+    避免一句话里出现三次 theporndb。
+    """
+    head = f"未刮削到数据：{number}"
+    type_label = TYPE_LABELS.get(scraping_type) if scraping_type else ""
+    if type_label:
+        head += f"（{type_label}）"
+
+    statuses = ERROR_STATUSES | {CrawlStatus.NOT_FOUND}
+    selected: dict[str, tuple[CrawlStatus, str]] = {}
+    for report in reports:
+        for issue in report.issues:
+            if issue.status not in statuses:
+                continue
+            reason = _sanitize_reason(issue.reason)
+            current = selected.get(report.site)
+            if current is None or len(reason) > len(current[1]):
+                selected[report.site] = (issue.status, reason)
+
+    parts = []
+    for site, (status, reason) in selected.items():
+        if status == CrawlStatus.NOT_FOUND:
+            # "正常未收录"写在失败原因里容易误读，未收录只报原因
+            parts.append(f"{site}: {reason or '未找到匹配的内容'}")
+        else:
+            parts.append(f"{site}: {status} ({reason})")
+    detail = "；".join(parts) or "未尝试任何来源（请检查网站优先级设置）"
+
+    text = f"{head}；{detail}"
+    if len(text) > max_chars:
+        text = text[: max_chars - 1] + "…"
+    return text
+
+
+def record_no_result(number, scraping_type, reports, *, max_chars: int = NO_RESULT_MAX_CHARS) -> str:
+    """把"没刮到数据"的结论同时写进错误缓冲（失败清单）与普通日志，返回该文本。"""
+    text = no_result_summary(number, scraping_type, reports, max_chars=max_chars)
+    # 带换行：错误缓冲可能已有 nfo 缺失等提示，避免两段粘连
+    LogBuffer.error().write("\n" + text)
+    # 🔴 才会被 log_hub 判为 ERROR，⚪ 会被归到 INFO
+    LogBuffer.log().write("\n 🔴 " + text)
+    return text
 
 
 def recovery_summary(number, before, after, reports, *, retried, held, extra_note=""):

@@ -66,6 +66,7 @@ from .scrape_quality import (
     QualityHeld,
     error_summary,
     missing_required,
+    record_no_result,
     recovery_summary,
     retryable_sites,
 )
@@ -1096,6 +1097,11 @@ class Scraper:
                         "必需字段仍缺，留原地：" + ", ".join(missing) + (f"；{details}" if details else "")
                     )
             if res is None:
+                record_no_result(
+                    movie_number,
+                    file_classification.scraping_type if file_classification else None,
+                    scraper.reports,
+                )
                 return None, None
             # 处理 FileInfo 和 CrawlersResult 的共同字段, 即 number/mosaic/letters
             # todo 理想情况, crawl 后应该以 res 为准, 后续不应再访问 file_info 的相关字段
