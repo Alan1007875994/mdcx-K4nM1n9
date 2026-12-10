@@ -526,6 +526,7 @@ class Website(Enum):
     JAVDBAPI = "javdbapi"
     JAVLIBRARY = "javlibrary"
     JAVRATE = "javrate"
+    JAVTRAILERS = "javtrailers"
     KIN8 = "kin8"
     LIBREDMM = "libredmm"
     LOVE6 = "love6"
