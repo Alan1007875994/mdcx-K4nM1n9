@@ -6349,19 +6349,6 @@ class Ui_MDCx(object):
         self.label_102.setStyleSheet("color: rgb(8, 128, 128);")
         self.label_102.setObjectName("label_102")
         self.horizontalLayout_10.addWidget(self.label_102)
-        self.label_download_sub_zip = QtWidgets.QLabel(parent=self.gridLayoutWidget_27)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.label_download_sub_zip.sizePolicy().hasHeightForWidth())
-        self.label_download_sub_zip.setSizePolicy(sizePolicy)
-        self.label_download_sub_zip.setMinimumSize(QtCore.QSize(0, 0))
-        self.label_download_sub_zip.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.OpenHandCursor))
-        self.label_download_sub_zip.setLayoutDirection(QtCore.Qt.LayoutDirection.LeftToRight)
-        self.label_download_sub_zip.setStyleSheet("color: rgb(10, 52, 255);")
-        self.label_download_sub_zip.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        self.label_download_sub_zip.setObjectName("label_download_sub_zip")
-        self.horizontalLayout_10.addWidget(self.label_download_sub_zip)
         self.gridLayout_27.addLayout(self.horizontalLayout_10, 1, 1, 1, 1)
         self.label_111 = QtWidgets.QLabel(parent=self.gridLayoutWidget_27)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Fixed, QtWidgets.QSizePolicy.Policy.Fixed)
@@ -6472,7 +6459,7 @@ class Ui_MDCx(object):
         self.groupBox_26.setStyleSheet("font:\"Courier\";")
         self.groupBox_26.setObjectName("groupBox_26")
         self.label_118 = QtWidgets.QLabel(parent=self.groupBox_26)
-        self.label_118.setGeometry(QtCore.QRect(50, 70, 631, 461))
+        self.label_118.setGeometry(QtCore.QRect(50, 40, 631, 461))
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
@@ -6484,19 +6471,6 @@ class Ui_MDCx(object):
         self.label_118.setAlignment(QtCore.Qt.AlignmentFlag.AlignLeading|QtCore.Qt.AlignmentFlag.AlignLeft|QtCore.Qt.AlignmentFlag.AlignTop)
         self.label_118.setTextInteractionFlags(QtCore.Qt.TextInteractionFlag.NoTextInteraction)
         self.label_118.setObjectName("label_118")
-        self.label_download_mark_zip = QtWidgets.QLabel(parent=self.groupBox_26)
-        self.label_download_mark_zip.setGeometry(QtCore.QRect(30, 30, 141, 30))
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Fixed, QtWidgets.QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.label_download_mark_zip.sizePolicy().hasHeightForWidth())
-        self.label_download_mark_zip.setSizePolicy(sizePolicy)
-        self.label_download_mark_zip.setMinimumSize(QtCore.QSize(0, 0))
-        self.label_download_mark_zip.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.OpenHandCursor))
-        self.label_download_mark_zip.setLayoutDirection(QtCore.Qt.LayoutDirection.RightToLeft)
-        self.label_download_mark_zip.setStyleSheet("color: rgb(10, 52, 255);")
-        self.label_download_mark_zip.setAlignment(QtCore.Qt.AlignmentFlag.AlignLeading|QtCore.Qt.AlignmentFlag.AlignLeft|QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.label_download_mark_zip.setObjectName("label_download_mark_zip")
         self.groupBox_31 = QtWidgets.QGroupBox(parent=self.scrollAreaWidgetContents_shuiyin)
         self.groupBox_31.setGeometry(QtCore.QRect(30, 20, 701, 511))
         self.groupBox_31.setStyleSheet("font:\"Courier\";")
@@ -8243,22 +8217,6 @@ class Ui_MDCx(object):
         self.radioButton_actor_photo_local.setMinimumSize(QtCore.QSize(0, 30))
         self.radioButton_actor_photo_local.setObjectName("radioButton_actor_photo_local")
         self.horizontalLayout_95.addWidget(self.radioButton_actor_photo_local)
-        self.horizontalLayout_97 = QtWidgets.QHBoxLayout()
-        self.horizontalLayout_97.setObjectName("horizontalLayout_97")
-        self.label_download_actor_zip = QtWidgets.QLabel(parent=self.layoutWidget_8)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.label_download_actor_zip.sizePolicy().hasHeightForWidth())
-        self.label_download_actor_zip.setSizePolicy(sizePolicy)
-        self.label_download_actor_zip.setMinimumSize(QtCore.QSize(0, 0))
-        self.label_download_actor_zip.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.OpenHandCursor))
-        self.label_download_actor_zip.setLayoutDirection(QtCore.Qt.LayoutDirection.RightToLeft)
-        self.label_download_actor_zip.setStyleSheet("color: rgb(10, 52, 255);")
-        self.label_download_actor_zip.setAlignment(QtCore.Qt.AlignmentFlag.AlignLeading|QtCore.Qt.AlignmentFlag.AlignLeft|QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.label_download_actor_zip.setObjectName("label_download_actor_zip")
-        self.horizontalLayout_97.addWidget(self.label_download_actor_zip)
-        self.horizontalLayout_95.addLayout(self.horizontalLayout_97)
         self.gridLayout.addLayout(self.horizontalLayout_95, 0, 1, 1, 1)
         self.horizontalLayout_30 = QtWidgets.QHBoxLayout()
         self.horizontalLayout_30.setObjectName("horizontalLayout_30")
@@ -8431,19 +8389,6 @@ class Ui_MDCx(object):
         self.checkBox_actor_db.setMinimumSize(QtCore.QSize(0, 30))
         self.checkBox_actor_db.setObjectName("checkBox_actor_db")
         self.horizontalLayout_159.addWidget(self.checkBox_actor_db)
-        self.label_download_actor_db = QtWidgets.QLabel(parent=self.gridLayoutWidget_14)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.label_download_actor_db.sizePolicy().hasHeightForWidth())
-        self.label_download_actor_db.setSizePolicy(sizePolicy)
-        self.label_download_actor_db.setMinimumSize(QtCore.QSize(0, 0))
-        self.label_download_actor_db.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.OpenHandCursor))
-        self.label_download_actor_db.setLayoutDirection(QtCore.Qt.LayoutDirection.LeftToRight)
-        self.label_download_actor_db.setStyleSheet("color: rgb(10, 52, 255);")
-        self.label_download_actor_db.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        self.label_download_actor_db.setObjectName("label_download_actor_db")
-        self.horizontalLayout_159.addWidget(self.label_download_actor_db)
         self.horizontalLayout_160 = QtWidgets.QHBoxLayout()
         self.horizontalLayout_160.setObjectName("horizontalLayout_160")
         self.horizontalLayout_159.addLayout(self.horizontalLayout_160)
@@ -10928,8 +10873,7 @@ class Ui_MDCx(object):
         self.label_120.setText(_translate("MDCx", "添加中文字幕字符："))
         self.groupBox_45.setTitle(_translate("MDCx", "添加外挂字幕"))
         self.label_113.setText(_translate("MDCx", "刮削时，如果视频无内嵌字幕且同目录无字幕文件，则从字幕文件目录查找并复制字幕"))
-        self.label_102.setText(_translate("MDCx", "下载字幕包解压，填写字幕文件目录的路径"))
-        self.label_download_sub_zip.setText(_translate("MDCx", "点击下载字幕包"))
+        self.label_102.setText(_translate("MDCx", "自行准备字幕文件，填写字幕文件目录的路径"))
         self.label_111.setText(_translate("MDCx", "字幕文件目录："))
         self.label_112.setText(_translate("MDCx", "刮削时自动添加字幕："))
         self.radioButton_add_sub_on.setText(_translate("MDCx", "开"))
@@ -10947,7 +10891,7 @@ class Ui_MDCx(object):
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("MDCx", " 字幕 "))
         self.groupBox_26.setTitle(_translate("MDCx", "自定义水印样式"))
         self.label_118.setText(_translate("MDCx", "<p\n"
-"                          style=\'line-height:20px\'>1、下载水印图片包并解压（也可以使用自己的图片），水印图片的保存路径为：<br>\n"
+"                          style=\'line-height:20px\'>1、准备水印图片（可使用自己的图片），水印图片的保存路径为：<br>\n"
 "                          · Windows位置：（配置文件目录在「设置」-「高级」中设置）<br>\n"
 "                          字幕水印：\\配置文件目录\\userdata\\watermark\\sub.png<br>\n"
 "                          有码水印：\\配置文件目录\\userdata\\watermark\\youma.png<br>\n"
@@ -10972,7 +10916,6 @@ class Ui_MDCx(object):
 "                          比如水印大小设置为 5，则水印图片的高度会缩放为封面图高度的 5/40<br>\n"
 "                          · 然后根据水印图片的显示高度，和水印图片的宽高比，计算水印图片的显示宽度<br>\n"
 "                          · 最后根据设置的要添加的水印类型和首个水印位置，顺时针依次显示在封面图的四个角上</p>"))
-        self.label_download_mark_zip.setText(_translate("MDCx", "点击下载水印图片包"))
         self.groupBox_31.setTitle(_translate("MDCx", "水印设置"))
         self.radioButton_not_fixed_position.setText(_translate("MDCx", "不固定位置"))
         self.radioButton_fixed_corner.setText(_translate("MDCx", "固定一个位置"))
@@ -11132,7 +11075,7 @@ class Ui_MDCx(object):
         self.radioButton_actor_photo_all.setText(_translate("MDCx", "所有女优"))
         self.radioButton_actor_photo_miss.setText(_translate("MDCx", "仅缺少头像的女优"))
         self.label_296.setText(_translate("MDCx", "补全范围："))
-        self.label_77.setText(_translate("MDCx", "下载头像包解压，填写头像图片目录的路径"))
+        self.label_77.setText(_translate("MDCx", "自行准备头像包解压，填写头像图片目录的路径"))
         self.label_293.setText(_translate("MDCx", "头像来源："))
         self.label_101.setText(_translate("MDCx", "本地头像库："))
         self.checkBox_actor_photo_ne_backdrop.setText(_translate("MDCx", "使用 Graphis 背景"))
@@ -11140,7 +11083,6 @@ class Ui_MDCx(object):
         self.checkBox_actor_photo_ne_new.setText(_translate("MDCx", "请求 Graphis 最新图片"))
         self.radioButton_actor_photo_net.setText(_translate("MDCx", "网络头像库（Gfriends）"))
         self.radioButton_actor_photo_local.setText(_translate("MDCx", "本地头像库"))
-        self.label_download_actor_zip.setText(_translate("MDCx", "点击下载头像包"))
         self.pushButton_select_actor_photo_folder.setText(_translate("MDCx", "选择目录"))
         self.label_303.setText(_translate("MDCx", "网络头像库："))
         self.label_123.setText(_translate("MDCx", "<p>支持优先使用 Graphis.ne.jp 的图片作为演员头像和演员背景；<br>Graphis.ne.jp 提供了演员不同时期的图片，默认请求早期的图片。</p>"))
@@ -11156,7 +11098,6 @@ class Ui_MDCx(object):
         self.radioButton_actor_info_all_3.setText(_translate("MDCx", "所有女优"))
         self.radioButton_actor_info_miss_3.setText(_translate("MDCx", "仅缺少信息的女优"))
         self.checkBox_actor_db.setText(_translate("MDCx", "使用数据库补全演员信息"))
-        self.label_download_actor_db.setText(_translate("MDCx", "点击下载演员数据库"))
         self.label_291.setText(_translate("MDCx", "补全语言："))
         self.checkBox_actor_info_translate.setText(_translate("MDCx", "不存在中文时，翻译日语为中文"))
         self.label_106.setText(_translate("MDCx", "不勾选则无中文时使用日语"))
@@ -11332,8 +11273,8 @@ class Ui_MDCx(object):
 "<p>本地影片元数据刮削与整理工具，配合 Emby、Jellyfin、Kodi、Plex 等媒体库软件完成元数据抓取、封面/剧照下载、字幕与角标处理以及目录归档。</p>\n"
 "\n"
 "<h3>一、适用版本与平台、首次设置与下载入口</h3>\n"
-"<p><b>适用版本与平台：</b>提供 Windows（<code>x86_64</code>）与 macOS（<code>arm64</code>）桌面版。</p>\n"
-"<p><b>当前成品下载与更新入口：</b><a href=\"https://github.com/Marcus515J/mdcx/releases\">https://github.com/Marcus515J/mdcx/releases</a></p>\n"
+"<p><b>适用版本与平台：</b>本分支当前提供 Windows（<code>x86_64</code>）构建；macOS 构建脚本保留，未随本分支发布。</p>\n"
+"<p><b>当前成品下载与更新入口：</b><a href=\"https://github.com/Alan1007875994/mdcx-K4nM1n9/releases\">https://github.com/Alan1007875994/mdcx-K4nM1n9/releases</a></p>\n"
 "<p><b>首次设置：</b>首次启动会在数据目录自动生成默认 JSON 配置文件；可在「设置」页底部切换、新建或重置配置文件。若指向旧版 <code>.ini</code> 配置，程序会自动转换并保存为 <code>.v2.json</code>，同时保留原 <code>.ini</code> 文件不删除。</p>\n"
 "\n"
 "<h3>二、快速开始</h3>\n"
@@ -11405,7 +11346,7 @@ class Ui_MDCx(object):
 "\n"
 "<h3>十、字幕包、水印包、封面与其他资源下载</h3>\n"
 "<ul>\n"
-"  <li><b>资源下载入口：</b>软件内的「点击下载头像包」「点击下载字幕包」「点击下载水印图片包」「点击下载演员数据库」四个下载入口已统一指向私有资源仓库 <code>Marcus515J/mdcx-resources</code> 对应的 Release 标签页（<code>actor-photos</code>、<code>subtitles</code>、<code>watermarks</code>、<code>actor-info-db</code>），点击后需使用有权限的 GitHub 账号登录下载。</li>\n"
+"  <li><b>资源自备：</b>本分支不再内置资源下载入口。字幕文件放到字幕目录；演员头像可用 Gfriends 在线仓库或本地头像包；演员库选中自备的 <code>Actress-*.db</code>；水印图片放 <code>userdata/watermark/</code>。</li>\n"
 "  <li><b>封面与角标水印：</b>支持为海报（poster）、缩略图（thumb）、背景图（fanart）自动叠加中文字幕、4K/8K、无码/破解/流出等角标；自定义水印图标位于数据目录 <code>userdata/watermark/</code>。</li>\n"
 "  <li><b>媒体库提示：</b>生成的 NFO 原生适配 Emby、Jellyfin、Kodi；若使用 Plex，需自行在 Plex 端安装第三方插件 <code>XBMCnfoMoviesImporter</code>。</li>\n"
 "</ul>\n"
@@ -11413,7 +11354,7 @@ class Ui_MDCx(object):
 "<h3>十一、演员资料：头像、SQLite 数据库与 Emby/Jellyfin 补全</h3>\n"
 "<ul>\n"
 "  <li><b>头像与资料补全：</b>在「设置」的「演员」标签页与「工具」页配置 Emby 或 Jellyfin 地址及 API Key 后，可通过 Gfriends 在线仓库或本地头像包批量补全演员头像，并自动写入演员简介、出生日期、三围与外文名翻译。</li>\n"
-"  <li><b>SQLite 演员数据库：</b>从资源仓库 <code>actor-info-db</code> 下载 <code>Actress-*.db</code> 后，在「设置」的「演员」标签页选择该 <code>.db</code> 文件并勾选「使用数据库补全演员信息」，即可在 Windows 与 macOS 上离线补充演员详细资料。</li>\n"
+"  <li><b>SQLite 演员数据库：</b>自备 <code>Actress-*.db</code> 后，在「设置」的「演员」标签页选择该 <code>.db</code> 文件并勾选「使用数据库补全演员信息」，即可在 Windows 与 macOS 上离线补充演员详细资料。</li>\n"
 "</ul>\n"
 "\n"
 "<h3>十二、日志与恢复</h3>\n"
@@ -11439,8 +11380,9 @@ class Ui_MDCx(object):
 "<h3>十四、来源与致谢、许可证</h3>\n"
 "<p>本软件基于以下开源项目演进开发，特此向各阶段原作者与贡献者致谢：</p>\n"
 "<ul>\n"
-"  <li><b>当前维护仓库：</b><a href=\"https://github.com/Marcus515J/mdcx\">https://github.com/Marcus515J/mdcx</a></li>\n"
-"  <li><b>直接上游仓库：</b><a href=\"https://github.com/Hazard804/mdcx\">https://github.com/Hazard804/mdcx</a></li>\n"
+"  <li><b>本分支维护仓库：</b><a href=\"https://github.com/Alan1007875994/mdcx-K4nM1n9\">https://github.com/Alan1007875994/mdcx-K4nM1n9</a></li>\n"
+"  <li><b>本分支直接上游仓库：</b><a href=\"https://github.com/Marcus515J/mdcx\">https://github.com/Marcus515J/mdcx</a>（v1.3.x 版本线）</li>\n"
+"  <li><b>更上游仓库：</b><a href=\"https://github.com/Hazard804/mdcx\">https://github.com/Hazard804/mdcx</a></li>\n"
 "  <li><b>MDCx 上游仓库：</b><a href=\"https://github.com/sqzw-x/mdcx\">https://github.com/sqzw-x/mdcx</a>（及早期历史分发 <a href=\"https://github.com/anyabc/something/releases\">https://github.com/anyabc/something/releases</a>）</li>\n"
 "  <li><b>AVDC-GUI（GUI 原作者 moyy996，早期说明与历史版本出处）：</b><a href=\"https://github.com/moyy996/AVDC\">https://github.com/moyy996/AVDC</a>（历史旧版发布页：<a href=\"https://github.com/moyy996/AVDC/releases\">AVDC Releases</a>、历史教程：<a href=\"https://github.com/moyy996/AVDC/blob/master/README.md\">AVDC README</a>，注意非本仓库当前安装包）</li>\n"
 "  <li><b>Movie_Data_Capture（核心原作者 yoshiko2）：</b><a href=\"https://github.com/yoshiko2/Movie_Data_Capture\">https://github.com/yoshiko2/Movie_Data_Capture</a>（现迁移至 <a href=\"https://github.com/mvdctop/Movie_Data_Capture\">mvdctop/Movie_Data_Capture</a>）</li>\n"

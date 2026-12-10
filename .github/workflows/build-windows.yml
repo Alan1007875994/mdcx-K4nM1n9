@@ -1,8 +1,7 @@
 name: Build Windows
 
 # 本 fork 专用出包 workflow：仅 Windows，应用名 mdcx-K4nM1n9，版本独立从 v1.0.0 起。
-# 原 release.yml 保持不动，但它的 tag 触发器（v*.*.*）也会在推 tag 时触发；两条流程互不冲突，
-# 本 workflow 产物名带 mdcx-K4nM1n9 前缀，与原流程的 MDCx- 前缀区分。
+# v1.1.0 起上游双平台 release.yml 已移出仓库，本 workflow 是唯一发布流程。
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +10,7 @@ on:
         required: true
 
 permissions:
-  contents: write   # 建 Release 需要写权限；原 release.yml 在 publish job 里单独提权，本 workflow 只一个 job 故在此声明
+  contents: write   # 建 Release 需要写权限；本 workflow 只有一个 job，故在顶层声明
 
 concurrency:
   group: build-windows-${{ github.event.inputs.tag }}

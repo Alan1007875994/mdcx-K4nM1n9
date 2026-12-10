@@ -307,10 +307,7 @@ async def test_translate_title_outline_skip_does_not_fake_translate_via_zhconv(m
 
 def test_cookie_help_path_and_resource_constants():
     from mdcx.config.resources import resources
-    from mdcx.consts import GITHUB_RESOURCES_RELEASES_URL, GITHUB_RESOURCES_REPO
 
-    assert GITHUB_RESOURCES_REPO == "Marcus515J/mdcx-resources"
-    assert GITHUB_RESOURCES_RELEASES_URL == "https://github.com/Marcus515J/mdcx-resources/releases"
     assert resources.cookie_help_path.is_file()
     assert resources.cookie_help_path.resolve().as_uri().startswith("file:///")
     html_text = resources.cookie_help_path.read_text(encoding="utf-8")

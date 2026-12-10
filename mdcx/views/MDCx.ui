@@ -15152,41 +15152,11 @@
                                   <string notr="true">color: rgb(8, 128, 128);</string>
                                 </property>
                                 <property name="text">
-                                  <string>下载字幕包解压，填写字幕文件目录的路径</string>
+                                  <string>自行准备字幕文件，填写字幕文件目录的路径</string>
                                 </property>
                               </widget>
                             </item>
-                            <item>
-                              <widget class="QLabel" name="label_download_sub_zip">
-                                <property name="sizePolicy">
-                                  <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-                                    <horstretch>0</horstretch>
-                                    <verstretch>0</verstretch>
-                                  </sizepolicy>
-                                </property>
-                                <property name="minimumSize">
-                                  <size>
-                                    <width>0</width>
-                                    <height>0</height>
-                                  </size>
-                                </property>
-                                <property name="cursor">
-                                  <cursorShape>OpenHandCursor</cursorShape>
-                                </property>
-                                <property name="layoutDirection">
-                                  <enum>Qt::LeftToRight</enum>
-                                </property>
-                                <property name="styleSheet">
-                                  <string notr="true">color: rgb(10, 52, 255);</string>
-                                </property>
-                                <property name="text">
-                                  <string>点击下载字幕包</string>
-                                </property>
-                                <property name="alignment">
-                                  <set>Qt::AlignCenter</set>
-                                </property>
-                              </widget>
-                            </item>
+                            
                           </layout>
                         </item>
                         <item row="0" column="0">
@@ -15466,7 +15436,7 @@
                       <property name="geometry">
                         <rect>
                           <x>50</x>
-                          <y>70</y>
+                          <y>40</y>
                           <width>631</width>
                           <height>461</height>
                         </rect>
@@ -15486,7 +15456,7 @@
                       </property>
                       <property name="text">
                         <string>&lt;p
-                          style='line-height:20px'&gt;1、下载水印图片包并解压（也可以使用自己的图片），水印图片的保存路径为：&lt;br&gt;
+                          style='line-height:20px'&gt;1、准备水印图片（可使用自己的图片），水印图片的保存路径为：&lt;br&gt;
                           · Windows位置：（配置文件目录在「设置」-「高级」中设置）&lt;br&gt;
                           字幕水印：\配置文件目录\userdata\watermark\sub.png&lt;br&gt;
                           有码水印：\配置文件目录\userdata\watermark\youma.png&lt;br&gt;
@@ -15519,43 +15489,7 @@
                         <set>Qt::NoTextInteraction</set>
                       </property>
                     </widget>
-                    <widget class="QLabel" name="label_download_mark_zip">
-                      <property name="geometry">
-                        <rect>
-                          <x>30</x>
-                          <y>30</y>
-                          <width>141</width>
-                          <height>30</height>
-                        </rect>
-                      </property>
-                      <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                        </sizepolicy>
-                      </property>
-                      <property name="minimumSize">
-                        <size>
-                          <width>0</width>
-                          <height>0</height>
-                        </size>
-                      </property>
-                      <property name="cursor">
-                        <cursorShape>OpenHandCursor</cursorShape>
-                      </property>
-                      <property name="layoutDirection">
-                        <enum>Qt::RightToLeft</enum>
-                      </property>
-                      <property name="styleSheet">
-                        <string notr="true">color: rgb(10, 52, 255);</string>
-                      </property>
-                      <property name="text">
-                        <string>点击下载水印图片包</string>
-                      </property>
-                      <property name="alignment">
-                        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                      </property>
-                    </widget>
+                    
                   </widget>
                   <widget class="QGroupBox" name="groupBox_31">
                     <property name="geometry">
@@ -19168,7 +19102,7 @@
                               <string notr="true">color: rgb(8, 128, 128);</string>
                             </property>
                             <property name="text">
-                              <string>下载头像包解压，填写头像图片目录的路径</string>
+                              <string>自行准备头像包解压，填写头像图片目录的路径</string>
                             </property>
                           </widget>
                         </item>
@@ -19364,41 +19298,7 @@
                                 </property>
                               </widget>
                             </item>
-                            <item>
-                              <layout class="QHBoxLayout" name="horizontalLayout_97">
-                                <item>
-                                  <widget class="QLabel" name="label_download_actor_zip">
-                                    <property name="sizePolicy">
-                                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-                                        <horstretch>0</horstretch>
-                                        <verstretch>0</verstretch>
-                                      </sizepolicy>
-                                    </property>
-                                    <property name="minimumSize">
-                                      <size>
-                                        <width>0</width>
-                                        <height>0</height>
-                                      </size>
-                                    </property>
-                                    <property name="cursor">
-                                      <cursorShape>OpenHandCursor</cursorShape>
-                                    </property>
-                                    <property name="layoutDirection">
-                                      <enum>Qt::RightToLeft</enum>
-                                    </property>
-                                    <property name="styleSheet">
-                                      <string notr="true">color: rgb(10, 52, 255);</string>
-                                    </property>
-                                    <property name="text">
-                                      <string>点击下载头像包</string>
-                                    </property>
-                                    <property name="alignment">
-                                      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                                    </property>
-                                  </widget>
-                                </item>
-                              </layout>
-                            </item>
+                            
                           </layout>
                         </item>
                         <item row="5" column="1">
@@ -19774,37 +19674,7 @@
                                     </property>
                                   </widget>
                                 </item>
-                                <item>
-                                  <widget class="QLabel" name="label_download_actor_db">
-                                    <property name="sizePolicy">
-                                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-                                        <horstretch>0</horstretch>
-                                        <verstretch>0</verstretch>
-                                      </sizepolicy>
-                                    </property>
-                                    <property name="minimumSize">
-                                      <size>
-                                        <width>0</width>
-                                        <height>0</height>
-                                      </size>
-                                    </property>
-                                    <property name="cursor">
-                                      <cursorShape>OpenHandCursor</cursorShape>
-                                    </property>
-                                    <property name="layoutDirection">
-                                      <enum>Qt::LeftToRight</enum>
-                                    </property>
-                                    <property name="styleSheet">
-                                      <string notr="true">color: rgb(10, 52, 255);</string>
-                                    </property>
-                                    <property name="text">
-                                      <string>点击下载演员数据库</string>
-                                    </property>
-                                    <property name="alignment">
-                                      <set>Qt::AlignCenter</set>
-                                    </property>
-                                  </widget>
-                                </item>
+                                
                                 <item>
                                   <layout class="QHBoxLayout" name="horizontalLayout_160"/>
                                 </item>
@@ -23117,8 +22987,8 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 &lt;p&gt;本地影片元数据刮削与整理工具，配合 Emby、Jellyfin、Kodi、Plex 等媒体库软件完成元数据抓取、封面/剧照下载、字幕与角标处理以及目录归档。&lt;/p&gt;
 
 &lt;h3&gt;一、适用版本与平台、首次设置与下载入口&lt;/h3&gt;
-&lt;p&gt;&lt;b&gt;适用版本与平台：&lt;/b&gt;提供 Windows（&lt;code&gt;x86_64&lt;/code&gt;）与 macOS（&lt;code&gt;arm64&lt;/code&gt;）桌面版。&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;当前成品下载与更新入口：&lt;/b&gt;&lt;a href="https://github.com/Marcus515J/mdcx/releases"&gt;https://github.com/Marcus515J/mdcx/releases&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;适用版本与平台：&lt;/b&gt;本分支当前提供 Windows（&lt;code&gt;x86_64&lt;/code&gt;）构建；macOS 构建脚本保留，未随本分支发布。&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;当前成品下载与更新入口：&lt;/b&gt;&lt;a href="https://github.com/Alan1007875994/mdcx-K4nM1n9/releases"&gt;https://github.com/Alan1007875994/mdcx-K4nM1n9/releases&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;首次设置：&lt;/b&gt;首次启动会在数据目录自动生成默认 JSON 配置文件；可在「设置」页底部切换、新建或重置配置文件。若指向旧版 &lt;code&gt;.ini&lt;/code&gt; 配置，程序会自动转换并保存为 &lt;code&gt;.v2.json&lt;/code&gt;，同时保留原 &lt;code&gt;.ini&lt;/code&gt; 文件不删除。&lt;/p&gt;
 
 &lt;h3&gt;二、快速开始&lt;/h3&gt;
@@ -23190,7 +23060,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 
 &lt;h3&gt;十、字幕包、水印包、封面与其他资源下载&lt;/h3&gt;
 &lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;资源下载入口：&lt;/b&gt;软件内的「点击下载头像包」「点击下载字幕包」「点击下载水印图片包」「点击下载演员数据库」四个下载入口已统一指向私有资源仓库 &lt;code&gt;Marcus515J/mdcx-resources&lt;/code&gt; 对应的 Release 标签页（&lt;code&gt;actor-photos&lt;/code&gt;、&lt;code&gt;subtitles&lt;/code&gt;、&lt;code&gt;watermarks&lt;/code&gt;、&lt;code&gt;actor-info-db&lt;/code&gt;），点击后需使用有权限的 GitHub 账号登录下载。&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;资源自备：&lt;/b&gt;本分支不再内置资源下载入口。字幕文件放到字幕目录；演员头像可用 Gfriends 在线仓库或本地头像包；演员库选中自备的 &lt;code&gt;Actress-*.db&lt;/code&gt;；水印图片放 &lt;code&gt;userdata/watermark/&lt;/code&gt;。&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;封面与角标水印：&lt;/b&gt;支持为海报（poster）、缩略图（thumb）、背景图（fanart）自动叠加中文字幕、4K/8K、无码/破解/流出等角标；自定义水印图标位于数据目录 &lt;code&gt;userdata/watermark/&lt;/code&gt;。&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;媒体库提示：&lt;/b&gt;生成的 NFO 原生适配 Emby、Jellyfin、Kodi；若使用 Plex，需自行在 Plex 端安装第三方插件 &lt;code&gt;XBMCnfoMoviesImporter&lt;/code&gt;。&lt;/li&gt;
 &lt;/ul&gt;
@@ -23198,7 +23068,7 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 &lt;h3&gt;十一、演员资料：头像、SQLite 数据库与 Emby/Jellyfin 补全&lt;/h3&gt;
 &lt;ul&gt;
   &lt;li&gt;&lt;b&gt;头像与资料补全：&lt;/b&gt;在「设置」的「演员」标签页与「工具」页配置 Emby 或 Jellyfin 地址及 API Key 后，可通过 Gfriends 在线仓库或本地头像包批量补全演员头像，并自动写入演员简介、出生日期、三围与外文名翻译。&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;SQLite 演员数据库：&lt;/b&gt;从资源仓库 &lt;code&gt;actor-info-db&lt;/code&gt; 下载 &lt;code&gt;Actress-*.db&lt;/code&gt; 后，在「设置」的「演员」标签页选择该 &lt;code&gt;.db&lt;/code&gt; 文件并勾选「使用数据库补全演员信息」，即可在 Windows 与 macOS 上离线补充演员详细资料。&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;SQLite 演员数据库：&lt;/b&gt;自备 &lt;code&gt;Actress-*.db&lt;/code&gt; 后，在「设置」的「演员」标签页选择该 &lt;code&gt;.db&lt;/code&gt; 文件并勾选「使用数据库补全演员信息」，即可在 Windows 与 macOS 上离线补充演员详细资料。&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;十二、日志与恢复&lt;/h3&gt;
@@ -23224,8 +23094,9 @@ code { font-family: Consolas, Menlo, monospace; background-color: #f3f4f6; paddi
 &lt;h3&gt;十四、来源与致谢、许可证&lt;/h3&gt;
 &lt;p&gt;本软件基于以下开源项目演进开发，特此向各阶段原作者与贡献者致谢：&lt;/p&gt;
 &lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;当前维护仓库：&lt;/b&gt;&lt;a href="https://github.com/Marcus515J/mdcx"&gt;https://github.com/Marcus515J/mdcx&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;直接上游仓库：&lt;/b&gt;&lt;a href="https://github.com/Hazard804/mdcx"&gt;https://github.com/Hazard804/mdcx&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;本分支维护仓库：&lt;/b&gt;&lt;a href="https://github.com/Alan1007875994/mdcx-K4nM1n9"&gt;https://github.com/Alan1007875994/mdcx-K4nM1n9&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;本分支直接上游仓库：&lt;/b&gt;&lt;a href="https://github.com/Marcus515J/mdcx"&gt;https://github.com/Marcus515J/mdcx&lt;/a&gt;（v1.3.x 版本线）&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;更上游仓库：&lt;/b&gt;&lt;a href="https://github.com/Hazard804/mdcx"&gt;https://github.com/Hazard804/mdcx&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;MDCx 上游仓库：&lt;/b&gt;&lt;a href="https://github.com/sqzw-x/mdcx"&gt;https://github.com/sqzw-x/mdcx&lt;/a&gt;（及早期历史分发 &lt;a href="https://github.com/anyabc/something/releases"&gt;https://github.com/anyabc/something/releases&lt;/a&gt;）&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;AVDC-GUI（GUI 原作者 moyy996，早期说明与历史版本出处）：&lt;/b&gt;&lt;a href="https://github.com/moyy996/AVDC"&gt;https://github.com/moyy996/AVDC&lt;/a&gt;（历史旧版发布页：&lt;a href="https://github.com/moyy996/AVDC/releases"&gt;AVDC Releases&lt;/a&gt;、历史教程：&lt;a href="https://github.com/moyy996/AVDC/blob/master/README.md"&gt;AVDC README&lt;/a&gt;，注意非本仓库当前安装包）&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;Movie_Data_Capture（核心原作者 yoshiko2）：&lt;/b&gt;&lt;a href="https://github.com/yoshiko2/Movie_Data_Capture"&gt;https://github.com/yoshiko2/Movie_Data_Capture&lt;/a&gt;（现迁移至 &lt;a href="https://github.com/mvdctop/Movie_Data_Capture"&gt;mvdctop/Movie_Data_Capture&lt;/a&gt;）&lt;/li&gt;
